@@ -22,7 +22,7 @@ func _init(new_app: ChemLab) -> void:
 	_edge.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_edge.draw.connect(func() -> void:
-		_edge.draw_rect(Rect2(Vector2.ZERO, _edge.size).grow(-4.0), LabUi.ACCENT, false, 8.0))
+		_edge.draw_rect(Rect2(Vector2.ZERO, _edge.size).grow(-4.0), LabUi.HAZARD, false, 8.0))
 	add_child(_edge)
 	_frame.theme = LabUi.theme()
 	banner.theme = LabUi.theme()

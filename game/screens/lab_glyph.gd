@@ -6,10 +6,10 @@ var kind: StringName:
 	set(value):
 		kind = value
 		queue_redraw()
-var color := LabUi.INK
+var color := LabUi.TEXT
 
 
-static func make(new_kind: StringName, side: float, new_color: Color = LabUi.INK) -> LabGlyph:
+static func make(new_kind: StringName, side: float, new_color: Color = LabUi.TEXT) -> LabGlyph:
 	var glyph := LabGlyph.new()
 	glyph.kind = new_kind
 	glyph.color = new_color
@@ -36,7 +36,7 @@ func _draw() -> void:
 			draw_rect(Rect2(at, Vector2(side, side)), color)
 		&"warning":
 			draw_colored_polygon(PackedVector2Array([point.call(0.5, 0.06), point.call(0.98, 0.92), point.call(0.02, 0.92)]), color)
-			var inside := LabUi.ACCENT if color == Color.WHITE else LabUi.PAPER if color.get_luminance() < 0.5 else LabUi.INK
+			var inside := LabUi.HAZARD if color == LabUi.LIGHT else LabUi.GROUND
 			draw_rect(Rect2(point.call(0.455, 0.36), Vector2(0.09, 0.28) * side), inside)
 			draw_rect(Rect2(point.call(0.455, 0.72), Vector2(0.09, 0.09) * side), inside)
 		&"arrow":

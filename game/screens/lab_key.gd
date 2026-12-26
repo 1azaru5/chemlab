@@ -8,12 +8,12 @@ var key := "":
 			key = value
 			update_minimum_size()
 			queue_redraw()
-var dark := false          # on a dark plate
+var on_light := false      # on something light, such as a button of the Hazard banner
 
 
-static func make(new_key: String, on_dark: bool = false) -> LabKey:
+static func make(new_key: String, light: bool = false) -> LabKey:
 	var made := LabKey.new()
-	made.dark = on_dark
+	made.on_light = light
 	made.key = new_key
 	made.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	made.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -29,7 +29,7 @@ func _get_minimum_size() -> Vector2:
 	if _is_mouse():
 		return Vector2(high, high)
 	var font := LabUi.bold_font()
-	return Vector2(maxf(high, font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, LabUi.size_of(13)).x + 10.0), high)
+	return Vector2(maxf(high, font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, LabUi.size_of(15)).x + 10.0), high)
 
 
 func _notification(what: int) -> void:
@@ -39,7 +39,7 @@ func _notification(what: int) -> void:
 
 
 func _draw() -> void:
-	var ink := LabUi.ON_PLATE if dark else LabUi.INK
+	var ink := LabUi.INK if on_light else LabUi.TEXT
 	var box := Rect2(Vector2(0.5, 0.5), size - Vector2.ONE)
 	if _is_mouse():
 		var wide := size.y * 0.62
@@ -62,9 +62,9 @@ func _draw() -> void:
 			draw_line(Vector2(body.position.x, split), Vector2(body.end.x, split), ink)
 		draw_style_box(outline, body)
 		return
-	draw_style_box(LabUi.flat(Color(ink, 0.10), Color(ink, 0.8), 1, Vector2.ZERO, 3), box)
+	draw_style_box(LabUi.flat(Color("dfe3e6") if on_light else Color("4d565f"), ink, 0, Vector2.ZERO), box)
 	var font := LabUi.bold_font()
-	var points := LabUi.size_of(13)
+	var points := LabUi.size_of(15)
 	var width := font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x
 	var base := (size.y + font.get_ascent(points) - font.get_descent(points)) * 0.5
 	draw_string(font, Vector2((size.x - width) * 0.5, base), key, HORIZONTAL_ALIGNMENT_LEFT, -1, points, ink)

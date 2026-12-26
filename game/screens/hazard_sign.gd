@@ -28,7 +28,7 @@ static func make(new_hazard: String, side: float) -> HazardSign:
 func _draw() -> void:
 	var side := minf(size.x, size.y)
 	var at := (size - Vector2(side, side)) * 0.5
-	draw_colored_polygon(_shape(at, side, [0.5, 0.0, 1.0, 0.5, 0.5, 1.0, 0.0, 0.5]), LabUi.ACCENT)
+	draw_colored_polygon(_shape(at, side, [0.5, 0.0, 1.0, 0.5, 0.5, 1.0, 0.0, 0.5]), LabUi.HAZARD)
 	draw_colored_polygon(_shape(at, side, [0.5, 0.085, 0.915, 0.5, 0.5, 0.915, 0.085, 0.5]), Color.WHITE)
 	var ink := LabUi.INK
 	match hazard:

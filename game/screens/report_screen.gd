@@ -21,7 +21,7 @@ func _build() -> void:
 	if guided:
 		grade = simulation.finish_guided()
 		title = simulation.guided_state().title
-	var parts := sheet(title, "GRADE" if guided else "SANDBOX")
+	var parts := sheet("Grade" if guided else title, title if guided else "Sandbox")
 	var left := LabUi.column(8)
 	left.custom_minimum_size.x = 310.0
 	(parts.content as HBoxContainer).add_child(left)
@@ -119,8 +119,9 @@ func _show_parts(parent: Container) -> void:
 		var share: float = part.score / part.max if part.max > 0.0 else 0.0
 		var line := LabUi.row(14)
 		parent.add_child(line)
-		var sign_of := LabGlyph.make(&"check" if share >= 0.995 else &"minus" if share > 0.0 else &"empty", 16.0, LabUi.INK)
+		var sign_of := LabGlyph.make(&"check" if share >= 0.995 else &"minus" if share > 0.0 else &"empty", 16.0)
 		sign_of.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		sign_of.custom_minimum_size.y = 24.0 * LabUi.text_scale      # as high as a line of text
 		line.add_child(sign_of)
 		var words := LabUi.column(2)
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -158,7 +159,7 @@ func _show_written(parent: Container) -> void:
 func _big(number: String, words: String) -> HBoxContainer:
 	var line := LabUi.row(10)
 	var digits := LabUi.label(number, &"Display")
-	digits.add_theme_font_size_override(&"font_size", LabUi.size_of(72))
+	digits.add_theme_font_size_override(&"font_size", LabUi.size_of(60))
 	line.add_child(digits)
 	var after := LabUi.label(words, &"Soft")
 	after.size_flags_vertical = Control.SIZE_SHRINK_END

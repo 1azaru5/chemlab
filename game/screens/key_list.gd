@@ -46,13 +46,13 @@ func _init(groups_wide: int = 1) -> void:
 	var grid := GridContainer.new()
 	grid.columns = groups_wide
 	grid.add_theme_constant_override(&"h_separation", 28)
-	grid.add_theme_constant_override(&"v_separation", 16)
+	grid.add_theme_constant_override(&"v_separation", 12)
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(grid)
 	var number := -1
 	for group: Array in GROUPS:
 		number += 1
-		var box := LabUi.column(5)
+		var box := LabUi.column(3)
 		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(box)
 		box.add_child(LabUi.label(group[0], &"Heading"))

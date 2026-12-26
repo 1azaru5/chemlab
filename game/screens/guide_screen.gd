@@ -32,21 +32,21 @@ func _init(new_first_time: bool = false) -> void:
 
 func _build() -> void:
 	var state := app.lab.session.simulation.guided_state()
-	var parts := sheet(state.title, "GUIDED EXPERIMENT")
+	var parts := sheet(state.title, "Guided Experiment")
 	var left := scrolling(parts.content, 1.0)
-	left.add_child(LabUi.label("Objective", &"Heading"))
+	left.add_child(LabUi.label("Objective", &"Section"))
 	left.add_child(LabUi.label(state.objective, &"", true))
-	left.add_child(_gap())
-	left.add_child(LabUi.label("Background", &"Heading"))
+	left.add_child(gap(6))
+	left.add_child(LabUi.label("Background", &"Section"))
 	left.add_child(LabUi.label(state.background, &"", true))
 
 	var right := scrolling(parts.content, 1.25)
-	right.add_child(LabUi.label("Steps", &"Heading"))
+	right.add_child(LabUi.label("Steps", &"Section"))
 	var steps: Array = state.steps
 	for i: int in steps.size():
 		right.add_child(step_line(i, steps[i], i == int(state.step)))
-	right.add_child(_gap())
-	right.add_child(LabUi.label("What you need", &"Heading"))
+	right.add_child(gap(8))
+	right.add_child(LabUi.label("What you need", &"Section"))
 	# Sorted by place, so that one walk is enough for each.
 	var by_place: Dictionary[String, Array] = {}
 	for need: Dictionary in needs(app):
@@ -55,7 +55,6 @@ func _build() -> void:
 			by_place[place] = []
 		by_place[place].append(need)
 	for place: String in by_place:
-		right.add_child(LabUi.rule())
 		right.add_child(LabUi.label(place, &"Soft", true))
 		var list := LabUi.column(4)
 		right.add_child(list)
@@ -67,7 +66,7 @@ func _build() -> void:
 			name_of.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 			line.add_child(name_of)
 			line.add_child(LabUi.label(need.use, &"", true))
-	right.add_child(LabUi.rule())
+		right.add_child(gap(4))
 
 	var buttons: HBoxContainer = parts.buttons
 	begin_button = LabUi.button("Go into the lab" if first_time else "Back to the lab", close, &"Primary")
@@ -87,8 +86,9 @@ func first_focus() -> Control:
 ## One line of the list of steps.
 static func step_line(number: int, step: Dictionary, current: bool) -> HBoxContainer:
 	var line := LabUi.row(10)
-	var sign_of := LabGlyph.make(&"check" if step.done else &"current" if current else &"empty", 16.0 * LabUi.text_scale, LabUi.ACCENT if current and not step.done else LabUi.INK)
+	var sign_of := LabGlyph.make(&"check" if step.done else &"current" if current else &"empty", 16.0 * LabUi.text_scale, LabUi.ACCENT if current and not step.done else LabUi.TEXT)
 	sign_of.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	sign_of.custom_minimum_size.y = 24.0 * LabUi.text_scale      # as high as a line of text
 	line.add_child(sign_of)
 	var words := "%d.  %s" % [number + 1, step.text]
 	line.add_child(LabUi.label(words + ("  (now)" if current and not step.done else ""), &"Strong" if current else &"Soft" if step.done else &"", true))
@@ -112,9 +112,3 @@ static func needs(of_app: ChemLab) -> Array:
 		if one.id == of_app.guided:
 			return one.needs
 	return []
-
-
-func _gap() -> Control:
-	var space := Control.new()
-	space.custom_minimum_size.y = 6.0
-	return space

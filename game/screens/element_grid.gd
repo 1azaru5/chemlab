@@ -9,10 +9,10 @@ signal looked_at(element: Dictionary)
 signal typed(text: String)
 
 const CATEGORIES: Dictionary[String, Color] = {
-	"Alkali metal": Color("efbfa8"), "Alkaline earth metal": Color("f0d798"),
-	"Transition metal": Color("cbd6e2"), "Post-transition metal": Color("b3d3c2"),
-	"Metalloid": Color("d3dc9d"), "Nonmetal": Color("a5d3ea"), "Halogen": Color("bcbbea"),
-	"Noble gas": Color("e2bade"), "Lanthanide": Color("e2d2b8"), "Actinide": Color("cdb7a0"),
+	"Alkali metal": Color("80493b"), "Alkaline earth metal": Color("7a5a22"),
+	"Transition metal": Color("46586c"), "Post-transition metal": Color("2f665a"),
+	"Metalloid": Color("5d682a"), "Nonmetal": Color("25658f"), "Halogen": Color("5b569e"),
+	"Noble gas": Color("85467c"), "Lanthanide": Color("6e5d48"), "Actinide": Color("504640"),
 }
 const COLUMNS := 18
 const HEAD := 0.36          # of a cell, for the numbers of the groups
@@ -74,10 +74,10 @@ func _draw() -> void:
 	var cell := _cell()
 	if cell.y < 12.0:
 		return      # not laid out yet
-	var font := ThemeDB.fallback_font
+	var font := LabUi.font()
 	var bold := LabUi.bold_font()
-	var small := mini(LabUi.size_of(12), int(cell.y * 0.25))
-	var big := mini(LabUi.size_of(20), int(cell.y * 0.42))
+	var small := mini(LabUi.size_of(14), int(cell.y * 0.26))
+	var big := mini(LabUi.size_of(24), int(cell.y * 0.40))
 	for column: int in COLUMNS:
 		draw_string(font, Vector2((column + 0.4) * cell.x, small), str(column + 1), HORIZONTAL_ALIGNMENT_CENTER, cell.x - 3.0, small, LabUi.SOFT)
 	for row: int in 7:
@@ -85,22 +85,22 @@ func _draw() -> void:
 	# Boxes first, then the letters, one font and size after the other: whatever follows its like is
 	# drawn in one go.
 	for one: Dictionary in elements:
-		draw_rect(_rect(int(one.number)), CATEGORIES.get(one.category, LabUi.SHADE) if _is_on(one) else LabUi.PAPER)
+		draw_rect(_rect(int(one.number)), CATEGORIES.get(one.category, LabUi.RAISED) if _is_on(one) else LabUi.PANEL)
 	for one: Dictionary in elements:
 		if not _is_on(one):
-			_frame(_rect(int(one.number)), LabUi.RULE, 1.0)
-	_frame(_rect(current).grow(1.0), LabUi.ACCENT if has_focus() else LabUi.INK, 3.0 if has_focus() else 2.0)
+			_frame(_rect(int(one.number)), LabUi.LINE, 1.0)
+	_frame(_rect(current).grow(1.0), LabUi.TEXT if has_focus() else LabUi.SOFT, 3.0 if has_focus() else 2.0)
 	for one: Dictionary in elements:
 		var box := _rect(int(one.number))
 		var ink := _ink(one)
 		var left := box.position.x + 4.0
 		var wide := box.size.x - 8.0
 		draw_string(font, Vector2(left, box.position.y + small + 1.0), str(int(one.number)), HORIZONTAL_ALIGNMENT_LEFT, wide, small, ink)
-		draw_string(font, Vector2(left, box.position.y + small + 1.0), letter(one.category), HORIZONTAL_ALIGNMENT_RIGHT, wide, small, Color(ink, 0.75 * ink.a))
+		draw_string(font, Vector2(left, box.position.y + small + 1.0), letter(one.category), HORIZONTAL_ALIGNMENT_RIGHT, wide, small, Color(ink, 0.9 * ink.a))
 		draw_string(font, Vector2(left, box.end.y - 4.0), "%.2f" % (one.atomic_mass + 1e-9), HORIZONTAL_ALIGNMENT_CENTER, wide, small, ink)
 	for one: Dictionary in elements:
 		var box := _rect(int(one.number))
-		draw_string(bold, Vector2(box.position.x + 4.0, box.position.y + box.size.y * 0.5 + big * 0.42), one.symbol, HORIZONTAL_ALIGNMENT_CENTER, box.size.x - 8.0, big, _ink(one))
+		draw_string(bold, Vector2(box.position.x + 4.0, box.position.y + box.size.y * 0.5 + big * 0.36), one.symbol, HORIZONTAL_ALIGNMENT_CENTER, box.size.x - 8.0, big, _ink(one))
 	for row: int in 2:
 		var y := (7.0 + row + HEAD + GAP + 0.6) * cell.y
 		draw_string(font, Vector2(0.0, y), "57 to 70" if row == 0 else "89 to 102", HORIZONTAL_ALIGNMENT_RIGHT, 2.3 * cell.x, small + 1, LabUi.SOFT)
@@ -113,8 +113,8 @@ func _draw() -> void:
 	for category: String in CATEGORIES:
 		var box := _key_box(i)
 		var mark := Rect2(box.position, Vector2(box.size.y, box.size.y))
-		draw_string(bold, Vector2(mark.position.x, mark.position.y + mark.size.y * 0.5 + small * 0.4), letter(category), HORIZONTAL_ALIGNMENT_CENTER, mark.size.x, small + 1, LabUi.INK)
-		draw_string(bold if category == only_category else font, Vector2(mark.end.x + 9.0, box.position.y + box.size.y * 0.5 + small * 0.45), category, HORIZONTAL_ALIGNMENT_LEFT, -1.0, small + 2, LabUi.INK)
+		draw_string(bold, Vector2(mark.position.x, mark.position.y + mark.size.y * 0.5 + small * 0.4), letter(category), HORIZONTAL_ALIGNMENT_CENTER, mark.size.x, small + 1, LabUi.TEXT)
+		draw_string(bold if category == only_category else font, Vector2(mark.end.x + 9.0, box.position.y + box.size.y * 0.5 + small * 0.45), category, HORIZONTAL_ALIGNMENT_LEFT, -1.0, small + 2, LabUi.TEXT)
 		i += 1
 
 
@@ -125,7 +125,7 @@ func _is_on(one: Dictionary) -> bool:
 
 
 func _ink(one: Dictionary) -> Color:
-	return LabUi.INK if _is_on(one) else Color(LabUi.SOFT, 0.5)
+	return LabUi.TEXT if _is_on(one) else Color(LabUi.SOFT, 0.6)
 
 
 ## An outline of four plain boxes. Lines cannot be drawn together with boxes.

@@ -111,7 +111,7 @@ var take_button: Button
 var rows: Dictionary[String, Button] = {}      # "reagent:khp"
 
 var _list: VBoxContainer
-var _title := LabUi.label("", &"Heading", true)
+var _title := LabUi.label("", &"Section", true)
 var _detail: VBoxContainer
 var _groups: Dictionary[String, Button] = {}
 var _hand := LabUi.row(10)
@@ -136,12 +136,7 @@ func _build() -> void:
 	if group == "" or (group == "needed" and not needed):
 		group = "needed" if needed else "reagents"
 	var parts := sheet("Catalog")
-	var head: VBoxContainer = parts.head
-	var line := LabUi.row(24)
-	var title := head.get_child(-1)
-	head.remove_child(title)
-	head.add_child(line)
-	line.add_child(title)
+	var line: HBoxContainer = parts.head
 	search.size_flags_horizontal = Control.SIZE_SHRINK_END
 	search.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	search.custom_minimum_size.x = 340.0
@@ -155,7 +150,7 @@ func _build() -> void:
 				take_button.grab_focus())
 	(parts.content as HBoxContainer).add_theme_constant_override(&"separation", 28)
 
-	var left := scrolling(parts.content, 0.36, 3)
+	var left := scrolling(parts.content, 0.36, 1)
 	for one: Array in GROUPS:
 		if one[0] == "needed" and not needed:
 			continue
@@ -163,7 +158,7 @@ func _build() -> void:
 			var space := Control.new()
 			space.custom_minimum_size.y = 6.0
 			left.add_child(space)
-		var made := LabUi.button("%s  (%d)" % [one[1], _of_group(one).size()], show_group.bind(one[0]), &"Compact")
+		var made := LabUi.button("%s  (%d)" % [one[1], _of_group(one).size()], show_group.bind(one[0]), &"Side")
 		made.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		made.toggle_mode = true
 		_groups[one[0]] = made
@@ -217,7 +212,7 @@ func choose(one: Dictionary) -> void:
 	if not need.is_empty():
 		_detail.add_child(LabUi.rule())
 		var count := int(need.get("count", 1))
-		_detail.add_child(LabUi.label("For this experiment", &"Accent"))
+		_detail.add_child(LabUi.label("For this experiment", &"Strong"))
 		_detail.add_child(LabUi.label(LabUi.capital(need.use) + ("  (take %d)" % count if count > 1 else ""), &"", true))
 	_detail.add_child(LabUi.rule())
 	_detail.add_child(LabUi.label(GuideScreen.place_of(app, one.what, one.id), &"Soft", true))
@@ -315,7 +310,6 @@ func _show_list() -> void:
 	rows.clear()
 	(_list.get_parent().get_parent() as ScrollContainer).scroll_vertical = 0
 	for one: Dictionary in shown:
-		_list.add_child(LabUi.rule())
 		var line := _row(one)
 		rows[one.key] = line
 		_list.add_child(line)
@@ -361,7 +355,7 @@ func _row(one: Dictionary) -> Button:
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	line.add_child(title)
 	if _is_out(one):
-		line.add_child(LabGlyph.make(&"check", 13.0, LabUi.SOFT))
+		line.add_child(LabGlyph.make(&"check", 14.0, LabUi.SOFT))
 	if one.what == "reagent":
 		line.add_child(LabUi.label(one.short, &"Small"))
 		var signs := LabUi.row(2)
@@ -393,7 +387,7 @@ func _show_reagent(one: Dictionary) -> void:
 	label.add_child(words)
 	var lines := (reagent.label as String).split("\n")
 	for i: int in lines.size():
-		var text := LabUi.label(lines[i], &"Title" if i == 0 and lines[0].length() < 14 else &"Heading" if i == 0 else &"", true)
+		var text := LabUi.label(lines[i], &"InkTitle" if i == 0 and lines[0].length() < 14 else &"InkHeading" if i == 0 else &"Ink", true)
 		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		words.add_child(text)
 	_detail.add_child(LabUi.label(one.name, &"Heading", true))

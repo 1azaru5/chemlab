@@ -23,10 +23,19 @@ func _build() -> void:
 	var buttons: HBoxContainer = parts.buttons
 	buttons.add_child(LabUi.button("Done", close, &"Primary"))
 	buttons.add_child(LabUi.button("Standard settings", _reset))
+	_to_top()
 
 
 func first_focus() -> Control:
 	return controls["sensitivity"]
+
+
+## The first slider takes the focus before everything has its place, which can scroll it away.
+func _to_top() -> void:
+	for i: int in 2:
+		await get_tree().process_frame
+	if is_inside_tree():
+		scrollers[0].scroll_vertical = 0
 
 
 func _exit_tree() -> void:

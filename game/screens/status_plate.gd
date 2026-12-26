@@ -18,7 +18,7 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size_flags_horizontal = Control.SIZE_SHRINK_END
 	size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	var all := LabUi.column(7)
+	var all := LabUi.column(9)
 	all.custom_minimum_size.x = 272.0
 	add_child(all)
 	var top := LabUi.row(4)
@@ -31,30 +31,27 @@ func _init() -> void:
 		box.add_child(LabUi.label("%d×" % speed, &"Plate"))
 		_speeds[speed] = box
 		top.add_child(box)
-	top.add_child(LabKey.make("T", true))
-	all.add_child(_rule())
+	top.add_child(LabKey.make("T"))
 	var middle := LabUi.row(14)
 	all.add_child(middle)
 	for item: String in EQUIPMENT:
 		var pair := LabUi.row(6)
 		middle.add_child(pair)
-		_worn[item] = LabGlyph.make(&"empty", 14.0, LabUi.ON_PLATE)
+		_worn[item] = LabGlyph.make(&"empty", 14.0, LabUi.TEXT)
 		pair.add_child(_worn[item])
 		_words[item] = LabUi.label(EQUIPMENT[item], &"PlateSoft")
 		pair.add_child(_words[item])
-	all.add_child(_rule())
 	var bottom := LabUi.row(8)
 	all.add_child(bottom)
 	var name_of := LabUi.label("Safety Score", &"Plate")
 	name_of.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom.add_child(name_of)
 	bottom.add_child(score_label)
-	all.add_child(_rule())
 	var keys := LabUi.row(12)
 	all.add_child(keys)
 	for pair: Array in [["Tab", "Notebook"], ["B", "Catalog"], ["P", "Elements"]]:
 		var one := LabUi.row(5)
-		one.add_child(LabKey.make(pair[0], true))
+		one.add_child(LabKey.make(pair[0]))
 		one.add_child(LabUi.label(pair[1], &"PlateSoft"))
 		keys.add_child(one)
 	show_speed(1)
@@ -69,8 +66,8 @@ func show_clock(seconds: float) -> void:
 func show_speed(factor: int) -> void:
 	for speed: int in _speeds:
 		var on := speed == factor
-		_speeds[speed].add_theme_stylebox_override(&"panel", LabUi.flat(LabUi.ON_PLATE if on else Color.TRANSPARENT, LabUi.ON_PLATE, 0, Vector2(7.0, 1.0), 2))
-		(_speeds[speed].get_child(0) as Label).add_theme_color_override(&"font_color", LabUi.INK if on else LabUi.ON_PLATE_SOFT)
+		_speeds[speed].add_theme_stylebox_override(&"panel", LabUi.flat(LabUi.ACCENT if on else Color.TRANSPARENT, LabUi.TEXT, 0, Vector2(7.0, 0.0)))
+		(_speeds[speed].get_child(0) as Label).add_theme_color_override(&"font_color", LabUi.ON_ACCENT if on else LabUi.SOFT)
 
 
 func show_safety(safety: Dictionary) -> void:
@@ -81,8 +78,3 @@ func show_safety(safety: Dictionary) -> void:
 		_worn[item].kind = &"check" if on else &"empty"
 		_words[item].theme_type_variation = &"PlateStrong" if on else &"PlateSoft"
 
-
-func _rule() -> ColorRect:
-	var line := LabUi.rule()
-	line.color = Color(LabUi.ON_PLATE, 0.22)
-	return line

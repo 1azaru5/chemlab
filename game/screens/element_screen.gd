@@ -38,13 +38,13 @@ func _init(new_table: PeriodicTableScreen, new_number: int) -> void:
 func _build() -> void:
 	var elements := table.grid.elements
 	var one := elements[number - 1]
-	var parts := sheet(one.name, "ELEMENT %d" % number)
+	var parts := sheet(one.name, "Element %d" % number)
 	var content: HBoxContainer = parts.content
 	var left := LabUi.column(12)
 	left.custom_minimum_size.x = 250.0
 	content.add_child(left)
-	var tile := LabUi.panel(&"Paper")
-	tile.add_theme_stylebox_override(&"panel", LabUi.flat(ElementGrid.CATEGORIES.get(one.category, LabUi.SHADE), LabUi.INK, 0, Vector2(18.0, 14.0), 0))
+	var tile := LabUi.panel(&"Inset")
+	tile.add_theme_stylebox_override(&"panel", LabUi.flat(ElementGrid.CATEGORIES.get(one.category, LabUi.RAISED), LabUi.INK, 0, Vector2(18.0, 14.0)))
 	left.add_child(tile)
 	var inside := LabUi.column(4)
 	tile.add_child(inside)
@@ -83,7 +83,7 @@ func first_focus() -> Control:
 
 
 static func _line(words: Array[String], looks: Array[StringName]) -> HBoxContainer:
-	var wide: Array[float] = [290.0, 270.0, 80.0, 0.0]
+	var wide: Array[float] = [240.0, 250.0, 62.0, 0.0]
 	var line := LabUi.row(16)
 	line.custom_minimum_size.y = 27.0 * LabUi.text_scale
 	for i: int in 4:

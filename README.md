@@ -132,4 +132,4 @@ The full list is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#accepted-limits)
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The models and pictures are under [CC BY 4.0](LICENSE-assets). The data comes from public sources: see [NOTICE](NOTICE) and [docs/data-licences.md](docs/data-licences.md), which also lists the few values without an open licence.
+The code is under the [MIT licence](LICENSE). The models and pictures are under [CC BY 4.0](LICENSE-assets). The typeface on the screens is Source Sans 3 by Adobe, under the [SIL Open Font License](game/screens/notices/source-sans.txt). The data comes from public sources: see [NOTICE](NOTICE) and [docs/data-licences.md](docs/data-licences.md), which also lists the few values without an open licence.

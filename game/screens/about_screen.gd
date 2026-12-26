@@ -4,11 +4,12 @@ extends LabScreen
 ## licences of the engine and the libraries in it.
 
 const NOTICE := "res://screens/notices/NOTICE.txt"       # a copy of NOTICE in the project root
+const FONT := "res://screens/notices/source-sans.txt"
 const YYJSON := "res://screens/notices/yyjson.txt"       # a copy of core/third_party/yyjson/LICENSE
 
 var pages: Dictionary[String, Button] = {}
 var page: VBoxContainer
-var _head := LabUi.label("", &"Heading")
+var _head := LabUi.label("", &"Section")
 
 
 func _build() -> void:
@@ -18,7 +19,7 @@ func _build() -> void:
 	(parts.content as HBoxContainer).add_child(left)
 	var group := ButtonGroup.new()
 	for one: Array in [["ChemLab", _show_chemlab], ["Data sources", _show_sources], ["Notices", _show_notices], ["Engine and libraries", _show_engine]]:
-		var made := LabUi.toggle(one[0], group, pages.is_empty(), show_page.bind(one[0], one[1]))
+		var made := LabUi.toggle(one[0], group, pages.is_empty(), show_page.bind(one[0], one[1]), &"Side")
 		made.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		pages[one[0]] = made
 		left.add_child(made)
@@ -83,6 +84,9 @@ func _show_engine() -> void:
 	page.add_child(LabUi.rule())
 	page.add_child(LabUi.label("yyjson, which reads the data files", &"Strong", true))
 	page.add_child(LabUi.label(_flowing(_read(YYJSON)), &"", true))
+	page.add_child(LabUi.rule())
+	page.add_child(LabUi.label("Source Sans 3, the typeface on the screens", &"Strong", true))
+	page.add_child(LabUi.label(_flowing(_read(FONT)), &"", true))
 	page.add_child(LabUi.rule())
 	page.add_child(LabUi.label("Parts of the Godot Engine by others", &"Strong", true))
 	var lines: PackedStringArray = []

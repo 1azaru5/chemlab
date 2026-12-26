@@ -41,7 +41,7 @@ func _draw() -> void:
 	if left[-1].distance_to(right[0]) > 0.5:
 		left.append(right[0])
 	left.append_array(right)
-	draw_polyline(left, LabUi.INK, 1.6, true)
+	draw_polyline(left, LabUi.TEXT, 1.6, true)
 	var marks: Array = (entry.get("graduations", {}) as Dictionary).get("marks_mm", [])
 	for mark: Array in marks:
 		var out := _radius_at(profile, mark[1])

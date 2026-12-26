@@ -23,7 +23,7 @@ var _unit := "g"
 var _about: LabItem
 var _entries: VBoxContainer
 var _scroll: ScrollContainer
-var _problem := LabUi.label("", &"Accent", true)
+var _problem := LabUi.label("", &"Error", true)
 var _result := LabUi.label("", &"Strong", true)
 var _marks: Dictionary[String, LabGlyph] = {}
 
@@ -38,7 +38,7 @@ func _init(about: LabItem = null) -> void:
 func _build() -> void:
 	var state := app.lab.session.simulation.guided_state()
 	var guided: bool = state.get("id", "") != ""
-	var parts := sheet("Lab Notebook", (state.title as String).to_upper() if guided else "")
+	var parts := sheet("Lab Notebook", state.title if guided else "")
 	(parts.content as HBoxContainer).add_theme_constant_override(&"separation", 44)
 	var left := LabUi.column(8)
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -54,13 +54,13 @@ func _build() -> void:
 	_entries = scrolling(left, 1.0, 0)
 	_scroll = _entries.get_parent().get_parent()
 	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS
-	left.add_child(LabUi.rule())
+	left.add_child(gap(4))
 	_build_writing(left)
 
 	var right := scrolling(parts.content, 1.0, 8)
 	if guided:
 		_build_answers(right, state)
-		right.add_child(_gap(6))
+		right.add_child(gap(10))
 	_build_calculator(right)
 
 	var buttons: HBoxContainer = parts.buttons
@@ -92,7 +92,11 @@ func close() -> void:
 
 
 func _build_writing(parent: Container) -> void:
-	parent.add_child(LabUi.label("Write down a reading", &"Heading"))
+	var head := LabUi.row(16)
+	parent.add_child(head)
+	head.add_child(LabUi.label("Write down a reading", &"Heading"))
+	_problem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(_problem)
 	var first := LabUi.row(8)
 	parent.add_child(first)
 	first.add_child(what)
@@ -107,9 +111,9 @@ func _build_writing(parent: Container) -> void:
 		second.add_child(units[unit])
 	units[""] = LabUi.toggle("no unit", group, false, _choose_unit.bind(""))
 	second.add_child(units[""])
-	_problem.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_problem.size_flags_vertical = Control.SIZE_FILL
-	second.add_child(_problem)
+	var space := gap(0)
+	space.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	second.add_child(space)
 	second.add_child(LabUi.button("Write it down", write_reading, &"Compact"))
 	var third := LabUi.row(8)
 	parent.add_child(third)
@@ -311,9 +315,3 @@ func _line(words: Array[String], look: StringName, last: Control) -> HBoxContain
 			end.add_child(last)
 		line.add_child(end)
 	return line
-
-
-func _gap(high: float) -> Control:
-	var space := Control.new()
-	space.custom_minimum_size.y = high
-	return space

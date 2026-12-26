@@ -24,12 +24,12 @@ var _ends: Dictionary[int, float] = {}
 
 
 func _init() -> void:
-	add_theme_stylebox_override(&"panel", LabUi.flat(LabUi.ACCENT, Color.WHITE, 0, Vector2(24.0, 14.0), 0))
+	add_theme_stylebox_override(&"panel", LabUi.flat(LabUi.HAZARD, LabUi.LIGHT, 0, Vector2(24.0, 14.0), 0))
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_TOP_WIDE)
 	var line := LabUi.row(22)
 	add_child(line)
-	line.add_child(LabGlyph.make(&"warning", 72.0, Color.WHITE))
+	line.add_child(LabGlyph.make(&"warning", 64.0, LabUi.LIGHT))
 	var words := LabUi.column(4)
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(words)
@@ -46,12 +46,12 @@ func _init() -> void:
 	words.add_child(_choices)
 	for i: int in RESPONSES.size():
 		var box := PanelContainer.new()
-		box.add_theme_stylebox_override(&"panel", LabUi.flat(LabUi.PAPER, LabUi.INK, 0, Vector2(9.0, 5.0)))
+		box.add_theme_stylebox_override(&"panel", LabUi.flat(LabUi.LIGHT, LabUi.INK, 0, Vector2(9.0, 5.0)))
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var inside := LabUi.row(8)
 		box.add_child(inside)
-		inside.add_child(LabKey.make(str(i + 1)))
-		inside.add_child(LabUi.label(RESPONSES[i][1], &"Strong"))
+		inside.add_child(LabKey.make(str(i + 1), true))
+		inside.add_child(LabUi.label(RESPONSES[i][1], &"InkStrong"))
 		_choices.add_child(box)
 	visible = false
 

@@ -17,19 +17,22 @@ func _init(title: String, detail: String) -> void:
 	_title = title
 	_detail = detail
 	can_go_back = false
-	hides_lab = false                # the shaders are drawn once behind the paper
+	shows_bench = true
+	hides_lab = false                # the shaders are drawn once behind the picture
 
 
 func _build() -> void:
 	var centre := CenterContainer.new()
 	body.add_child(centre)
-	var all := LabUi.column(12)
+	var card := LabUi.panel(&"Sheet")
+	centre.add_child(card)
+	var all := LabUi.column(10)
 	all.custom_minimum_size.x = 560.0
-	centre.add_child(all)
+	card.add_child(all)
 	all.add_child(LabUi.label(_title, &"Title", true))
 	all.add_child(LabUi.label(_detail, &"Soft", true))
 	var space := Control.new()
-	space.custom_minimum_size.y = 16.0
+	space.custom_minimum_size.y = 10.0
 	all.add_child(space)
 	_bar.show_percentage = false
 	_bar.max_value = 1.0
@@ -43,7 +46,7 @@ func _build() -> void:
 	_mark.draw.connect(func() -> void:
 		for i: int in 3:
 			var strength := 0.25 + 0.75 * maxf(0.0, cos(_time * 5.0 - i * 1.1))
-			_mark.draw_rect(Rect2(i * 12.0, 9.0, 6.0, 6.0), Color(LabUi.INK, strength)))
+			_mark.draw_rect(Rect2(i * 12.0, 9.0, 6.0, 6.0), Color(LabUi.TEXT, strength)))
 	line.add_child(_mark)
 
 

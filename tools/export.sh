@@ -167,6 +167,7 @@ godot -s "$stage/licences.gd" -- "$out/licences/Godot-Engine.txt"
 cp "$CHEMLAB_ROOT/.tools/godot-cpp/LICENSE.md" "$out/licences/godot-cpp.txt"
 cp "$CHEMLAB_ROOT/core/third_party/yyjson/LICENSE" "$out/licences/yyjson.txt"
 cp "$CHEMLAB_ROOT/docs/data-licences.md" "$out/licences/data-licences.md"
+cp "$CHEMLAB_ROOT/game/screens/notices/source-sans.txt" "$out/licences/source-sans.txt"
 cp "$CHEMLAB_ROOT/LICENSE" "$CHEMLAB_ROOT/LICENSE-assets" "$CHEMLAB_ROOT/NOTICE" "$out/"
 cat >"$out/README.txt" <<TEXT
 ChemLab $version for Linux x86_64
@@ -180,7 +181,7 @@ ChemLab is for learning. Do not plan real experiments with it.
 LICENSE         the program (MIT)
 LICENSE-assets  the 3D models, pictures and light maps (CC BY 4.0)
 NOTICE          notices of the sources the data was taken from
-licences/       the Godot Engine and the libraries in it, and the licences of the data
+licences/       the Godot Engine and the libraries in it, the typeface, and the licences of the data
 TEXT
 for file in ChemLab.x86_64 ChemLab.pck libchemlab.so licences/Godot-Engine.txt; do
     [ -s "$out/$file" ] || { echo "$file is missing from the release" >&2; exit 1; }

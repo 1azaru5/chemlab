@@ -13,7 +13,7 @@ func _init() -> void:
 
 func _build() -> void:
 	var report := app.lab.session.simulation.incident_report()
-	var parts := sheet(report.title, "INCIDENT REPORT")
+	var parts := sheet("Incident Report: " + report.title)
 	var left := scrolling(parts.content, 1.0)
 	for part: Array in [["What happened", report.what_happened], ["Why", report.why], ["Correct practice", report.correct_practice]]:
 		left.add_child(LabUi.label(part[0], &"Heading"))

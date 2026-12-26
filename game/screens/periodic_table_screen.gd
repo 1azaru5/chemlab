@@ -24,15 +24,8 @@ static func file() -> Dictionary:
 func _build() -> void:
 	var elements: Array[Dictionary] = []
 	elements.assign(file().get("elements", []))
-	var all := LabUi.column(10)
-	body.add_child(all)
-	body.add_theme_constant_override(&"margin_top", 22)
-	body.add_theme_constant_override(&"margin_bottom", 20)
-	var head := LabUi.row(24)
-	all.add_child(head)
-	var title := LabUi.label("Periodic table of the Elements", &"Title")
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(title)
+	var parts := sheet("Periodic table of the Elements")
+	var head: HBoxContainer = parts.head
 	search.size_flags_horizontal = Control.SIZE_SHRINK_END
 	search.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	search.custom_minimum_size.x = 340.0
@@ -40,10 +33,9 @@ func _build() -> void:
 	head.add_child(search)
 	grid.set_elements(elements)
 	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	all.add_child(grid)
-	all.add_child(LabUi.rule())
-	var buttons := LabUi.row(12)
-	all.add_child(buttons)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	(parts.content as HBoxContainer).add_child(grid)
+	var buttons: HBoxContainer = parts.buttons
 	buttons.add_child(LabUi.button("Back", close, &"Primary"))
 	_look.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_look_more.size_flags_vertical = Control.SIZE_SHRINK_CENTER

@@ -71,7 +71,7 @@ func show_target(text: String) -> void:
 		var line := LabUi.row(9)
 		var holder := LabUi.row(0)
 		holder.custom_minimum_size.x = 24.0
-		holder.add_child(LabKey.make("", true))
+		holder.add_child(LabKey.make(""))
 		line.add_child(holder)
 		line.add_child(LabUi.label("", &"Plate", true))
 		_lines.append(line)
@@ -104,10 +104,10 @@ func show_notice(text: String, sign_of: StringName = &"") -> void:
 	var line := LabUi.row(9)
 	plate.add_child(line)
 	if sign_of != &"":
-		line.add_child(LabGlyph.make(sign_of, 17.0, LabUi.ON_PLATE))
+		line.add_child(LabGlyph.make(sign_of, 17.0, LabUi.TEXT))
 	var words := LabUi.label(text, &"PlateStrong")
-	var most := 520.0
-	var points := LabUi.size_of(16)
+	var most := 460.0      # clear of the plates in the corners, also with the largest text
+	var points := LabUi.size_of(18)
 	if LabUi.bold_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > most:
 		words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		words.custom_minimum_size.x = most

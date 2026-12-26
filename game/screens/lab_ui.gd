@@ -1,37 +1,51 @@
 class_name LabUi
 extends RefCounted
-## The one look of every screen: colours, the Theme and small builders. Paper with ink for what
-## is read, dark plates for what floats over the lab, and one accent colour that marks where the
-## student is and what is urgent.
+## The one look of every screen: colours, the Theme and small builders. Neutral dark panels that
+## step back behind the lab, one blue accent for the main action and the place the student is at,
+## and red for Hazards and errors only.
 ##
-## Label variations: Display, Title, Heading, Strong, Soft, Small, Accent on paper;
-## Plate, PlateStrong, PlateSoft, PlateNumber on dark plates; BannerTitle, BannerText.
-## Button variations: Primary, Compact, Row. Panel variations: Paper, Card, Plate, BottleLabel.
+## Label variations: Display, Title, Section, Heading, Strong, Soft, Small, Accent, Error;
+## Plate, PlateStrong, PlateSoft, PlateNumber on the plates of the HUD; BannerTitle, BannerText;
+## InkTitle, InkHeading, InkStrong, Ink on something light.
+## Button variations: Primary, Compact, Menu, Side, Row. Panel variations: Sheet, Card, Plate,
+## Inset, BottleLabel.
 
-const PAPER := Color("f7f5ef")
-const SHADE := Color("e9e6dc")
-const RULE := Color("cfcbbf")
-const INK := Color("1c252e")
-const SOFT := Color("55606b")
-const ACCENT := Color("b5381a")
-const PLATE := Color(0.07, 0.09, 0.115, 0.84)
-const ON_PLATE := Color("f4f3ee")
-const ON_PLATE_SOFT := Color("bcc2c8")
+const GROUND := Color("1a1d20")        # title and button bands, wells
+const PANEL := Color("23272b")
+const RAISED := Color("343a40")        # what can be pressed
+const HOVER := Color("434b53")
+const LINE := Color("3c434a")          # between the lines of a table
+const EDGE := Color("76818c")          # around a field
+const TEXT := Color("f2f4f5")
+const SOFT := Color("b6bec6")
+const ACCENT := Color("6fb8f2")        # the bottle caps of the lab, lighter for a dark ground
+const ON_ACCENT := Color("10161b")
+const SELECTED := Color("284c68")
+const ERROR := Color("ff9d8c")
+const HAZARD := Color("c5281c")
+const LIGHT := Color("ffffff")         # a bottle label, a button on the Hazard banner
+const INK := Color("1a1d20")
+const CAP := Color("17497a")           # the lines on a bottle label
+const PLATE := Color(0.103, 0.114, 0.125, 0.9)
 
-const BASE_SIZE := 16
+const REGULAR := preload("res://screens/fonts/SourceSans3-Regular.ttf")
+const SEMIBOLD := preload("res://screens/fonts/SourceSans3-Semibold.ttf")
+
+const BASE_SIZE := 18
 ## Label variation: size, bold, colour.
 const LABELS: Dictionary[StringName, Array] = {
-	&"Display": [46, true, INK], &"Title": [30, true, INK], &"Heading": [18, true, INK],
-	&"Strong": [16, true, INK], &"Soft": [16, false, SOFT], &"Small": [14, false, SOFT],
-	&"Accent": [14, true, ACCENT],
-	&"Plate": [15, false, ON_PLATE], &"PlateStrong": [16, true, ON_PLATE],
-	&"PlateSoft": [14, false, ON_PLATE_SOFT], &"PlateNumber": [21, true, ON_PLATE],
-	&"BannerTitle": [26, true, Color.WHITE], &"BannerText": [18, false, Color.WHITE],
+	&"Display": [54, true, TEXT], &"Title": [32, true, TEXT], &"Section": [25, true, TEXT],
+	&"Heading": [20, true, TEXT], &"Strong": [18, true, TEXT], &"Soft": [18, false, SOFT],
+	&"Small": [16, false, SOFT], &"Accent": [17, true, ACCENT], &"Error": [17, true, ERROR],
+	&"Plate": [17, false, TEXT], &"PlateStrong": [18, true, TEXT],
+	&"PlateSoft": [16, false, SOFT], &"PlateNumber": [24, true, TEXT],
+	&"BannerTitle": [28, true, LIGHT], &"BannerText": [20, false, LIGHT],
+	&"InkTitle": [30, true, INK], &"InkHeading": [20, true, INK], &"InkStrong": [18, true, INK],
+	&"Ink": [18, false, INK],
 }
 
 static var text_scale := 1.0
 static var _theme: Theme
-static var _bold: FontVariation
 
 
 static func theme() -> Theme:
@@ -51,12 +65,15 @@ static func size_of(points: int) -> int:
 	return roundi(points * text_scale)
 
 
+static func font() -> Font:
+	return REGULAR
+
+
 static func bold_font() -> Font:
-	theme()
-	return _bold
+	return SEMIBOLD
 
 
-static func flat(fill: Color, border: Color = Color.TRANSPARENT, width: int = 0, margin := Vector2(12.0, 8.0), radius: int = 3) -> StyleBoxFlat:
+static func flat(fill: Color, border: Color = Color.TRANSPARENT, width: int = 0, margin := Vector2(12.0, 8.0), radius: int = 4) -> StyleBoxFlat:
 	var box := StyleBoxFlat.new()
 	box.bg_color = fill
 	box.border_color = border
@@ -125,7 +142,7 @@ static func capital(text: String) -> String:
 
 static func rule() -> ColorRect:
 	var line := ColorRect.new()
-	line.color = RULE
+	line.color = LINE
 	line.custom_minimum_size = Vector2(0.0, 1.0)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return line
@@ -175,70 +192,78 @@ static func clock(seconds: float) -> String:
 
 
 static func _build() -> void:
-	var font := ThemeDB.fallback_font
-	_bold = FontVariation.new()
-	_bold.base_font = font
-	_bold.variation_embolden = 0.7
-	_theme.default_font = font
-	_theme.set_color(&"font_color", &"Label", INK)
+	# A sign that the font lacks comes from the one in the engine.
+	for one: FontFile in [REGULAR, SEMIBOLD]:
+		one.fallbacks = [ThemeDB.fallback_font]
+	_theme.default_font = REGULAR
+	_theme.set_color(&"font_color", &"Label", TEXT)
 	_theme.set_constant(&"line_spacing", &"Label", 2)
 	for variation: StringName in LABELS:
 		_theme.set_type_variation(variation, &"Label")
 		_theme.set_color(&"font_color", variation, LABELS[variation][2])
 		if LABELS[variation][1]:
-			_theme.set_font(&"font", variation, _bold)
+			_theme.set_font(&"font", variation, SEMIBOLD)
 
-	var focus := flat(Color.TRANSPARENT, ACCENT, 2)
+	var focus := flat(Color.TRANSPARENT, TEXT, 2, Vector2.ZERO, 6)
 	focus.draw_center = false
-	focus.set_expand_margin_all(3.0)
-	_style_button(&"Button", flat(PAPER, INK, 1, Vector2(18.0, 9.0)), flat(SHADE, INK, 1, Vector2(18.0, 9.0)), flat(INK, INK, 1, Vector2(18.0, 9.0)), focus, INK)
-	_theme.set_color(&"font_pressed_color", &"Button", PAPER)
-	_theme.set_color(&"font_hover_pressed_color", &"Button", PAPER)
+	focus.set_expand_margin_all(4.0)
+	# Inside the edge, for what stands close to its neighbours.
+	var focus_inside := flat(Color.TRANSPARENT, TEXT, 2, Vector2.ZERO)
+	focus_inside.draw_center = false
+	var usual := Vector2(18.0, 9.0)
+	_style_button(&"Button", flat(RAISED, RAISED, 0, usual), flat(HOVER, HOVER, 0, usual), flat(ACCENT, ACCENT, 0, usual), focus, TEXT, ON_ACCENT)
 	_theme.set_type_variation(&"Primary", &"Button")
-	_style_button(&"Primary", flat(INK, INK, 1, Vector2(22.0, 11.0)), flat(Color("34424f"), INK, 1, Vector2(22.0, 11.0)), flat(Color.BLACK, INK, 1, Vector2(22.0, 11.0)), focus, PAPER)
-	_theme.set_font(&"font", &"Primary", _bold)
+	var main := Vector2(22.0, 10.0)
+	_style_button(&"Primary", flat(ACCENT, ACCENT, 0, main), flat(ACCENT.lightened(0.25), ACCENT, 0, main), flat(ACCENT.darkened(0.15), ACCENT, 0, main), focus, ON_ACCENT, ON_ACCENT)
+	_theme.set_font(&"font", &"Primary", SEMIBOLD)
 	_theme.set_type_variation(&"Compact", &"Button")
-	_style_button(&"Compact", flat(PAPER, RULE, 1, Vector2(9.0, 3.0)), flat(SHADE, INK, 1, Vector2(9.0, 3.0)), flat(INK, INK, 1, Vector2(9.0, 3.0)), focus, INK)
+	var small := Vector2(10.0, 3.0)
+	_style_button(&"Compact", flat(RAISED, RAISED, 0, small), flat(HOVER, HOVER, 0, small), flat(ACCENT, ACCENT, 0, small), focus, TEXT, ON_ACCENT)
 	for kind: StringName in [&"Button", &"Compact", &"Primary"]:
-		_theme.set_stylebox(&"disabled", kind, flat(SHADE, RULE, 1, Vector2(9.0, 3.0) if kind == &"Compact" else Vector2(18.0, 9.0)))
+		_theme.set_stylebox(&"disabled", kind, flat(PANEL, LINE, 1, small if kind == &"Compact" else main if kind == &"Primary" else usual))
 		_theme.set_color(&"font_disabled_color", kind, SOFT)
-	for state: StringName in [&"font_pressed_color", &"font_hover_pressed_color"]:
-		_theme.set_color(state, &"Compact", PAPER)
-	_theme.set_stylebox(&"normal", &"LineEdit", flat(Color.WHITE, SOFT, 1, Vector2(9.0, 5.0)))
-	_theme.set_stylebox(&"read_only", &"LineEdit", flat(SHADE, RULE, 1, Vector2(9.0, 5.0)))
-	_theme.set_stylebox(&"focus", &"LineEdit", focus)
-	for color: Array in [[&"font_color", INK], [&"font_uneditable_color", INK], [&"font_placeholder_color", SOFT], [&"caret_color", INK], [&"selection_color", Color(ACCENT, 0.25)], [&"font_selected_color", INK]]:
+	# Lists: nothing is drawn around an entry until it is pointed at or chosen.
+	for kind: Array in [[&"Menu", Vector2(0.0, 8.0)], [&"Side", Vector2(10.0, 2.0)], [&"Row", Vector2.ZERO]]:
+		_theme.set_type_variation(kind[0], &"Button")
+		var looks: Array[StyleBoxFlat] = [flat(Color.TRANSPARENT, TEXT, 0, kind[1]), flat(RAISED, TEXT, 0, kind[1]), flat(SELECTED, TEXT, 0, kind[1]), focus_inside.duplicate()]
+		if kind[0] == &"Menu":
+			# The words stand under the title. Only the fill reaches out to the left and right.
+			for look: StyleBoxFlat in looks:
+				look.expand_margin_left = 12.0
+				look.expand_margin_right = 12.0
+		_style_button(kind[0], looks[0], looks[1], looks[2], looks[3], TEXT, TEXT)
+	var field := flat(GROUND, EDGE, 1, Vector2(10.0, 5.0))
+	_theme.set_stylebox(&"normal", &"LineEdit", field)
+	_theme.set_stylebox(&"read_only", &"LineEdit", flat(PANEL, LINE, 1, Vector2(10.0, 5.0)))
+	_theme.set_stylebox(&"focus", &"LineEdit", focus_inside)
+	for color: Array in [[&"font_color", TEXT], [&"font_uneditable_color", TEXT], [&"font_placeholder_color", SOFT], [&"caret_color", ACCENT],
+			[&"selection_color", ACCENT], [&"font_selected_color", ON_ACCENT], [&"clear_button_color", SOFT], [&"clear_button_color_pressed", TEXT]]:
 		_theme.set_color(color[0], &"LineEdit", color[1])
-	var row_focus := flat(SHADE, ACCENT, 0, Vector2.ZERO, 0)
-	row_focus.border_width_left = 4
-	row_focus.draw_center = false
-	_theme.set_type_variation(&"Row", &"Button")
-	_style_button(&"Row", flat(Color.TRANSPARENT, INK, 0, Vector2.ZERO, 0), flat(SHADE, INK, 0, Vector2.ZERO, 0), flat(RULE, INK, 0, Vector2.ZERO, 0), row_focus, INK)
 
-	_theme.set_type_variation(&"Paper", &"PanelContainer")
-	_theme.set_stylebox(&"panel", &"Paper", flat(PAPER, RULE, 1, Vector2(16.0, 14.0), 4))
-	_theme.set_type_variation(&"Card", &"PanelContainer")
-	_theme.set_stylebox(&"panel", &"Card", flat(PAPER, INK, 1, Vector2(32.0, 28.0), 4))
+	for kind: Array in [[&"Sheet", flat(Color(PANEL, 0.97), LINE, 0, Vector2(20.0, 18.0), 6)], [&"Card", flat(PANEL, EDGE, 1, Vector2(30.0, 26.0), 6)],
+			[&"Plate", flat(PLATE, INK, 0, Vector2(14.0, 11.0), 6)], [&"Inset", flat(RAISED, INK, 0, Vector2(12.0, 9.0))]]:
+		_theme.set_type_variation(kind[0], &"PanelContainer")
+		_theme.set_stylebox(&"panel", kind[0], kind[1])
+	# White with a blue line above and below the words, as on the bottles.
+	var on_bottle := flat(LIGHT, CAP, 0, Vector2(14.0, 14.0), 2)
+	on_bottle.border_width_top = 4
+	on_bottle.border_width_bottom = 4
 	_theme.set_type_variation(&"BottleLabel", &"PanelContainer")
-	_theme.set_stylebox(&"panel", &"BottleLabel", flat(Color.WHITE, INK, 2, Vector2(14.0, 10.0), 2))
-	_theme.set_type_variation(&"Plate", &"PanelContainer")
-	_theme.set_stylebox(&"panel", &"Plate", flat(PLATE, INK, 0, Vector2(12.0, 8.0), 4))
+	_theme.set_stylebox(&"panel", &"BottleLabel", on_bottle)
+	_theme.set_stylebox(&"panel", &"TooltipPanel", flat(GROUND, EDGE, 1, Vector2(10.0, 5.0)))
+	_theme.set_color(&"font_color", &"TooltipLabel", TEXT)
 
-	var groove := flat(RULE, INK, 0, Vector2(0.0, 2.0), 0)
-	_theme.set_stylebox(&"slider", &"HSlider", groove)
-	_theme.set_stylebox(&"grabber_area", &"HSlider", flat(INK, INK, 0, Vector2(0.0, 2.0), 0))
-	_theme.set_stylebox(&"grabber_area_highlight", &"HSlider", flat(INK, INK, 0, Vector2(0.0, 2.0), 0))
+	_theme.set_stylebox(&"slider", &"HSlider", flat(HOVER, INK, 0, Vector2(0.0, 2.0), 2))
+	for part: StringName in [&"grabber_area", &"grabber_area_highlight"]:
+		_theme.set_stylebox(part, &"HSlider", flat(ACCENT, INK, 0, Vector2(0.0, 2.0), 2))
 	_theme.set_stylebox(&"focus", &"HSlider", focus)
-	_theme.set_icon(&"grabber", &"HSlider", _knob(INK))
+	_theme.set_icon(&"grabber", &"HSlider", _knob(TEXT))
 	_theme.set_icon(&"grabber_highlight", &"HSlider", _knob(ACCENT))
 	for bar: StringName in [&"VScrollBar", &"HScrollBar"]:
-		_theme.set_stylebox(&"scroll", bar, flat(SHADE, INK, 0, Vector2(4.0, 4.0), 0))
-		_theme.set_stylebox(&"scroll_focus", bar, flat(SHADE, INK, 0, Vector2(4.0, 4.0), 0))
-		_theme.set_stylebox(&"grabber", bar, flat(SOFT, INK, 0, Vector2(4.0, 4.0), 0))
-		_theme.set_stylebox(&"grabber_highlight", bar, flat(INK, INK, 0, Vector2(4.0, 4.0), 0))
-		_theme.set_stylebox(&"grabber_pressed", bar, flat(INK, INK, 0, Vector2(4.0, 4.0), 0))
-	_theme.set_stylebox(&"background", &"ProgressBar", flat(RULE, INK, 0, Vector2.ZERO, 0))
-	_theme.set_stylebox(&"fill", &"ProgressBar", flat(INK, INK, 0, Vector2.ZERO, 0))
+		for part: Array in [[&"scroll", Color.TRANSPARENT], [&"scroll_focus", Color.TRANSPARENT], [&"grabber", HOVER], [&"grabber_highlight", EDGE], [&"grabber_pressed", SOFT]]:
+			_theme.set_stylebox(part[0], bar, flat(part[1], INK, 0, Vector2(4.0, 4.0)))
+	_theme.set_stylebox(&"background", &"ProgressBar", flat(HOVER, INK, 0, Vector2.ZERO, 2))
+	_theme.set_stylebox(&"fill", &"ProgressBar", flat(ACCENT, INK, 0, Vector2.ZERO, 2))
 	_set_sizes()
 
 
@@ -246,24 +271,34 @@ static func _set_sizes() -> void:
 	theme()
 	_theme.default_font_size = size_of(BASE_SIZE)
 	_theme.set_font_size(&"font_size", &"Button", size_of(BASE_SIZE))
-	_theme.set_font_size(&"font_size", &"Primary", size_of(17))
-	_theme.set_font_size(&"font_size", &"Compact", size_of(14))
+	_theme.set_font_size(&"font_size", &"Primary", size_of(19))
+	_theme.set_font_size(&"font_size", &"Compact", size_of(16))
+	_theme.set_font_size(&"font_size", &"Menu", size_of(19))
+	_theme.set_font_size(&"font_size", &"Side", size_of(17))
+	_theme.set_font_size(&"font_size", &"TooltipLabel", size_of(16))
 	_theme.set_font_size(&"font_size", &"LineEdit", size_of(BASE_SIZE))
 	for variation: StringName in LABELS:
 		_theme.set_font_size(&"font_size", variation, size_of(LABELS[variation][0]))
 
 
-static func _style_button(kind: StringName, normal: StyleBox, hover: StyleBox, pressed: StyleBox, focus: StyleBox, text: Color) -> void:
+static func _style_button(kind: StringName, normal: StyleBox, hover: StyleBox, pressed: StyleBox, focus: StyleBox, text: Color, text_pressed: Color) -> void:
 	_theme.set_stylebox(&"normal", kind, normal)
 	_theme.set_stylebox(&"hover", kind, hover)
 	_theme.set_stylebox(&"pressed", kind, pressed)
 	_theme.set_stylebox(&"hover_pressed", kind, pressed)
 	_theme.set_stylebox(&"focus", kind, focus)
-	for state: StringName in [&"font_color", &"font_hover_color", &"font_focus_color", &"font_pressed_color", &"font_hover_pressed_color"]:
+	for state: StringName in [&"font_color", &"font_hover_color", &"font_focus_color"]:
 		_theme.set_color(state, kind, text)
+	for state: StringName in [&"font_pressed_color", &"font_hover_pressed_color"]:
+		_theme.set_color(state, kind, text_pressed)
 
 
+## A round knob with a smooth edge.
 static func _knob(color: Color) -> ImageTexture:
-	var picture := Image.create_empty(12, 24, false, Image.FORMAT_RGBA8)
-	picture.fill(color)
+	var side := 20
+	var picture := Image.create_empty(side, side, false, Image.FORMAT_RGBA8)
+	for x: int in side:
+		for y: int in side:
+			var out := Vector2(x + 0.5, y + 0.5).distance_to(Vector2(side, side) * 0.5)
+			picture.set_pixel(x, y, Color(color, clampf(side * 0.5 - out, 0.0, 1.0)))
 	return ImageTexture.create_from_image(picture)
