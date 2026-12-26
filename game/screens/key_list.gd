@@ -59,7 +59,9 @@ func _init(groups_wide: int = 1) -> void:
 		for entry: Array in group[1]:
 			var line := LabUi.row(12)
 			var keys := LabUi.row(3)
-			keys.custom_minimum_size.x = KEYS_WIDE[number % groups_wide % 2] * LabUi.text_scale
+			var wide := KEYS_WIDE[number % groups_wide % 2]
+			keys.custom_minimum_size.x = wide * LabUi.text_scale
+			theme_changed.connect(func() -> void: keys.custom_minimum_size.x = wide * LabUi.text_scale)
 			keys.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 			line.add_child(keys)
 			for key: Variant in entry[0]:

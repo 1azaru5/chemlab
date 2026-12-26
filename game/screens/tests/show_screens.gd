@@ -43,6 +43,33 @@ func _back() -> void:
 	await d.wait(0.05)
 
 
+## Changes the text size in the settings while a menu is open under them. Afterwards the menu has
+## to be as wide as one that is built with that size.
+func _resize_text(title: String) -> void:
+	var menu := app.front()
+	var usual := LabUi.text_scale
+	for size: float in [1.0 if usual > 1.2 else 1.3, usual]:
+		app.open(SettingsScreen.new())
+		await d.wait(0.05)
+		app.settings.set_value("text_size", size)
+		await _back()
+		await _look("%s_%d" % [title, roundi(size * 100.0)])
+		var now := _widths(menu)
+		app.open(menu.get_script().new())
+		await d.wait(0.05)
+		var wanted := _widths(app.front())
+		await _back()
+		d.check(now == wanted, "%s with text size %.2f has the widths of a new one: %s, %s" % [title, size, now, wanted])
+
+
+func _widths(menu: LabScreen) -> Array[int]:
+	var found: Array[int] = []
+	for one: Node in menu.find_children("*", "Control", true, false):
+		if one is PanelContainer or one is BaseButton or one is LabKey or (one is Label and one.get_parent() is HBoxContainer):
+			found.append(roundi((one as Control).size.x))
+	return found
+
+
 func _tour() -> void:
 	var window := Vector2i(1366, 768)
 	var text := 1.0
@@ -59,6 +86,7 @@ func _tour() -> void:
 	app.settings.set_value("text_size", text)
 	app.go_to_menu()
 	await _look("01_menu")
+	await _resize_text("25_menu")
 	await _show(SettingsScreen.new(), "02_settings")
 	await _back()
 	var table := PeriodicTableScreen.new()
@@ -120,6 +148,7 @@ func _tour() -> void:
 	await _look("19_catalog_nothing")
 	await _back()
 	await _show(PauseScreen.new(), "20_pause")
+	await _resize_text("26_pause")
 	await _back()
 	await _show(ReportScreen.new(), "21_grade")
 	await _back()

@@ -1,9 +1,21 @@
-ChemLab: notices for the data in data/
+ChemLab: notices for the data in data/ and for the typeface
 
 ChemLab itself is under the MIT licence. The numbers in data/ were collected from the sources
 in data/sources.json; every value there names its source. This file holds the notices and
 credits that some of those sources ask for. What is not freely licensed is listed in
-docs/data-licences.md. This file is about the data only, not about the program libraries.
+docs/data-licences.md. The typeface on the screens has its notice right below. This file is
+not about the program libraries.
+
+
+----------------------------------------------------------------------------------------
+
+Typeface: Source Sans 3
+
+Copyright 2010-2024 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All
+Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
+This Font Software is licensed under the SIL Open Font License, Version 1.1. The font files are
+unmodified. The full licence is in game/screens/notices/source-sans.txt, in a release in
+licences/source-sans.txt, and in the program under About and licences, Engine and libraries.
 
 
 ----------------------------------------------------------------------------------------

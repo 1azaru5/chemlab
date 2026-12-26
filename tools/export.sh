@@ -180,7 +180,7 @@ ChemLab is for learning. Do not plan real experiments with it.
 
 LICENSE         the program (MIT)
 LICENSE-assets  the 3D models, pictures and light maps (CC BY 4.0)
-NOTICE          notices of the sources the data was taken from
+NOTICE          notices of the typeface and of the sources the data was taken from
 licences/       the Godot Engine and the libraries in it, the typeface, and the licences of the data
 TEXT
 for file in ChemLab.x86_64 ChemLab.pck libchemlab.so licences/Godot-Engine.txt; do
