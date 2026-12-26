@@ -41,6 +41,7 @@ ChemLab is developed on a laptop with 2 cores and 8 GB of memory.
   | `tools/export.sh` | Build the Linux release in `build/release/` (about a minute). Run it again after any change to `core/`, `data/` or `game/` |
 
 - After adding or changing game assets, run `.tools/godot --headless --path game --import`.
+- `main` holds what works; larger changes get a branch of their own.
 
 ## Accepted limits
 
