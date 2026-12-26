@@ -5,6 +5,9 @@ extends Node3D
 ##
 ## Nothing here runs every frame, except for a moment while a liquid sways or drops fall.
 
+## A drop from the tip of a burette has fallen as far as set_fall() says.
+signal drop_landed
+
 const MODELS := "res://assets/apparatus/%s.glb"
 ## Apparatus that hangs, leans or is held, and therefore has no shadow of its own on the bench.
 const NO_SHADOW: Array[String] = ["burette_50", "pipette_10", "pipette_25", "filter_funnel", "filter_paper",
@@ -641,6 +644,7 @@ func _need_effects() -> ContainerEffects:
 		_effects.name = "Effects"
 		add_child(_effects)
 		_effects.set_light(_tint)
+		_effects.drop_landed.connect(drop_landed.emit)
 	return _effects
 
 

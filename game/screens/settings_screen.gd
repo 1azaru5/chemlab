@@ -7,6 +7,7 @@ const SWITCH: Dictionary[String, Variant] = {"Off": false, "On": true}
 const SMOOTHING: Dictionary[String, Variant] = {"Off": 0, "2×": 1, "4×": 2}
 
 var controls: Dictionary[String, Control] = {}
+var _sample := AudioStreamPlayer.new()   # so that the student hears how loud it is
 
 
 func _build() -> void:
@@ -14,6 +15,12 @@ func _build() -> void:
 	var left := scrolling(parts.content, 0.62, 14)
 	_slider(left, "sensitivity", "Mouse sensitivity", 0.1, func(value: float) -> String: return "%.1f" % value)
 	_slider(left, "field_of_view", "Field of view", 5.0, func(value: float) -> String: return "%.0f°" % value)
+	_slider(left, "volume", "Sound volume", 0.05, func(value: float) -> String: return "%.0f %%" % (value * 100.0) if value > 0.0 else "Off")
+	_sample.stream = LabSound.ONCE[&"glass_down_small"]
+	add_child(_sample)
+	(controls["volume"] as HSlider).value_changed.connect(func(_now: float) -> void:
+		if not _sample.playing:
+			_sample.play())
 	_choice(left, "invert_y", "Inverted look", "Moving the mouse up looks down.", SWITCH)
 	_choice(left, "text_size", "Text size", "", SIZES)
 	_choice(left, "full_screen", "Full screen", "", SWITCH)
@@ -71,9 +78,11 @@ func _slider(parent: Container, what: String, title: String, step: float, words:
 
 
 func _choice(parent: Container, what: String, title: String, detail: String, choices: Dictionary[String, Variant]) -> void:
-	var line := LabUi.column(6)
+	# Off and On stand beside their title, so that all settings fit without scrolling.
+	var line: BoxContainer = LabUi.row() if choices == SWITCH else LabUi.column(6)
 	parent.add_child(line)
 	var words := LabUi.column(0)
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(words)
 	words.add_child(LabUi.label(title, &"Strong", true))
@@ -81,6 +90,7 @@ func _choice(parent: Container, what: String, title: String, detail: String, cho
 		words.add_child(LabUi.label(detail, &"Small", true))
 	var group := ButtonGroup.new()
 	var set_of := LabUi.row(4)
+	set_of.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(set_of)
 	for name_of: String in choices:
 		var one := LabUi.button(name_of, func() -> void: app.settings.set_value(what, choices[name_of]))

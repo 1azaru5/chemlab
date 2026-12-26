@@ -77,6 +77,9 @@ func _play() -> void:
 	d.check(screen != null, "settings open")
 	await _key(KEY_RIGHT)
 	d.check(is_equal_approx(app.settings.values.sensitivity, 1.1), "an arrow key moves the slider: %s" % app.settings.values.sensitivity)
+	(screen.controls["volume"] as Control).grab_focus()
+	await _key(KEY_LEFT)
+	d.check(is_equal_approx(app.settings.values.volume, 0.95) and is_equal_approx(AudioServer.get_bus_volume_linear(0), 0.95), "the volume is turned down: %s" % app.settings.values.volume)
 	await _click((screen.controls["invert_y"] as Node).get_child(1) as Control)
 	await _shot("settings")
 	await _click((screen.controls["text_size"] as Node).get_child(2) as Control)
@@ -86,7 +89,7 @@ func _play() -> void:
 	await _shot("menu_largest")
 	var again := LabSettings.new()
 	again.load_file()
-	d.check(again.values.invert_y and is_equal_approx(again.values.sensitivity, 1.1) and is_equal_approx(again.values.text_size, 1.3), "the settings are kept: %s" % again.values)
+	d.check(again.values.invert_y and is_equal_approx(again.values.sensitivity, 1.1) and is_equal_approx(again.values.volume, 0.95) and is_equal_approx(again.values.text_size, 1.3), "the settings are kept: %s" % again.values)
 
 	# Into every Guided Experiment and back.
 	for id: String in MainMenu.ORDER:

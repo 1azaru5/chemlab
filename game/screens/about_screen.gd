@@ -47,7 +47,7 @@ func show_page(title: String, fill: Callable) -> void:
 func _show_chemlab() -> void:
 	for words: String in [
 			"ChemLab is a chemistry laboratory for undergraduate students. The amounts, the heat, the pH and the speed of the Reactions are calculated from published data while you work.",
-			"The program is free and open source. Its code is under the MIT licence. Its 3D models and pictures were made for ChemLab and are under CC BY.",
+			"The program is free and open source. Its code is under the MIT licence. Its 3D models, pictures and sounds were made for ChemLab and are under CC BY.",
 			"The numbers come from public sources. Every one is listed under Data sources with its licence. The notices that some of them ask for are under Notices.",
 			"ChemLab is for learning. Do not plan real experiments with it: real Reagents and glassware need real supervision, a risk assessment and the safety data sheet."]:
 		page.add_child(LabUi.label(words, &"", true))

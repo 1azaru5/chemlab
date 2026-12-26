@@ -179,7 +179,7 @@ The keys are listed in the program: press Esc in the lab.
 ChemLab is for learning. Do not plan real experiments with it.
 
 LICENSE         the program (MIT)
-LICENSE-assets  the 3D models, pictures and light maps (CC BY 4.0)
+LICENSE-assets  the 3D models, pictures, light maps and sounds (CC BY 4.0)
 NOTICE          notices of the typeface and of the sources the data was taken from
 licences/       the Godot Engine and the libraries in it, the typeface, and the licences of the data
 TEXT

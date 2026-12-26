@@ -11,6 +11,9 @@ signal event_happened(event: Dictionary)
 signal item_added(item: LabItem)
 signal item_removed(item: LabItem)
 signal item_changed(item: LabItem)
+## Something was put down, put into something else, dropped or knocked over. `speed` is that of a
+## fall in m/s, 0 when it was put there by hand.
+signal landed(item: LabItem, speed: float)
 ## The Safety Score, the protective equipment or the active Hazards may have changed.
 signal safety_changed(safety: Dictionary)
 ## Somebody answered a Hazard. `result` is that of LabSimulation.respond().
@@ -401,6 +404,7 @@ func _settled(item: LabItem) -> void:
 	refresh(item)
 	_update_tips()
 	changed = true
+	landed.emit(item, 0.0)
 
 
 func _tell_position(item: LabItem) -> void:
@@ -477,19 +481,21 @@ func fall(item: LabItem, floor_y: float) -> Dictionary:
 	var pose := item.global_transform
 	pose.origin.y = floor_y
 	item.held = false
-	var result := {"ok": true, "broke": false}
-	if item.id == 0 or item.meter != null:
-		put_down(item, pose)
-		return result
 	put_down(item, pose)
-	return simulation.drop(item.id, sqrt(2.0 * 9.81 * fallen))
+	var speed := sqrt(2.0 * 9.81 * fallen)
+	landed.emit(item, speed)
+	if item.id == 0 or item.meter != null:
+		return {"ok": true, "broke": false}
+	return simulation.drop(item.id, speed)
 
 
 ## Knocks over a standing Apparatus. The rim of a falling rod hits at sqrt(3 g h).
 func knock(item: LabItem) -> bool:
 	if item.fixed or item.broken or item.id == 0:
 		return false
-	var result := simulation.drop(item.id, sqrt(3.0 * 9.81 * item.height))
+	var speed := sqrt(3.0 * 9.81 * item.height)
+	var result := simulation.drop(item.id, speed)
+	landed.emit(item, speed)
 	item.view.disturb(1.0)
 	return result.get("broke", false)
 

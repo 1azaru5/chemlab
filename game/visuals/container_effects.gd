@@ -4,7 +4,11 @@ extends Node3D
 ## when it is first needed, then hidden and shown again. The shaders move everything, so an
 ## effect costs no processor time, and a hidden one costs nothing.
 
+## A falling drop has reached the end of its fall.
+signal drop_landed
+
 const DROP_ML := 0.05
+const DROP_RADIUS_M := 0.0023        # `size` in drop.gdshader
 ## Above this flow drops join into a stream.
 const STREAM_ML_PER_S := 1.6
 const FALLING_DROPS := 8
@@ -15,6 +19,8 @@ var _flow := 0.0
 var _clock := 0.0
 var _single := -1.0
 var _splash := -1.0
+var _interval := 1.0                 # between two drops, as the shader has it
+var _fall_s := 0.0                   # that a drop needs from the tip to where it lands
 
 
 func _init() -> void:
@@ -24,10 +30,13 @@ func _init() -> void:
 func _process(delta: float) -> void:
 	var busy := false
 	if _flow > 0.0 and _flow < STREAM_ML_PER_S:
+		_count_drops(_clock, _clock + delta)
 		_clock += delta
 		_give(&"drops", &"clock", _clock)
 		busy = true
 	elif _single >= 0.0:
+		if _single < _interval + _fall_s and _single + delta >= _interval + _fall_s:
+			drop_landed.emit()
 		_single += delta
 		_give(&"drops", &"clock", _single)
 		busy = _single < 1.2
@@ -44,6 +53,12 @@ func _process(delta: float) -> void:
 			_nodes[&"splash"].visible = false
 	if not busy:
 		set_process(false)
+
+
+## As in drop.gdshader: a drop leaves the tip at every multiple of the interval.
+func _count_drops(from: float, to: float) -> void:
+	if floorf((from - _fall_s) / _interval) < floorf((to - _fall_s) / _interval):
+		drop_landed.emit()
 
 
 func set_light(light: Vector4) -> void:
@@ -132,10 +147,13 @@ func has_flame() -> bool:
 func flow(mL_per_s: float, color: Color, cloud: Color, fall: float, at: Vector3) -> void:
 	_flow = mL_per_s
 	var dropping := mL_per_s > 0.0 and mL_per_s < STREAM_ML_PER_S
-	_show_drops(dropping, color, cloud, fall, at)
+	# A single drop that is still falling is not taken away by the news that nothing flows.
+	if dropping or _single < 0.0:
+		_show_drops(dropping, color, cloud, fall, at)
 	if dropping:
 		_single = -1.0
-		_give(&"drops", &"interval", DROP_ML / mL_per_s)
+		_interval = DROP_ML / mL_per_s
+		_give(&"drops", &"interval", _interval)
 		set_process(true)
 	var pouring := mL_per_s >= STREAM_ML_PER_S
 	if pouring and not _nodes.has(&"stream"):
@@ -155,9 +173,13 @@ func flow(mL_per_s: float, color: Color, cloud: Color, fall: float, at: Vector3)
 func drip(color: Color, cloud: Color, fall: float, at: Vector3) -> void:
 	if _flow > 0.0:
 		return
+	if _single >= 0.0 and _single < _interval + _fall_s:
+		# Only one is drawn at a time, but the one before has fallen as well.
+		drop_landed.emit()
 	_show_drops(true, color, cloud, fall, at)
 	(_nodes[&"drops"] as MultiMeshInstance3D).multimesh.visible_instance_count = 1
-	_give(&"drops", &"interval", 0.25)
+	_interval = 0.25
+	_give(&"drops", &"interval", _interval)
 	_single = 0.0
 	set_process(true)
 
@@ -207,6 +229,7 @@ func _show_drops(on: bool, color: Color, cloud: Color, fall: float, at: Vector3)
 	_give(&"drops", &"color", Vector4(clear.x, clear.y, clear.z, cloud.a) if cloud.a < 0.3 else Vector4(cloud.r, cloud.g, cloud.b, cloud.a))
 	_give(&"drops", &"count", float(FALLING_DROPS))
 	_give(&"drops", &"fall", fall)
+	_fall_s = sqrt(maxf(fall - DROP_RADIUS_M, 0.0) / 4.905)
 
 
 ## Returns null while an effect that is off has never been needed.

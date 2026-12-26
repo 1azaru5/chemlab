@@ -5,9 +5,11 @@ extends RefCounted
 signal changed
 
 const DEFAULTS: Dictionary[String, Variant] = {"sensitivity": 1.0, "field_of_view": 70.0, "invert_y": false,
-		"text_size": 1.0, "full_screen": false, "smoothing": 1}
-const LEAST: Dictionary[String, float] = {"sensitivity": 0.2, "field_of_view": 50.0, "text_size": 1.0, "smoothing": 0.0}
-const MOST: Dictionary[String, float] = {"sensitivity": 3.0, "field_of_view": 100.0, "text_size": 1.3, "smoothing": 2.0}
+		"volume": 1.0, "text_size": 1.0, "full_screen": false, "smoothing": 1}
+const LEAST: Dictionary[String, float] = {"sensitivity": 0.2, "field_of_view": 50.0, "volume": 0.0, "text_size": 1.0,
+		"smoothing": 0.0}
+const MOST: Dictionary[String, float] = {"sensitivity": 3.0, "field_of_view": 100.0, "volume": 1.0, "text_size": 1.3,
+		"smoothing": 2.0}
 
 ## Tests choose another file, so that they leave the student's own settings alone.
 static var path := "user://settings.cfg"
@@ -54,6 +56,10 @@ func _fit(what: String, value: Variant) -> Variant:
 func apply(window: Window, player: LabPlayer) -> void:
 	if LabUi.text_scale != values.text_size:
 		LabUi.set_text_scale(values.text_size)
+	# 0 has no value in decibels, so silence is a switch of its own.
+	AudioServer.set_bus_mute(0, values.volume <= 0.0)
+	if values.volume > 0.0:
+		AudioServer.set_bus_volume_linear(0, values.volume)
 	window.msaa_3d = values.smoothing as Viewport.MSAA
 	var mode := Window.MODE_FULLSCREEN if values.full_screen else Window.MODE_WINDOWED
 	if values.full_screen != (window.mode == Window.MODE_FULLSCREEN or window.mode == Window.MODE_EXCLUSIVE_FULLSCREEN):

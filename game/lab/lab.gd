@@ -1,7 +1,7 @@
 class_name LabGame
 extends Node3D
 ## The laboratory and everything the student does in it. Screens find the parts here: `session`,
-## `player`, `hand`, `close_up`, `stock` and `prompt`.
+## `player`, `hand`, `close_up`, `stock`, `sound` and `prompt`.
 
 ## The data is loaded and the shaders are drawn once. start_session() may be called now.
 signal prepared
@@ -21,6 +21,7 @@ var hand := LabHand.new()
 var close_up := CloseUp.new()
 var stock := LabStock.new()
 var prompt := LabPrompt.new()
+var sound := LabSound.new()
 var frame_saver := FrameSaver.new()
 var is_prepared := false
 
@@ -31,7 +32,7 @@ var _told_at := Vector3.INF
 func _ready() -> void:
 	if start_at_once and get_tree().current_scene == self:
 		# Started as the program itself: the menu comes first and opens the lab.
-		for part: Node in [session, player, hand, close_up, stock, prompt, frame_saver]:
+		for part: Node in [session, player, hand, close_up, stock, prompt, sound, frame_saver]:
 			part.free()
 		get_tree().change_scene_to_file.call_deferred(MENU)
 		return
@@ -42,6 +43,7 @@ func _ready() -> void:
 	close_up.name = "CloseUp"
 	stock.name = "Stock"
 	prompt.name = "Prompt"
+	sound.name = "Sound"
 	frame_saver.name = "FrameSaver"
 	add_child(session)
 	add_child(player)
@@ -49,6 +51,7 @@ func _ready() -> void:
 	add_child(hand)
 	add_child(stock)
 	add_child(prompt)
+	add_child(sound)               # after the Session and the hand, so that it hears of things in the same frame
 	close_up.player = player
 	player.enabled = false
 	player.stand_at(room.places(&"player_start")[0].global_transform)
@@ -65,6 +68,7 @@ func _ready() -> void:
 	await _next_picture()
 	stock.setup(session, room)
 	hand.setup(session, stock, player, close_up)
+	sound.setup(session, hand)
 	hand.prompt_changed.connect(prompt.show_target)
 	hand.message.connect(prompt.show_message)
 	session.ended.connect(func() -> void: set_playing(false))
@@ -100,6 +104,7 @@ func stop() -> void:
 	close_up.leave()
 	session.stop()
 	set_playing(false)
+	sound.silence()
 
 
 ## Lets a loading screen draw its next step before a long piece of work.

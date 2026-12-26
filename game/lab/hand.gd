@@ -21,6 +21,9 @@ signal shelf_requested(reagent: String)
 signal reading_requested(item: LabItem)
 signal board_requested(kind: StringName)
 signal reading_noted(item: LabItem, text: String)
+## A single drop, or a few grains, went from the hand into something.
+signal drop_fell(at: Vector3)
+signal grains_fell(at: Vector3)
 
 const REACH_M := 2.1
 const HOLD := Vector3(0.2, -0.2, -0.48)          # of the middle of a held thing, before the eyes
@@ -64,6 +67,10 @@ var tilt := GENTLE               # how far the held thing is tilted, 0 to 1
 var opening := 0.0               # of the stopcock that was turned last
 var scoop := 0.4                 # how full the spatula is taken, 0 to 1
 var cabinet_choice := 0
+## What runs from the hand or the tap at this moment, and where it lands.
+var flow_mL_s := 0.0
+var flow_g_s := 0.0
+var flow_at := Vector3.ZERO
 
 var _ghost := MeshInstance3D.new()
 var _ghost_look := StandardMaterial3D.new()
@@ -274,6 +281,7 @@ func _stop() -> void:
 		return
 	var last := _doing
 	_doing = {}
+	_flows_no_more()
 	_stream.stop()
 	if last.has("end"):
 		(last.end as Callable).call()
@@ -606,6 +614,7 @@ func _let_go() -> void:
 func _on_item_removed(item: LabItem) -> void:
 	if item == held:
 		_doing = {}
+		_flows_no_more()
 		_stream.stop()
 		_release()
 	if item == target:
@@ -627,6 +636,7 @@ func _on_event(event: Dictionary) -> void:
 	if event.type == "broke" and held != null and held.id == int(event.get("apparatus", 0)):
 		var item := held
 		_doing = {}
+		_flows_no_more()
 		_stream.stop()
 		_release()
 		item.set_pose(Transform3D(Basis.IDENTITY, Vector3(item.global_position.x, session.surface_below(item.global_position), item.global_position.z)))
@@ -636,6 +646,7 @@ func _on_event(event: Dictionary) -> void:
 func _on_started(options_of: Dictionary) -> void:
 	_random.seed = int(options_of.get("seed", 1))
 	_doing = {}
+	_flows_no_more()
 	_stream.stop()
 	held = null
 	target = null
@@ -928,11 +939,16 @@ func rate() -> float:
 
 
 func _pour_step(seconds: float) -> Dictionary:
+	# Asked before the pour: what is left of a liquid afterwards may be too little to count as one.
+	var solid := _pours_solid()
 	var result := _transfer(rate() * seconds)
 	if not result.ok:
 		return result
 	_doing["moved"] = _doing.get("moved", 0.0) + result.moved
-	if not _pours_solid() and (_receiver != null or _doing.has("sink")):
+	flow_at = _landing()
+	flow_g_s = result.moved / seconds if solid else 0.0
+	flow_mL_s = result.moved / seconds if not solid else 0.0
+	if not solid and (_receiver != null or _doing.has("sink")):
 		var speed: float = result.moved / seconds
 		if speed > 0.0:
 			_stream.pour(_lip(), _landing(), speed, held.view.pour_color(), held.view.pour_cloud())
@@ -948,10 +964,15 @@ func _pour_step(seconds: float) -> Dictionary:
 
 func _pour_tap() -> Dictionary:
 	if _pours_solid():
-		return _transfer(SLOWEST_G_S * 0.5)
+		var grains := _transfer(SLOWEST_G_S * 0.5)
+		if grains.ok and grains.moved > 0.0:
+			grains_fell.emit(_landing())
+		return grains
 	var result := _transfer(DROP_ML)
 	if result.ok and _receiver != null:
 		_receiver.view.disturb(0.3)
+		if result.moved > 0.0:
+			drop_fell.emit(_landing())
 	return result
 
 
@@ -1062,6 +1083,8 @@ func _dispense_step(seconds: float) -> Dictionary:
 		return {"ok": false, "message": "The pipette has run out."}
 	if result.ok:
 		_receiver.view.disturb(0.1)
+		flow_at = _receiver.view.surface_point()
+		flow_mL_s = result.get("dispensed_mL", 0.0) / seconds
 	return result
 
 
@@ -1119,6 +1142,7 @@ func _tip_load(into: LabItem) -> Dictionary:
 		_load = {}
 		_show_load()
 		session.refresh(into)
+		grains_fell.emit(into.view.surface_point())
 	return result
 
 
@@ -1176,6 +1200,16 @@ func _turn_step(_seconds: float, item: LabItem) -> Dictionary:
 		return {"ok": true}
 	_doing["turned"] = false
 	return session.turn_stopcock(item, opening)
+
+
+## What is being swirled or stirred by hand at this moment, or null.
+func stirred() -> LabItem:
+	return _stirred if is_instance_valid(_stirred) else null
+
+
+func _flows_no_more() -> void:
+	flow_mL_s = 0.0
+	flow_g_s = 0.0
 
 
 func _start_stirring() -> void:
@@ -1303,6 +1337,8 @@ func _fill_step(seconds: float) -> Dictionary:
 		return {"ok": false, "message": "It is full."}
 	var result := session.simulation.add_reagent(held.id, "water", minf(speed * seconds, room_mL))
 	session.refresh(held)
+	flow_at = held.mouth()
+	flow_mL_s = speed if result.ok else 0.0
 	return result
 
 
