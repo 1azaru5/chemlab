@@ -60,6 +60,12 @@ func _slider(parent: Container, what: String, title: String, step: float, words:
 	slider.value_changed.connect(func(now: float) -> void:
 		value.text = words.call(now)
 		app.settings.set_value(what, now))
+	# The engine gives a slider with the focus no ring of its own.
+	slider.draw.connect(func() -> void:
+		if slider.has_focus():
+			slider.draw_style_box(slider.get_theme_stylebox(&"focus"), Rect2(Vector2.ZERO, slider.size)))
+	slider.focus_entered.connect(slider.queue_redraw)
+	slider.focus_exited.connect(slider.queue_redraw)
 	box.add_child(slider)
 	controls[what] = slider
 

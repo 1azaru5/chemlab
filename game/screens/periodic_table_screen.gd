@@ -28,7 +28,7 @@ func _build() -> void:
 	var head: HBoxContainer = parts.head
 	search.size_flags_horizontal = Control.SIZE_SHRINK_END
 	search.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	search.custom_minimum_size.x = 340.0
+	search.custom_minimum_size.x = 340.0 * LabUi.text_scale
 	search.clear_button_enabled = true
 	head.add_child(search)
 	grid.set_elements(elements)

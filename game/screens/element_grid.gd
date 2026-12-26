@@ -9,8 +9,8 @@ signal looked_at(element: Dictionary)
 signal typed(text: String)
 
 const CATEGORIES: Dictionary[String, Color] = {
-	"Alkali metal": Color("80493b"), "Alkaline earth metal": Color("7a5a22"),
-	"Transition metal": Color("46586c"), "Post-transition metal": Color("2f665a"),
+	"Alkali metal": Color("1b6a75"), "Alkaline earth metal": Color("7a5a22"),
+	"Transition metal": Color("46586c"), "Post-transition metal": Color("3a6b3c"),
 	"Metalloid": Color("5d682a"), "Nonmetal": Color("25658f"), "Halogen": Color("5b569e"),
 	"Noble gas": Color("85467c"), "Lanthanide": Color("6e5d48"), "Actinide": Color("504640"),
 }
@@ -125,7 +125,7 @@ func _is_on(one: Dictionary) -> bool:
 
 
 func _ink(one: Dictionary) -> Color:
-	return LabUi.TEXT if _is_on(one) else Color(LabUi.SOFT, 0.6)
+	return LabUi.TEXT if _is_on(one) else Color(LabUi.SOFT, 0.7)
 
 
 ## An outline of four plain boxes. Lines cannot be drawn together with boxes.

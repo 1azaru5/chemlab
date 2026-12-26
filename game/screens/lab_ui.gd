@@ -258,7 +258,7 @@ static func _build() -> void:
 		_theme.set_stylebox(part, &"HSlider", flat(ACCENT, INK, 0, Vector2(0.0, 2.0), 2))
 	_theme.set_stylebox(&"focus", &"HSlider", focus)
 	_theme.set_icon(&"grabber", &"HSlider", _knob(TEXT))
-	_theme.set_icon(&"grabber_highlight", &"HSlider", _knob(ACCENT))
+	_theme.set_icon(&"grabber_highlight", &"HSlider", _knob(TEXT))
 	for bar: StringName in [&"VScrollBar", &"HScrollBar"]:
 		for part: Array in [[&"scroll", Color.TRANSPARENT], [&"scroll_focus", Color.TRANSPARENT], [&"grabber", HOVER], [&"grabber_highlight", EDGE], [&"grabber_pressed", SOFT]]:
 			_theme.set_stylebox(part[0], bar, flat(part[1], INK, 0, Vector2(4.0, 4.0)))

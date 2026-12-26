@@ -46,14 +46,13 @@ func _build() -> void:
 	(parts.content as HBoxContainer).add_child(left)
 	# In line with the entries, which leave room for a scroll bar.
 	var head := MarginContainer.new()
-	head.add_theme_constant_override(&"margin_left", 4)
 	head.add_theme_constant_override(&"margin_right", 22)
 	head.add_child(_line(["Time", "What", "Value", "Unit"], &"Small", null))
 	left.add_child(head)
 	left.add_child(LabUi.rule())
 	_entries = scrolling(left, 1.0, 0)
 	_scroll = _entries.get_parent().get_parent()
-	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_RESERVE
 	left.add_child(gap(4))
 	_build_writing(left)
 

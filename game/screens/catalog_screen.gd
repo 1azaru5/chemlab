@@ -117,6 +117,7 @@ var _groups: Dictionary[String, Button] = {}
 var _hand := LabUi.row(10)
 var _start_with := ""
 var _row_group := ButtonGroup.new()
+var _most_signs := 0      # of a Reagent in the list, so that all formulas end in one line
 
 
 ## `open_group` is an id of GROUPS, or "" for what the student needs. `select` is an entry's key.
@@ -139,7 +140,7 @@ func _build() -> void:
 	var line: HBoxContainer = parts.head
 	search.size_flags_horizontal = Control.SIZE_SHRINK_END
 	search.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	search.custom_minimum_size.x = 340.0
+	search.custom_minimum_size.x = 340.0 * LabUi.text_scale
 	search.clear_button_enabled = true
 	line.add_child(search)
 	search.text_changed.connect(func(_text: String) -> void: _show_list())
@@ -308,6 +309,10 @@ func _show_list() -> void:
 		_groups[id].set_pressed_no_signal(words == "" and id == group)
 	LabUi.clear(_list)
 	rows.clear()
+	_most_signs = 0
+	for one: Dictionary in shown:
+		if one.what == "reagent":
+			_most_signs = maxi(_most_signs, (app.lab.session.reagents[one.id].hazards as Array).size())
 	(_list.get_parent().get_parent() as ScrollContainer).scroll_vertical = 0
 	for one: Dictionary in shown:
 		var line := _row(one)
@@ -353,13 +358,19 @@ func _row(one: Dictionary) -> Button:
 	var title := LabUi.label(one.name, &"")
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title.max_lines_visible = 2
+	title.resized.connect(func() -> void:
+		var wide := title.get_theme_font(&"font").get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, title.get_theme_font_size(&"font_size")).x
+		var long := wide > title.size.x
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if long else TextServer.AUTOWRAP_OFF
+		made.custom_minimum_size.y = (60.0 if long else 38.0) * LabUi.text_scale)
 	line.add_child(title)
 	if _is_out(one):
 		line.add_child(LabGlyph.make(&"check", 14.0, LabUi.SOFT))
 	if one.what == "reagent":
 		line.add_child(LabUi.label(one.short, &"Small"))
 		var signs := LabUi.row(2)
-		signs.custom_minimum_size.x = 112.0
+		signs.custom_minimum_size.x = maxf(_most_signs * 29.0 - 2.0, 0.0)
 		signs.alignment = BoxContainer.ALIGNMENT_END
 		line.add_child(signs)
 		for hazard: String in app.lab.session.reagents[one.id].hazards:

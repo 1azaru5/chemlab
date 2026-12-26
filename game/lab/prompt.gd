@@ -19,6 +19,7 @@ var _lines: Array[HBoxContainer] = []
 var _notices := LabUi.column(6)
 var _target := ""
 var _message := ""
+var _crowded := false      # the banner takes the room, so the messages come one at a time
 
 
 func _init() -> void:
@@ -96,6 +97,9 @@ func show_notice(text: String, sign_of: StringName = &"") -> void:
 	for old: Node in _notices.get_children():
 		if old.get_meta(&"text") == text:
 			old.set_meta(&"left", _time_for(text))
+			if _crowded:
+				_notices.move_child(old, -1)
+				_show_waiting()
 			return
 	var plate := LabUi.panel(&"Plate")
 	plate.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -117,12 +121,21 @@ func show_notice(text: String, sign_of: StringName = &"") -> void:
 		var oldest := _notices.get_child(0)
 		_notices.remove_child(oldest)
 		oldest.queue_free()
+	_show_waiting()
 	set_process(true)
 
 
 ## Room to leave at the top, for the Hazard banner.
 func set_top(pixels: int) -> void:
 	_top.add_theme_constant_override(&"margin_top", MARGIN + pixels)
+	_crowded = pixels > 0
+	_show_waiting()
+
+
+## Under the banner only the newest message is seen. The others wait until it has gone.
+func _show_waiting() -> void:
+	for notice: Control in _notices.get_children():
+		notice.visible = not _crowded or notice.get_index() == _notices.get_child_count() - 1
 
 
 func set_crosshair(on: bool) -> void:
@@ -145,7 +158,9 @@ func target_text() -> String:
 
 
 func _process(delta: float) -> void:
-	for notice: Node in _notices.get_children():
+	for notice: Control in _notices.get_children():
+		if not notice.visible:
+			continue
 		var left: float = notice.get_meta(&"left") - delta
 		notice.set_meta(&"left", left)
 		if left <= 0.0:
@@ -153,6 +168,7 @@ func _process(delta: float) -> void:
 				_message = ""
 			_notices.remove_child(notice)
 			notice.queue_free()
+			_show_waiting()
 	if _notices.get_child_count() == 0:
 		set_process(false)
 

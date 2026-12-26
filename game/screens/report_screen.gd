@@ -35,6 +35,7 @@ func _build() -> void:
 	left.add_child(LabUi.rule())
 	left.add_child(LabUi.label("Your report", &"Heading"))
 	left.add_child(LabUi.label("One file with your %sreadings and notes. Any web browser can open it, print it or make a PDF of it." % ("grade, answers, " if guided else ""), &"Soft", true))
+	left.add_child(gap(0))
 	save_button = LabUi.button("Save the report", save, &"Primary")
 	left.add_child(save_button)
 	left.add_child(_where)

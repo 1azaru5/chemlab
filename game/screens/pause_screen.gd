@@ -20,6 +20,9 @@ func _build() -> void:
 	left.add_child(gap(16))
 	back = LabUi.button("Back to the lab", close, &"Primary")
 	left.add_child(back)
+	var key := LabKey.make("Esc", true)
+	key.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
+	back.add_child(key)
 	left.add_child(gap(10))
 	if app.guided != "":
 		left.add_child(_entry("Instructions", func() -> void: app.open(GuideScreen.new())))

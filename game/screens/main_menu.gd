@@ -30,7 +30,7 @@ static func experiments() -> Array[Dictionary]:
 
 
 func _build() -> void:
-	var parts := menu(500.0 * LabUi.text_scale)
+	var parts := menu(500.0, true)
 	var left: VBoxContainer = parts.left
 	left.add_child(gap(34))
 	left.add_child(LabUi.label("ChemLab", &"Display"))
@@ -71,8 +71,12 @@ func _row(one: Dictionary) -> Button:
 	made.accessibility_name = one.title
 	var inside := LabUi.frame(12)
 	made.add_child(inside)
+	var line := LabUi.row(16)
+	inside.add_child(line)
 	var words := LabUi.column(2)
-	inside.add_child(words)
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(words)
+	line.add_child(LabGlyph.make(&"arrow", 16.0, LabUi.SOFT))
 	words.add_child(LabUi.label(one.title, &"Heading", true))
 	words.add_child(LabUi.label(one.objective, &"Soft", true))
 	inside.minimum_size_changed.connect(func() -> void: made.custom_minimum_size.y = inside.get_combined_minimum_size().y)

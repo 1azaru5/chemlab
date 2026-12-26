@@ -21,7 +21,7 @@ var _question: Control
 var _asked_from: Control
 
 
-const BENCH := "res://screens/pictures/bench.webp"
+const BENCH := preload("res://screens/pictures/bench.webp")
 const BAND := 18.0          # from the title and the buttons to the edge of their band
 const COLUMN := 372.0       # width of the menu on the left
 
@@ -38,7 +38,7 @@ func _ready() -> void:
 	add_child(ground)
 	if shows_bench:
 		var bench := TextureRect.new()
-		bench.texture = load(BENCH)
+		bench.texture = BENCH
 		bench.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		bench.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		bench.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -106,19 +106,18 @@ func sheet(title: String, beside: String = "") -> Dictionary:
 
 
 ## A menu down the left side and a panel on the right, with the bench between them. The panel is
-## as high as what is in it and scrolls when that is too much.
-func menu(wide: float) -> Dictionary:
+## as high as what is in it and scrolls when that is too much. `grows` makes it wider with the text.
+func menu(wide: float, grows: bool = false) -> Dictionary:
 	for side: StringName in [&"margin_left", &"margin_right", &"margin_top", &"margin_bottom"]:
 		body.add_theme_constant_override(side, 0)
 	var halves := LabUi.row(0)
 	body.add_child(halves)
 	var column := PanelContainer.new()
 	column.add_theme_stylebox_override(&"panel", LabUi.flat(Color(LabUi.PANEL, 0.97), LabUi.LINE, 0, Vector2(12.0, 34.0), 0))
-	column.custom_minimum_size.x = COLUMN * lerpf(1.0, LabUi.text_scale, 0.5)
 	halves.add_child(column)
 	var left := scrolling(column, 1.0, 4)
 	for side: StringName in [&"margin_left", &"margin_right"]:
-		(left.get_parent() as MarginContainer).add_theme_constant_override(side, 16)
+		(left.get_parent() as MarginContainer).add_theme_constant_override(side, 20 if side == &"margin_left" else 16)
 	var middle := MarginContainer.new()
 	middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	middle.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -126,12 +125,16 @@ func menu(wide: float) -> Dictionary:
 		middle.add_theme_constant_override(side, 34)
 	halves.add_child(middle)
 	var panel := LabUi.panel(&"Sheet")
-	panel.custom_minimum_size.x = wide
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_END
 	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	middle.add_child(panel)
+	var widths := func() -> void:
+		column.custom_minimum_size.x = COLUMN * lerpf(1.0, LabUi.text_scale, 0.5)
+		panel.custom_minimum_size.x = wide * (LabUi.text_scale if grows else 1.0)
+	widths.call()
+	visibility_changed.connect(widths)      # the text size may have changed in the settings
 	var right := scrolling(panel, 1.0, 4)
-	var scroll := right.get_parent().get_parent() as ScrollContainer
+	var scroll := scrollers[-1]
 	var fit := func() -> void:
 		scroll.custom_minimum_size.y = minf((right.get_parent() as Control).get_combined_minimum_size().y, size.y - 68.0 - 36.0)
 	right.minimum_size_changed.connect(fit)
@@ -148,15 +151,20 @@ static func gap(high: float) -> Control:
 	return space
 
 
-## A column of `share` of the width that scrolls if it is too long.
+## A column of `share` of the width that scrolls if it is too long. The scroll area reaches 4
+## pixels further to the left than its place, so that its text is in line with the title and the
+## ring around what has the focus is not cut off.
 func scrolling(parent: Container, share: float, gap: int = 10) -> VBoxContainer:
+	var place := MarginContainer.new()
+	place.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	place.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	place.size_flags_stretch_ratio = share
+	place.add_theme_constant_override(&"margin_left", -4)
+	parent.add_child(place)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.size_flags_stretch_ratio = share
 	scroll.follow_focus = true
-	parent.add_child(scroll)
+	place.add_child(scroll)
 	var margin := MarginContainer.new()
 	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	margin.add_theme_constant_override(&"margin_right", 14)

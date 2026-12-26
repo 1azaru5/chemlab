@@ -194,7 +194,7 @@ func _arrange() -> void:
 	for screen: LabScreen in screens:
 		screen.visible = screen == front()
 	get_viewport().disable_3d = front() != null and front().hides_lab
-	# A sheet of paper is only drawn again when something on it changes.
+	# A screen is only drawn again when something on it changes.
 	OS.low_processor_usage_mode = front() != null and front().hides_lab
 	get_tree().paused = front() != null and front().pauses and not front() is LoadingScreen
 	if lab != null and lab.is_prepared:
