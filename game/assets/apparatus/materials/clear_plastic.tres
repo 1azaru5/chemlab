@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://visuals/shaders/glass.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/room/pano.res" id="2"]
+
+[resource]
+resource_name = "clear_plastic"
+render_priority = 1
+shader = ExtResource("1")
+shader_parameter/room_panorama = ExtResource("2")
+shader_parameter/color = Vector3(0.93, 0.95, 0.95)
+shader_parameter/mirror = 0.6
+shader_parameter/edge_from = 0.5
+shader_parameter/edge_share = 0.4
+shader_parameter/haze = 0.38
+shader_parameter/milk = 1.0

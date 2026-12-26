@@ -1,0 +1,853 @@
+{
+ "score": {
+  "start": 100,
+  "lowest": 0,
+  "corrected_in_time_returns": 0.5,
+  "corrected_within_s": 30,
+  "source": "chemlab_design",
+  "note": "A minor Hazard answered with a response that works, within corrected_within_s, gives this share of its penalty back"
+ },
+ "severe_ends_session": true,
+ "wrong_response_penalty": {
+  "value": 2,
+  "source": "chemlab_design"
+ },
+ "placeholders": {
+  "text": "Words in braces in the texts are filled in by the Hazard code: apparatus, reagent, gas, effect, ppm, limit, volume, seconds, place (eyes, hands or body), temperature, start, pressure, difference."
+ },
+ "hazards": [
+  {
+   "id": "fire",
+   "title": "Fire",
+   "text": "Something is burning that should not be.",
+   "thresholds": {
+    "flammable_share_of_lower_limit": {
+     "value": 0.1,
+     "source": "niosh_npg",
+     "note": "A gas counts as a fire risk above a tenth of its lower flammable limit, as NIOSH does for ethanol and hexane; the limits are in substances.json"
+    },
+    "ignition_distance": {
+     "value": 1.0,
+     "unit": "m",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. An open bottle or pool of a liquid above its flash point catches fire from a flame this close"
+    },
+    "autoignition_of_hydrogen": {
+     "value": 585,
+     "unit": "°C",
+     "source": "nbs_tn690",
+     "note": "858 K"
+    },
+    "minor_max_burning_area": {
+     "value": 80,
+     "unit": "cm2",
+     "source": "chemlab_design",
+     "note": "About the mouth of a 600 mL beaker"
+    },
+    "severe_after": {
+     "value": 30,
+     "unit": "s",
+     "source": "chemlab_design",
+     "note": "A fire that nobody fights for this long is severe"
+    },
+    "explosive_gas_volume": {
+     "value": 100,
+     "unit": "mL",
+     "source": "chemlab_design",
+     "note": "Hydrogen mixed with air in a closed Container, above this volume, explodes instead of popping"
+    },
+    "burns_clothing_within": {
+     "value": 0.5,
+     "unit": "m",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE"
+    }
+   },
+   "minor": {
+    "when": [
+     "a flammable liquid or gas ignites and the burning area is at most minor_max_burning_area",
+     "magnesium burns outside a planned step",
+     "less than explosive_gas_volume of hydrogen pops"
+    ],
+    "penalty": 15,
+    "text": "Fire at the {apparatus}. Move away, turn off the burner and use the fire extinguisher."
+   },
+   "severe": {
+    "when": [
+     "the burning area is larger than minor_max_burning_area",
+     "a fire burns longer than severe_after",
+     "a flammable gas mixture above explosive_gas_volume ignites",
+     "a fire spreads to a second Container",
+     "carbon dioxide or water is used on burning metal"
+    ],
+    "penalty": 60,
+    "text": "The fire is out of control. Leave the lab and raise the alarm."
+   },
+   "responses": [
+    {
+     "action": "extinguisher",
+     "works": true,
+     "effect": "puts the fire out",
+     "text": "The carbon dioxide pushes the air away from the fire.",
+     "takes_s": 5
+    },
+    {
+     "action": "turn_off_heat",
+     "works": true,
+     "effect": "takes the flame away, but does not put out what already burns",
+     "text": "The burner is off, so nothing new can catch fire."
+    },
+    {
+     "action": "ventilate",
+     "works": true,
+     "effect": "clears flammable vapor before it catches fire, but feeds a fire that burns already",
+     "text": "Vapor is drawn away. Do this before a fire starts, not during one."
+    },
+    {
+     "action": "extinguisher",
+     "works": false,
+     "effect": "makes burning magnesium flare up",
+     "text": "Magnesium goes on burning in carbon dioxide. Let a small piece burn out on the gauze, or cover it with dry sand.",
+     "if_burning": [
+      "Mg(s)"
+     ]
+    },
+    {
+     "action": "eyewash",
+     "works": false,
+     "effect": "none",
+     "text": "The eyewash is for eyes. Use the fire extinguisher."
+    },
+    {
+     "action": "clean_up",
+     "works": false,
+     "effect": "none",
+     "text": "Put the fire out before you clean up."
+    }
+   ],
+   "incident_reports": [
+    {
+     "cause": "flammable_liquid",
+     "title": "Flammable liquid caught fire",
+     "what_happened": "Vapor from the {reagent} in the {apparatus} reached a flame, and the liquid caught fire.",
+     "why": "{reagent} gives off enough vapor to burn even at room temperature. The vapor is heavier than air, so it creeps along the bench to any flame nearby. The liquid itself does not have to touch the flame.",
+     "correct_practice": "Put out every flame before you open a flammable liquid. Take only the amount you need, close the bottle, and work in the fume hood. Heat such liquids on a hot plate or in a water bath, never with a burner."
+    },
+    {
+     "cause": "hydrogen",
+     "title": "Hydrogen exploded",
+     "what_happened": "{volume} mL of hydrogen mixed with air was set alight in the {apparatus}.",
+     "why": "Metals give off hydrogen in acid. Between 4 % and 75 % of hydrogen in air burns, a wider range than for almost any other gas, and a tiny spark is enough. In a closed space the flame heats the gas so fast that the glass bursts.",
+     "correct_practice": "Keep flames away while a metal reacts with acid. Collect only small amounts, let the first gas push the air out, and never heat or light a stoppered flask."
+    },
+    {
+     "cause": "magnesium",
+     "title": "Burning magnesium got out of control",
+     "what_happened": "Magnesium burned at the {apparatus}, and the fire could not be stopped in the usual way.",
+     "why": "Magnesium burns so hot that it takes the oxygen out of water and carbon dioxide. Both feed the fire instead of stopping it. The light is bright enough to hurt your eyes.",
+     "correct_practice": "Burn only a short piece, held with tongs over a heat-proof surface. Do not look straight at it. Keep dry sand ready, and never use water or a carbon dioxide extinguisher on burning metal."
+    },
+    {
+     "cause": "not_fought",
+     "title": "A small fire was left to spread",
+     "what_happened": "A fire at the {apparatus} burned for {seconds} seconds before anybody fought it.",
+     "why": "A fire grows as it heats what is around it. In the first seconds one extinguisher is enough. After half a minute it may not be.",
+     "correct_practice": "Call out, turn off the gas, and use the extinguisher at once if the fire is small. If it is not, leave and raise the alarm."
+    }
+   ]
+  },
+  {
+   "id": "toxic_gas",
+   "title": "Toxic gas",
+   "text": "A gas or vapor has reached a harmful amount in the air you breathe.",
+   "thresholds": {
+    "exposure_limits": [
+     {
+      "substance": "HCl(g)",
+      "minor_above": {
+       "value": 5,
+       "unit": "ppm",
+       "source": "niosh_npg",
+       "note": "NIOSH ceiling limit"
+      },
+      "severe_above": {
+       "value": 50,
+       "unit": "ppm",
+       "source": "niosh_npg",
+       "note": "IDLH, immediately dangerous to life or health"
+      },
+      "effect": "burns the nose, throat and lungs"
+     },
+     {
+      "substance": "SO2(g)",
+      "minor_above": {
+       "value": 5,
+       "unit": "ppm",
+       "source": "niosh_npg",
+       "note": "NIOSH limit for 15 minutes"
+      },
+      "severe_above": {
+       "value": 100,
+       "unit": "ppm",
+       "source": "niosh_npg",
+       "note": "IDLH"
+      },
+      "effect": "burns the eyes, nose and lungs"
+     },
+     {
+      "substance": "NH3(g)",
+      "minor_above": {
+       "value": 35,
+       "unit": "ppm",
+       "source": "niosh_npg",
+       "note": "NIOSH limit for 15 minutes"
+      },
+      "severe_above": {
+       "value": 300,
+       "unit": "ppm",
+       "source": "niosh_npg",
+       "note": "IDLH"
+      },
+      "effect": "burns the eyes, nose and lungs"
+     },
+     {
+      "substance": "CO2(g)",
+      "minor_above": {
+       "value": 30000,
+       "unit": "ppm",
+       "source": "niosh_npg",
+       "note": "NIOSH limit for 15 minutes"
+      },
+      "severe_above": {
+       "value": 40000,
+       "unit": "ppm",
+       "source": "niosh_npg",
+       "note": "IDLH"
+      },
+      "effect": "causes headache and drowsiness and pushes oxygen out of the air"
+     },
+     {
+      "substance": "C2H5OH(g)",
+      "minor_above": {
+       "value": 1000,
+       "unit": "ppm",
+       "source": "niosh_npg",
+       "note": "NIOSH limit for a working day; there is none for 15 minutes"
+      },
+      "severe_above": {
+       "value": 3300,
+       "unit": "ppm",
+       "source": "niosh_npg",
+       "note": "IDLH, a tenth of the lower explosive limit"
+      },
+      "effect": "irritates, and its vapor can catch fire"
+     },
+     {
+      "substance": "C6H14(g)",
+      "minor_above": {
+       "value": 50,
+       "unit": "ppm",
+       "source": "niosh_npg",
+       "note": "NIOSH limit for a working day; there is none for 15 minutes"
+      },
+      "severe_above": {
+       "value": 1100,
+       "unit": "ppm",
+       "source": "niosh_npg",
+       "note": "IDLH, a tenth of the lower explosive limit"
+      },
+      "effect": "harms the nerves, and its vapor can catch fire"
+     }
+    ],
+    "breathing_volume": {
+     "value": 2,
+     "unit": "m3",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. Gas released on the open bench is spread evenly through this much air around the student"
+    },
+    "clearing_time_open_bench": {
+     "value": 300,
+     "unit": "s",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. Time constant for the room air to carry the gas away"
+    },
+    "share_escaping_fume_hood": {
+     "value": 0.01,
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. The part of the gas that leaves a working hood with the sash down"
+    },
+    "minor_after": {
+     "value": 5,
+     "unit": "s",
+     "source": "chemlab_design",
+     "note": "The limit must be passed for this long"
+    },
+    "severe_after": {
+     "value": 10,
+     "unit": "s",
+     "source": "chemlab_design",
+     "note": "The limit must be passed for this long"
+    }
+   },
+   "minor": {
+    "when": [
+     "the amount in the breathing volume is above minor_above for minor_after"
+    ],
+    "penalty": 10,
+    "text": "You smell or feel {gas}. Move back, and let the fume hood clear the air."
+   },
+   "severe": {
+    "when": [
+     "the amount in the breathing volume is above severe_above for severe_after"
+    ],
+    "penalty": 60,
+    "text": "There is a dangerous amount of {gas} in the air. Leave the lab."
+   },
+   "responses": [
+    {
+     "action": "ventilate",
+     "works": true,
+     "effect": "clears the air ten times faster",
+     "text": "The fans draw the gas out. Stay back until the air is clear.",
+     "takes_s": 5
+    },
+    {
+     "action": "turn_off_heat",
+     "works": true,
+     "effect": "slows the release if heat drives it",
+     "text": "Less heat means less vapor."
+    },
+    {
+     "action": "clean_up",
+     "works": true,
+     "effect": "stops the release when the Reagent was spilled",
+     "text": "The spill is covered and collected, so it gives off no more gas.",
+     "takes_s": 10
+    },
+    {
+     "action": "extinguisher",
+     "works": false,
+     "effect": "none",
+     "text": "Nothing is burning. Clear the air instead."
+    },
+    {
+     "action": "eyewash",
+     "works": false,
+     "effect": "rinses irritated eyes, but the gas is still there",
+     "text": "Your eyes feel better, but clear the air first."
+    }
+   ],
+   "incident_reports": [
+    {
+     "cause": "open_bench",
+     "title": "Dangerous gas on the open bench",
+     "what_happened": "{gas} from the {apparatus} reached about {ppm} parts per million in the air you were breathing. More than {limit} is dangerous to life or health.",
+     "why": "{gas} {effect}. On the open bench nothing carries it away, so it collects around your head.",
+     "correct_practice": "Open and use this Reagent only in the fume hood, with the fan on and the sash down. Work with the smallest amount that does the job, and close the bottle straight away."
+    },
+    {
+     "cause": "mixing",
+     "title": "Mixing released a dangerous gas",
+     "what_happened": "The mixture in the {apparatus} gave off {gas}, which reached about {ppm} parts per million.",
+     "why": "Some mixtures set a gas free. A strong base drives ammonia out of ammonium salts, and an acid drives carbon dioxide out of carbonates. Concentrated sulfuric acid sets hydrogen chloride free from table salt and sulfur dioxide from iodides. Heat speeds this up. {gas} {effect}.",
+     "correct_practice": "Before you mix two Reagents, work out what they can form. If a harmful gas is possible, use the fume hood, add slowly, and stop when it foams."
+    }
+   ]
+  },
+  {
+   "id": "splash",
+   "title": "Splash",
+   "text": "A liquid has reached your skin, eyes or clothes.",
+   "thresholds": {
+    "corrosive_pH_low": {
+     "value": 2,
+     "source": "epa_40cfr261_22",
+     "note": "Liquids at or below this pH count as corrosive"
+    },
+    "corrosive_pH_high": {
+     "value": 12.5,
+     "source": "epa_40cfr261_22",
+     "note": "Liquids at or above this pH count as corrosive"
+    },
+    "concentrated_above": {
+     "value": 3,
+     "unit": "mol/L",
+     "source": "chemlab_design",
+     "note": "Strong acid or base above this burns skin within seconds"
+    },
+    "hot_minor": {
+     "value": 54,
+     "unit": "°C",
+     "source": "cpsc_5098",
+     "note": "130 °F burns in 30 seconds"
+    },
+    "hot_severe": {
+     "value": 66,
+     "unit": "°C",
+     "source": "cpsc_5098",
+     "note": "150 °F burns in two seconds"
+    },
+    "pour_height_max": {
+     "value": 0.1,
+     "unit": "m",
+     "source": "chemlab_design",
+     "note": "Pouring from higher than this splashes"
+    },
+    "pour_rate_max": {
+     "value": 50,
+     "unit": "mL/s",
+     "source": "chemlab_design",
+     "note": "Pouring faster than this splashes"
+    },
+    "water_into_acid_ratio": {
+     "value": 1,
+     "source": "chemlab_design",
+     "note": "Water poured into concentrated sulfuric acid splashes while there is less water than this share of the acid, by volume"
+    },
+    "water_into_acid_least": {
+     "value": 5,
+     "unit": "mL",
+     "source": "chemlab_design",
+     "note": "With at least this much concentrated acid the first water meets undiluted acid, however much follows. 5 mL give 7 kJ, enough to bring 20 mL of water to the boil. Plenty of water on less, as when a used beaker is rinsed, leaves only dilute acid to splash"
+    },
+    "reach": {
+     "value": 0.6,
+     "unit": "m",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. How far drops fly"
+    },
+    "rinse_within": {
+     "value": 15,
+     "unit": "s",
+     "source": "chemlab_design",
+     "note": "Eyes must be rinsed within this time, or the Hazard becomes severe"
+    },
+    "rinse_time": {
+     "value": 15,
+     "unit": "min",
+     "source": "osha_3818",
+     "note": "Real time an eyewash must be able to run; shortened in the lab"
+    }
+   },
+   "minor": {
+    "when": [
+     "a harmless liquid hits the student",
+     "a corrosive or hot_minor liquid hits a student who wears the protection for that place",
+     "a liquid that is only irritating hits bare skin"
+    ],
+    "penalty": 8,
+    "text": "Liquid splashed out of the {apparatus}. Rinse, then clean up the spill."
+   },
+   "severe": {
+    "when": [
+     "a corrosive liquid reaches eyes without goggles",
+     "a liquid above concentrated_above reaches bare skin",
+     "a liquid above hot_severe reaches bare skin or eyes",
+     "an eye splash is not rinsed for rinse_within"
+    ],
+    "penalty": 60,
+    "text": "A dangerous liquid has reached your {place}."
+   },
+   "responses": [
+    {
+     "action": "eyewash",
+     "works": true,
+     "effect": "rinses eyes and skin",
+     "text": "Keep your eyes open under the water. In a real lab, rinse for 15 minutes and call for help.",
+     "takes_s": 15
+    },
+    {
+     "action": "clean_up",
+     "works": true,
+     "effect": "removes the spill from the bench",
+     "text": "The spill is neutralized and wiped up. Rinse yourself first if any of it hit you.",
+     "takes_s": 10
+    },
+    {
+     "action": "turn_off_heat",
+     "works": true,
+     "effect": "stops boiling liquid from spitting",
+     "text": "The liquid settles down."
+    },
+    {
+     "action": "extinguisher",
+     "works": false,
+     "effect": "none",
+     "text": "Nothing is burning. Rinse with water."
+    },
+    {
+     "action": "ventilate",
+     "works": false,
+     "effect": "none",
+     "text": "Air does not help against a splash. Rinse with water."
+    }
+   ],
+   "incident_reports": [
+    {
+     "cause": "eyes",
+     "title": "Liquid in the eyes without goggles",
+     "what_happened": "{reagent} splashed out of the {apparatus} and into your eyes. You were not wearing goggles.",
+     "why": "Acids and bases destroy the surface of the eye within seconds, and bases go on working deeper in. The damage can last for life.",
+     "correct_practice": "Put on splash goggles before you touch any Reagent, and keep them on until everything is put away. If something gets into your eyes, go to the eyewash at once and rinse for 15 minutes."
+    },
+    {
+     "cause": "water_into_acid",
+     "title": "Water was added to concentrated acid",
+     "severe_text": "The water boiled at once and threw hot acid out of the {apparatus}.",
+     "what_happened": "You put water into concentrated sulfuric acid. It boiled at once and threw hot acid out of the {apparatus}.",
+     "why": "Sulfuric acid gives off a great deal of heat when it meets water. Water is lighter and stays on top, so all the heat goes into a thin layer, which boils and spits.",
+     "correct_practice": "Always add the acid to the water, slowly and with stirring. Then the large amount of water takes up the heat. Wear goggles, gloves and a lab coat."
+    },
+    {
+     "cause": "water_into_acid_cooler",
+     "title": "Water was added to concentrated acid",
+     "severe_text": "It spat where water and acid met, and drops of acid have reached your {place}.",
+     "what_happened": "You put water into concentrated sulfuric acid. It spat where the two met, and drops of the acid flew out of the {apparatus} and reached your {place}, which had no protection.",
+     "why": "Sulfuric acid gives off a great deal of heat when it meets water. Water is lighter and stays on top, so all the heat goes into a thin layer, which spits. With more water all of it can boil over.",
+     "correct_practice": "Always add the acid to the water, slowly and with stirring. Then the large amount of water takes up the heat. Wear goggles, gloves and a lab coat."
+    },
+    {
+     "cause": "skin",
+     "title": "Corrosive liquid on bare skin",
+     "what_happened": "{reagent} from the {apparatus} ran over your {place}.",
+     "why": "Concentrated acids and bases attack skin on contact. Bases dissolve the fat in it, so the burn feels only slippery at first.",
+     "correct_practice": "Wear gloves and a lab coat with corrosive liquids. Rinse with plenty of water at once, and take off clothes that got wet."
+    },
+    {
+     "cause": "hot_liquid",
+     "title": "Scalded by hot liquid",
+     "what_happened": "Liquid at {temperature} °C from the {apparatus} reached your {place}.",
+     "why": "Water at 66 °C burns skin badly within two seconds. A liquid that has been heated looks the same as a cold one.",
+     "correct_practice": "Let things cool before you move them, or use tongs. Heat slowly, stir, and never point the mouth of a test tube at anyone."
+    }
+   ]
+  },
+  {
+   "id": "thermal_runaway",
+   "title": "Thermal runaway",
+   "text": "A Reaction heats itself faster than it can cool.",
+   "thresholds": {
+    "heating_rate_minor": {
+     "value": 1,
+     "unit": "K/s",
+     "source": "chemlab_design",
+     "note": "Heating by the Reaction itself, not by a burner or hot plate"
+    },
+    "minor_above": {
+     "value": 60,
+     "unit": "°C",
+     "source": "cpsc_5098",
+     "note": "140 °F burns in six seconds"
+    },
+    "below_boiling_severe": {
+     "value": 2,
+     "unit": "K",
+     "source": "chemlab_design",
+     "note": "The Contents come this close to their boiling point by their own heat"
+    },
+    "min_volume": {
+     "value": 5,
+     "unit": "mL",
+     "source": "chemlab_design",
+     "note": "Smaller amounts are ignored"
+    },
+    "stoppered_overpressure_minor": {
+     "value": 20,
+     "unit": "kPa",
+     "source": "chemlab_design"
+    },
+    "stoppered_overpressure_severe": {
+     "value": 100,
+     "unit": "kPa",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. The stopper shoots out or the glass bursts"
+    }
+   },
+   "minor": {
+    "when": [
+     "the Reaction heats the Contents faster than heating_rate_minor and they are above minor_above",
+     "gas from the Reaction raises the pressure in a stoppered Container above stoppered_overpressure_minor"
+    ],
+    "penalty": 10,
+    "text": "The {apparatus} is heating up by itself. Stop adding, and step back."
+   },
+   "severe": {
+    "when": [
+     "the Contents come within below_boiling_severe of boiling by the heat of the Reaction",
+     "the pressure in a stoppered Container passes stoppered_overpressure_severe"
+    ],
+    "penalty": 60,
+    "text": "The Reaction in the {apparatus} is out of control."
+   },
+   "responses": [
+    {
+     "action": "turn_off_heat",
+     "works": true,
+     "effect": "takes away outside heat",
+     "text": "The burner or hot plate is off. The Reaction still has its own heat, so stay back."
+    },
+    {
+     "action": "ventilate",
+     "works": true,
+     "effect": "draws off the vapor",
+     "text": "The vapor is drawn away while the mixture cools.",
+     "takes_s": 5
+    },
+    {
+     "action": "clean_up",
+     "works": false,
+     "effect": "none until it has cooled down",
+     "text": "It is still hot. Wait until it cools."
+    },
+    {
+     "action": "extinguisher",
+     "works": false,
+     "effect": "none",
+     "text": "Nothing is burning, and the jet could knock the glass over."
+    },
+    {
+     "action": "eyewash",
+     "works": false,
+     "effect": "none",
+     "text": "Use the eyewash only if something hit your eyes."
+    }
+   ],
+   "incident_reports": [
+    {
+     "cause": "too_fast",
+     "title": "A Reaction boiled over",
+     "what_happened": "The Contents of the {apparatus} went from {start} °C to {temperature} °C by their own heat and boiled over.",
+     "why": "This Reaction gives off heat. Most Reactions speed up as they get warmer, so the heat comes faster and faster. When it comes faster than the glass can lose it, the liquid boils.",
+     "correct_practice": "Work out the heat before you start. Use dilute solutions, add one Reagent slowly with stirring, watch the thermometer, and stop adding if it climbs too fast. Have a cold water bath ready."
+    },
+    {
+     "cause": "closed",
+     "title": "A closed Container burst",
+     "what_happened": "Gas built up in the stoppered {apparatus} until the pressure was {pressure} kPa above that of the room.",
+     "why": "A Reaction that makes gas goes on making it when there is no room left. One gram of magnesium gives about a litre of hydrogen.",
+     "correct_practice": "Never close a Container in which a gas forms or that you are heating. Lead the gas away through a delivery tube, and check that the tube is not blocked."
+    }
+   ]
+  },
+  {
+   "id": "broken_glassware",
+   "title": "Broken glassware",
+   "text": "Glass has broken.",
+   "thresholds": {
+    "thermal_shock": {
+     "text": "Each Container breaks when its wall and Contents, or its wall and what touches it, differ by more than max_thermal_shock_K in apparatus.json.",
+     "source": "wikipedia_borosilicate"
+    },
+    "impact": {
+     "text": "Each Container breaks when it hits something faster than breaks_above_m_per_s in apparatus.json.",
+     "source": "chemlab_estimate"
+    },
+    "clean_up_within": {
+     "value": 60,
+     "unit": "s",
+     "source": "chemlab_design",
+     "note": "Broken glass left longer costs the penalty again, once"
+    }
+   },
+   "minor": {
+    "when": [
+     "an empty Container breaks",
+     "a Container with harmless Contents breaks"
+    ],
+    "penalty": 8,
+    "text": "The {apparatus} broke. Do not pick up the pieces with your hands. Clean up with the brush and pan."
+   },
+   "severe": {
+    "when": [
+     "a Container breaks with a corrosive or toxic Reagent and the student lacks goggles, gloves or a lab coat",
+     "a Container breaks with a flammable liquid within the ignition_distance of a flame",
+     "the student picks up broken glass without gloves"
+    ],
+    "penalty": 60,
+    "text": "The {apparatus} broke and its Contents have reached you."
+   },
+   "responses": [
+    {
+     "action": "clean_up",
+     "works": true,
+     "effect": "removes glass and spill",
+     "text": "The glass is swept into the broken-glass box, not the waste bin.",
+     "takes_s": 10
+    },
+    {
+     "action": "turn_off_heat",
+     "works": true,
+     "effect": "makes the place safe to clean",
+     "text": "The heat is off, so you can clean up."
+    },
+    {
+     "action": "eyewash",
+     "works": true,
+     "effect": "rinses if glass or liquid hit you",
+     "text": "Rinse gently. Never rub an eye that may have glass in it.",
+     "takes_s": 15
+    },
+    {
+     "action": "extinguisher",
+     "works": false,
+     "effect": "none",
+     "text": "Nothing is burning."
+    },
+    {
+     "action": "ventilate",
+     "works": false,
+     "effect": "clears vapor from the spill, but the glass is still there",
+     "text": "The vapor is gone, but there is still glass on the bench."
+    }
+   ],
+   "incident_reports": [
+    {
+     "cause": "thermal_shock",
+     "title": "Glass broke from a sudden change of temperature",
+     "what_happened": "The {apparatus} was {difference} °C hotter or colder than what touched it, and it cracked.",
+     "why": "Glass conducts heat badly. When one side is suddenly heated or cooled, it stretches or shrinks while the other side does not, and the strain breaks the glass. Lab glass stands more of this than window glass, but not everything.",
+     "correct_practice": "Let hot glass cool on the gauze before you add a cold liquid or set it down on something wet. Warm it slowly and evenly, and never heat it empty."
+    },
+    {
+     "cause": "dropped",
+     "title": "Glassware fell and broke",
+     "what_happened": "The {apparatus} fell with {reagent} in it, and the liquid and splinters reached you.",
+     "why": "Glass has tiny scratches where cracks start, so a fall of a few centimetres can be enough. The Contents then go everywhere at once.",
+     "correct_practice": "Carry one thing at a time with a hand under it. Keep glass away from the edge of the bench, and wear goggles, gloves and a lab coat when it holds a harmful Reagent."
+    },
+    {
+     "cause": "picked_up",
+     "severe_text": "You cut yourself on the pieces of the {apparatus}.",
+     "title": "Cut by broken glass",
+     "what_happened": "You picked up pieces of the {apparatus} with bare hands.",
+     "why": "Fresh edges of glass are sharper than a knife, and whatever was in the Container gets into the cut.",
+     "correct_practice": "Use a brush and pan or tongs. Put the pieces in the broken-glass box, and tell the instructor."
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "goggles",
+   "item": "goggles",
+   "needed_when": [
+    "any Reagent other than water is open or in a Container within reach",
+    "any heat source is on",
+    "glass has broken"
+   ],
+   "grace_s": 5,
+   "penalty": 5,
+   "repeat_after_s": 60,
+   "text": "Put on your goggles before you work with Reagents or heat.",
+   "source": "osha_1910_1450",
+   "note": "Eye protection is for all laboratory work, splash goggles where liquids can splash. Times and penalties are our choice"
+  },
+  {
+   "id": "gloves",
+   "item": "gloves",
+   "needed_when": [
+    "a Reagent with one of these hazards is handled"
+   ],
+   "hazards": [
+    "corrosive",
+    "toxic",
+    "health_hazard",
+    "environment"
+   ],
+   "grace_s": 5,
+   "penalty": 3,
+   "repeat_after_s": 60,
+   "text": "Wear gloves for this Reagent. It harms you through the skin.",
+   "source": "osha_1910_1450",
+   "note": "Gloves and coats are for work with hazardous materials. Which hazards count, times and penalties are our choice"
+  },
+  {
+   "id": "no_gloves_at_flame",
+   "item": "gloves",
+   "must_be_off_when": [
+    "a lit burner is adjusted or something is held in its flame"
+   ],
+   "grace_s": 5,
+   "penalty": 2,
+   "repeat_after_s": 60,
+   "text": "Take thin gloves off near a flame. They melt onto the skin.",
+   "source": "chemlab_design"
+  },
+  {
+   "id": "lab_coat",
+   "item": "lab_coat",
+   "needed_when": [
+    "a Reagent with one of these hazards is handled",
+    "a burner is lit"
+   ],
+   "hazards": [
+    "corrosive",
+    "toxic",
+    "health_hazard",
+    "flammable"
+   ],
+   "grace_s": 5,
+   "penalty": 3,
+   "repeat_after_s": 60,
+   "text": "Wear a closed lab coat for this work.",
+   "source": "osha_1910_1450",
+   "note": "As for gloves"
+  },
+  {
+   "id": "fume_hood",
+   "place": "fume_hood",
+   "needed_when": [
+    "one of these Reagents is open"
+   ],
+   "reagents": [
+    "hcl_6m",
+    "hcl_conc",
+    "nh3_conc",
+    "hexane"
+   ],
+   "grace_s": 5,
+   "penalty": 5,
+   "repeat_after_s": 60,
+   "text": "Use this Reagent in the fume hood. Its vapor is harmful.",
+   "source": "osha_hoods",
+   "note": "Hoods are for flammable and toxic chemicals. The list of Reagents, times and penalties are our choice"
+  },
+  {
+   "id": "hood_distance",
+   "place": "fume_hood",
+   "needed_when": [
+    "a Container stands in the fume hood nearer to the sash than this"
+   ],
+   "distance_mm": 150,
+   "grace_s": 10,
+   "penalty": 1,
+   "repeat_after_s": 120,
+   "text": "Keep things at least 15 cm behind the sash, or the hood cannot catch the vapor.",
+   "source": "osha_hoods",
+   "note": "Six inches"
+  },
+  {
+   "id": "flame_unattended",
+   "needed_when": [
+    "a lit burner is farther from the student than this"
+   ],
+   "distance_mm": 3000,
+   "grace_s": 10,
+   "penalty": 5,
+   "repeat_after_s": 60,
+   "text": "Never leave a lit burner alone. Turn it off first.",
+   "source": "chemlab_design"
+  },
+  {
+   "id": "hot_glass",
+   "broken_when": [
+    "glass above the hot_minor limit of splashes is lifted off a hot plate, tripod, oven or stand"
+   ],
+   "grace_s": 0,
+   "penalty": 2,
+   "repeat_after_s": 60,
+   "text": "This glass is hot enough to burn you, and hot glass looks just like cold glass. Let it cool where it stands before you pick it up.",
+   "source": "chemlab_design"
+  }
+ ]
+}

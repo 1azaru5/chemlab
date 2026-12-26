@@ -1,0 +1,295 @@
+{
+ "id": "titration",
+ "title": "Standardizing sodium hydroxide",
+ "objective": "Find the exact concentration of a sodium hydroxide solution by titrating a weighed amount of potassium hydrogen phthalate (KHP).",
+ "background": "The label says \"about 0.1 M\" for a good reason. Sodium hydroxide takes up water and carbon dioxide from the air, so nobody can weigh it exactly. KHP is different: it is pure, dry and stable. That makes it a primary standard.\n\nKHP gives off one proton, so one mole of KHP uses up exactly one mole of sodium hydroxide:\nHC₈H₄O₄⁻ + OH⁻ → C₈H₄O₄²⁻ + H₂O\n\nWeigh the KHP and you know the moles. Measure how much sodium hydroxide it takes, and you know the concentration. The molar mass of KHP is 204.22 g/mol. Phenolphthalein turns pink when the KHP is used up. The best end point is the faintest pink that stays. With a pH meter, it is the volume where the pH rises fastest.",
+ "needs": [
+  {
+   "apparatus": "balance",
+   "count": 1,
+   "use": "to weigh the KHP"
+  },
+  {
+   "apparatus": "weighing_boat",
+   "count": 1,
+   "use": "to weigh the KHP in"
+  },
+  {
+   "apparatus": "flask_250",
+   "count": 1,
+   "use": "to titrate in"
+  },
+  {
+   "apparatus": "burette_50",
+   "count": 1,
+   "use": "for the sodium hydroxide"
+  },
+  {
+   "apparatus": "burette_stand",
+   "count": 1,
+   "use": "holds the burette"
+  },
+  {
+   "apparatus": "cylinder_100",
+   "count": 1,
+   "use": "to measure water"
+  },
+  {
+   "reagent": "khp",
+   "use": "about 0.5 g"
+  },
+  {
+   "reagent": "naoh_0_1m",
+   "use": "about 50 mL"
+  },
+  {
+   "reagent": "phenolphthalein",
+   "use": "2 drops, about 0.1 mL"
+  },
+  {
+   "reagent": "water",
+   "use": "about 50 mL"
+  }
+ ],
+ "subjects": {
+  "flask": {
+   "kinds": [
+    "flask_250",
+    "flask_125",
+    "beaker_100",
+    "beaker_250",
+    "beaker_600"
+   ],
+   "receives": [
+    "khp",
+    "naoh_0_1m"
+   ]
+  },
+  "solution": {
+   "kinds": [
+    "flask_250",
+    "flask_125",
+    "beaker_100",
+    "beaker_250",
+    "beaker_600"
+   ],
+   "receives": [
+    "khp"
+   ]
+  },
+  "sample": {
+   "kinds": [
+    "weighing_boat",
+    "flask_250",
+    "flask_125",
+    "beaker_100",
+    "beaker_250",
+    "beaker_600"
+   ],
+   "receives": [
+    "khp"
+   ]
+  },
+  "burette": {
+   "kinds": [
+    "burette_50"
+   ],
+   "receives": [
+    "naoh_0_1m"
+   ]
+  }
+ },
+ "values": {
+  "khp_mol": "received(flask, khp) / molar_mass('KC8H5O4(s)')",
+  "added_mL": "received(flask, naoh_0_1m)",
+  "end_mL": "1000 * khp_mol / dissolved(naoh_0_1m, 'OH-(aq)') / strength(naoh_0_1m)",
+  "from_curve": "probed(flask, pH) > 0 and khp_mol > 0 and added_mL > end_mL and abs(given(volume) - end_mL) < abs(given(volume) - added_mL)",
+  "used_mL": "choose(from_curve, end_mL, added_mL)",
+  "litres": "used_mL / 1000",
+  "overshoot": "(choose(from_curve, given(volume), added_mL) - end_mL) / end_mL"
+ },
+ "steps": [
+  {
+   "id": "protect",
+   "text": "Put on goggles, gloves and a lab coat.",
+   "hint": "They hang on the wall hooks behind the place where you start, next to the Reagent shelves. Goggles stay on until everything is put away.",
+   "done": "wearing(goggles) and wearing(lab_coat)"
+  },
+  {
+   "id": "weigh",
+   "text": "Weigh about 0.5 g of KHP and write down the mass.",
+   "hint": "Put the weighing boat on the balance, press tare, and add KHP with the spatula. You do not need exactly 0.5 g, but you must know exactly what you have.",
+   "done": "weighed(sample, khp) and received(sample, khp) > 0.05 and readings('g') >= 1"
+  },
+  {
+   "id": "dissolve",
+   "text": "Put the KHP into the flask and dissolve it in about 50 mL of water.",
+   "hint": "Swirl or stir until you see no more crystals. That takes a few minutes, and time can run faster. The exact amount of water does not matter, because it adds no KHP.",
+   "done": "received(solution, khp) > 0.05 and received(solution, water) >= 20 and holds(solution, 'KC8H5O4(s)') < 0.00001"
+  },
+  {
+   "id": "indicator",
+   "text": "Add 2 drops of phenolphthalein, or put in a calibrated pH meter.",
+   "hint": "Without it you cannot see when the KHP is used up. More indicator is not better, because it is a weak acid itself. A pH meter has to stand in a buffer and be calibrated there first.",
+   "done": "received(flask, phenolphthalein) > 0 or pH_meter_ready(flask) > 0"
+  },
+  {
+   "id": "fill",
+   "text": "Fill the burette with sodium hydroxide and write down the starting volume.",
+   "hint": "Read the bottom of the meniscus at eye level, to 0.05 mL. It does not have to start at 0.",
+   "done": "received(burette, naoh_0_1m) > 10 and readings('mL') >= 1"
+  },
+  {
+   "id": "titrate",
+   "text": "Let sodium hydroxide run into the flask while you stir, until a faint pink stays or the pH has made its steep rise.",
+   "hint": "Run it in quickly at first. Pink that vanishes slowly, or a pH that rises faster and faster, means that you are close: now go drop by drop. With a pH meter, note volume and pH after each drop and go a little past the steepest place. The end point is where one drop raises the pH the most.",
+   "done": "received(flask, naoh_0_1m) > 1 and readings('mL') >= 2"
+  },
+  {
+   "id": "calculate",
+   "text": "Calculate the concentration and give your answers.",
+   "hint": "Moles of KHP = mass / 204.22 g/mol. The moles of sodium hydroxide are the same. Divide them by the volume in liters.",
+   "done": "answered(khp_mass) and answered(volume) and answered(concentration)"
+  }
+ ],
+ "answers": [
+  {
+   "id": "khp_mass",
+   "name": "Mass of KHP",
+   "prompt": "Mass of KHP in the flask",
+   "unit": "g",
+   "points": 10,
+   "expected": "received(flask, khp)",
+   "within": 0.01,
+   "nothing_beyond": 0.05,
+   "right": "This is the mass that went into the flask.",
+   "close": "Close, but not quite the mass that went into the flask.",
+   "wrong": "This is not the mass that went into the flask. Read the balance after taring, and check that all of it got into the flask.",
+   "mistakes": []
+  },
+  {
+   "id": "volume",
+   "name": "Volume of sodium hydroxide",
+   "prompt": "Volume of sodium hydroxide used",
+   "unit": "mL",
+   "points": 10,
+   "expected": "used_mL",
+   "within": 0.01,
+   "nothing_beyond": 0.05,
+   "right": "You read the burette well.",
+   "close": "A little off. Read the bottom of the meniscus at eye level, to 0.05 mL. With a pH meter, take the volume where the pH rises fastest.",
+   "wrong": "This is not the volume that left the burette. It is the reading at the end point minus the starting reading.",
+   "mistakes": []
+  },
+  {
+   "id": "concentration",
+   "name": "Concentration",
+   "prompt": "Concentration of the sodium hydroxide",
+   "unit": "mol/L",
+   "points": 35,
+   "expected": "khp_mol / litres",
+   "within": 0.015,
+   "nothing_beyond": 0.08,
+   "right": "This is what your measurements give. Well done.",
+   "close": "Close to what your measurements give. Check your rounding and keep at least four digits until the end.",
+   "wrong": "This is not what your measurements give. Divide the mass of KHP by 204.22 g/mol, then by the volume in liters.",
+   "mistakes": [
+    {
+     "answer_is": "khp_mol / litres / 1000",
+     "share": 0.5,
+     "comment": "The method is right, but the volume has to be in liters, not in milliliters."
+    },
+    {
+     "answer_is": "received(flask, khp) / litres",
+     "share": 0.3,
+     "comment": "You divided the mass by the volume. Turn the mass into moles first."
+    }
+   ]
+  }
+ ],
+ "grading": {
+  "technique": [
+   {
+    "name": "End point",
+    "points": 15,
+    "score": "choose(received(flask, naoh_0_1m) > 0, ramp(abs(overshoot), 0.01, 0.06), 0)",
+    "comments": [
+     {
+      "when": "received(flask, naoh_0_1m) <= 0",
+      "text": "No sodium hydroxide went into the KHP."
+     },
+     {
+      "when": "from_curve and abs(overshoot) <= 0.01",
+      "text": "You found the volume where the pH rises fastest. That is the end point."
+     },
+     {
+      "when": "from_curve",
+      "text": "Your volume is not quite where the pH rises fastest. Near the end, note the pH after every single drop."
+     },
+     {
+      "when": "abs(overshoot) <= 0.01",
+      "text": "You stopped right at the end point."
+     },
+     {
+      "when": "overshoot > 0",
+      "text": "You went past the end point, so your volume is too large and your concentration too low. Add single drops as soon as the pink fades slowly or the pH climbs quickly."
+     },
+     {
+      "text": "You stopped before the end point, so your volume is too small and your concentration too high. Go on until a faint pink stays or the pH has made its steep rise."
+     }
+    ]
+   },
+   {
+    "name": "Weighing the KHP",
+    "points": 5,
+    "score": "weighed(flask, khp)",
+    "comments": [
+     {
+      "when": "weighed(flask, khp)",
+      "text": "You weighed the KHP."
+     },
+     {
+      "text": "Weigh the KHP on the balance. Everything else depends on that mass."
+     }
+    ]
+   },
+   {
+    "name": "Burette readings",
+    "points": 5,
+    "score": "min(readings('mL') / 2, 1)",
+    "comments": [
+     {
+      "when": "readings('mL') >= 2",
+      "text": "You wrote down the burette readings."
+     },
+     {
+      "text": "Write down the burette reading before and after the titration."
+     }
+    ]
+   },
+   {
+    "name": "Seeing the end point",
+    "points": 5,
+    "score": "choose(received(flask, phenolphthalein) > 0 or received(flask, bromothymol_blue) > 0 or pH_meter_ready(flask) > 0, 1, choose(probed(flask, pH) > 0, 0.6, 0))",
+    "comments": [
+     {
+      "when": "received(flask, phenolphthalein) > 0 or pH_meter_ready(flask) > 0",
+      "text": "You had a good way to see the end point."
+     },
+     {
+      "when": "received(flask, bromothymol_blue) > 0",
+      "text": "Bromothymol blue works, but it turns a little too early. Phenolphthalein fits better."
+     },
+     {
+      "when": "probed(flask, pH) > 0",
+      "text": "The steep rise shows the end point on any pH meter, but yours was never calibrated, so its numbers were wrong. Put the electrode into a buffer and calibrate it first."
+     },
+     {
+      "text": "Use an indicator or a pH meter, or you cannot tell when the KHP is used up."
+     }
+    ]
+   }
+  ],
+  "safety_points": 15
+ }
+}

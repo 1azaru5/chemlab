@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://visuals/shaders/solid.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/room/pano.res" id="2"]
+
+[resource]
+resource_name = "dark_metal"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/room_panorama = ExtResource("2")
+shader_parameter/color = Vector3(0.17, 0.175, 0.18)
+shader_parameter/metal = 0.6
+shader_parameter/rough = 0.5
+shader_parameter/glow = 0.0

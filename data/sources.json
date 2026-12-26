@@ -1,0 +1,529 @@
+{
+  "sources": {
+    "atsdr_silver": {
+      "title": "ATSDR, Toxicological Profile for Silver (1990)",
+      "url": "https://www.atsdr.cdc.gov/toxprofiles/tp146.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "avdeef_2023": {
+      "title": "A. Avdeef, Anomalous salting-out, self-association and pKa effects in the practically-insoluble bromothymol blue, ADMET and DMPK 11 (2023), doi:10.5599/admet.1822",
+      "url": "https://europepmc.org/article/PMC/PMC10567066",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "bjerrum_1932": {
+      "title": "J. Bjerrum, Untersuchungen über Kupferammoniakverbindungen II, Det Kgl. Danske Videnskabernes Selskab, Mathematisk-fysiske Meddelelser XI, 10 (1932)",
+      "url": "https://gymarkiv.sdu.dk/MFM/kdvs/mfm%2010-19/mfm-11-10.pdf",
+      "licence": "Free download from the Royal Danish Academy; facts are cited",
+      "retrieved": "2026-12-24",
+      "note": "Tables 14 and 26: molar extinctions of each copper-ammonia ion"
+    },
+    "bom_b627": {
+      "title": "M. G. Zabetakis, Flammability Characteristics of Combustible Gases and Vapors, US Bureau of Mines Bulletin 627 (1965)",
+      "url": "https://www.osti.gov/biblio/7328370",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "Burning rates of liquid pools"
+    },
+    "carolina_boat": {
+      "title": "Carolina, weighing boat, 100 mL, 80 x 80 mm, 215594",
+      "url": "https://www.carolina.com/lab-dishes/weighing-boat-white-100-ml-80-x-80-mm-pack-of-100/215594.pr",
+      "licence": "Copyright Carolina; single dimensions from a catalogue are cited",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "chemlab_design": {
+      "title": "ChemLab design decision",
+      "url": "docs/DESIGN.md",
+      "licence": "MIT, our own",
+      "retrieved": "2026-12-24",
+      "note": "Choices about the lab and its scoring, not measurements"
+    },
+    "chemlab_estimate": {
+      "title": "ChemLab estimate",
+      "url": "docs/ARCHITECTURE.md",
+      "licence": "MIT, our own",
+      "retrieved": "2026-12-24",
+      "note": "No open source was found. The note of the entry says how the value was reached"
+    },
+    "cod": {
+      "title": "Crystallography Open Database",
+      "url": "https://www.crystallography.net/cod/",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-24",
+      "note": "Density = Z M / (N V), from the unit cell of the entry in the note"
+    },
+    "cpsc_5098": {
+      "title": "US Consumer Product Safety Commission, Avoiding Tap Water Scalds, publication 5098",
+      "url": "https://www.cpsc.gov/s3fs-public/5098-Tap-Water-Scalds.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "dart_8j8": {
+      "title": "Dart 8J8 foam cup, 8 oz, as listed by WebstaurantStore",
+      "url": "https://www.webstaurantstore.com/dart-8j8-8-oz-white-foam-cup-pack/9998J8.html",
+      "licence": "Copyright WebstaurantStore; single dimensions from a catalogue are cited",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "doe_pac": {
+      "title": "Protective Action Criteria chemical database, US Department of Energy",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "As given by PubChem. The note of each value has the compound number (CID)"
+    },
+    "dwk_funnel": {
+      "title": "DWK Life Sciences, DURAN funnel with long stem, 80 mm, 213534105",
+      "url": "https://www.dwk.com/duran-funnel-long-stem-80-mm-213534105",
+      "licence": "Copyright DWK; single dimensions from a catalogue are cited",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "dwk_pyrex_4980": {
+      "title": "DWK Life Sciences, Pyrex conical flasks, narrow neck, heavy duty, 4980",
+      "url": "https://www.dwk.com/pyrex-flasks-conical-narrow-neck-heavy-duty",
+      "licence": "Copyright DWK; single dimensions from a catalogue are cited",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "dwk_test_tube": {
+      "title": "DWK Life Sciences, DURAN test tube, 261302106",
+      "url": "https://www.dwk.com/duran-test-tube",
+      "licence": "Copyright DWK; single dimensions from a catalogue are cited",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "epa_40cfr261_22": {
+      "title": "40 CFR 261.22, Characteristic of corrosivity",
+      "url": "https://www.law.cornell.edu/cfr/text/40/261.22",
+      "licence": "US government regulation, public domain",
+      "retrieved": "2026-12-24",
+      "note": "Aqueous waste at or below pH 2, or at or above pH 12.5, counts as corrosive"
+    },
+    "epa_ap42": {
+      "title": "US EPA, AP-42 chapter 7.1, Organic Liquid Storage Tanks, Table 7.1-3",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-compilation-air-emissions-factors",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "fisher_ph": {
+      "title": "Benchtop pH meters and electrodes, as listed by Fisher Scientific",
+      "url": "https://www.fishersci.com/us/en/browse/90172048/benchtop-ph-meters",
+      "licence": "Copyright Fisher Scientific; single specifications are cited",
+      "retrieved": "2026-12-24",
+      "note": "Read from a search summary of the pages"
+    },
+    "grevel_2012": {
+      "title": "K.-D. Grevel and others, Experimentally determined standard thermodynamic properties of synthetic MgSO4:4H2O (starkeyite) and MgSO4:3H2O, Astrobiology 12, 1042 (2012)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3491617/",
+      "licence": "Copyright Mary Ann Liebert, free to read; single facts are cited",
+      "retrieved": "2026-12-24",
+      "note": "Table 4: heat capacities of the magnesium sulfate hydrates. For MgSO4:6H2O it gives 1 % more than the NBS tables"
+    },
+    "handbook_mineralogy": {
+      "title": "J. W. Anthony, R. A. Bideaux, K. W. Bladh, M. C. Nichols, Handbook of Mineralogy, Mineralogical Society of America",
+      "url": "https://www.handbookofmineralogy.org/",
+      "licence": "Copyright Mineral Data Publishing, free to read; single facts are cited",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "haz_map": {
+      "title": "Haz-Map, Information on Hazardous Chemicals and Occupational Diseases",
+      "url": "https://haz-map.com/",
+      "licence": "Copyright Haz-Map; single facts are cited",
+      "retrieved": "2026-12-24",
+      "note": "As given by PubChem. The note of each value has the compound number (CID)"
+    },
+    "ict_vol3": {
+      "title": "International Critical Tables, volume III (1928), densities of aqueous solutions",
+      "url": "https://archive.org/details/international-critical-tables_1928_3",
+      "licence": "Out of copyright",
+      "retrieved": "2026-12-24",
+      "note": "Read from the archive.org text and interpolated to the stated concentration"
+    },
+    "ict_vol3_acids": {
+      "title": "International Critical Tables, volume III (1928), vapor pressures of aqueous solutions of commercial acids",
+      "url": "https://archive.org/details/international-critical-tables_1928_3",
+      "licence": "Out of copyright",
+      "retrieved": "2026-12-25",
+      "note": "Pages 301 (HCl) to 303 (H2SO4), read from the scan"
+    },
+    "ict_vol5": {
+      "title": "International Critical Tables, volume V (1929), heat capacity of certain solutions",
+      "url": "https://archive.org/details/international-critical-tables_1929_5",
+      "licence": "Out of copyright",
+      "retrieved": "2026-12-25",
+      "note": "Page 115, read from the scan"
+    },
+    "ilo_icsc": {
+      "title": "International Chemical Safety Cards, ILO and WHO",
+      "url": "https://chemicalsafety.ilo.org/",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-24",
+      "note": "As given by PubChem. The note of each value has the compound number (CID)"
+    },
+    "iso_3819": {
+      "title": "ISO 3819:2015, Laboratory glassware, Beakers, Table 1",
+      "url": "https://cdn.standards.iteh.ai/samples/63919/a76cbca743d84ca590774035e7c58ef6/ISO-3819-2015.pdf",
+      "licence": "Copyright ISO; single dimensions of a published standard are cited",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "minteq_v4": {
+      "title": "EPA MINTEQA2 version 4 database, minteq.v4.dat, as distributed with USGS PHREEQC",
+      "url": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/c58ac3ff80ae9b7fe3634fc946bf7158e98170cc/database/minteq.v4.dat",
+      "licence": "USGS software User Rights Notice: free to use, copy, modify and distribute. Acknowledge the USGS, state modifications, and pass the notice on",
+      "retrieved": "2026-12-24",
+      "note": "Constants chosen by NIST (database 46), corrected to zero ionic strength"
+    },
+    "naca_tn3332": {
+      "title": "K. P. Coffin, Burning Times of Magnesium Ribbons in Various Atmospheres, NACA Technical Note 3332 (1954)",
+      "url": "https://ntrs.nasa.gov/citations/19930084125",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "nasa_cea": {
+      "title": "NASA Glenn thermodynamic data, thermo.inp of the program CEA",
+      "url": "https://github.com/nasa/cea/blob/main/data/thermo.inp",
+      "licence": "Apache License 2.0",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "nasa_cr_61363": {
+      "title": "D. V. Hale, M. J. Hoover, M. J. O'Neill, Phase Change Materials Handbook, NASA CR-61363 (1971)",
+      "url": "https://ntrs.nasa.gov/citations/19720012306",
+      "licence": "Contractor report that NASA marks as public use permitted",
+      "retrieved": "2026-12-24",
+      "note": "Specific heats of salt hydrates. The note of a value has the page"
+    },
+    "nbs_circular_484": {
+      "title": "K. S. Gibson, Spectrophotometry (200 to 1,000 millimicrons), National Bureau of Standards Circular 484 (1949)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular484.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "Table 4, copper sulfate standard: 20.000 g CuSO4:5H2O and 10.0 mL H2SO4 per litre, 1 cm, 25 °C"
+    },
+    "nbs_circular_602": {
+      "title": "J. C. Hughes, Testing of Glass Volumetric Apparatus, NBS Circular 602 (1959)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular602.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "Tolerances, bores and positions of marks"
+    },
+    "nbs_monograph_150": {
+      "title": "J. A. Wise, Liquid-in-Glass Thermometry, NBS Monograph 150 (1976)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph150.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "Lag of thermometers"
+    },
+    "nbs_rp1678": {
+      "title": "W. J. Hamer and S. F. Acree, Second dissociation constant of o-phthalic acid and related pH values of phthalate buffers from 0 to 60 °C, J. Res. Natl. Bur. Stand. 35, 381 (1945)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/jres/35/jresv35n5p381_A1b.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-25",
+      "note": ""
+    },
+    "nbs_rp1687": {
+      "title": "W. J. Hamer, G. D. Pinching and S. F. Acree, First dissociation constant of o-phthalic acid and related pH values of phthalate buffers from 0 to 60 °C, J. Res. Natl. Bur. Stand. 35, 539 (1945)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/jres/35/jresv35n6p539_A1b.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-25",
+      "note": ""
+    },
+    "nbs_rp1690": {
+      "title": "W. J. Hamer, G. D. Pinching, S. F. Acree, pH standards at various temperatures: aqueous solutions of acid potassium phthalate, J. Res. Natl. Bur. Stand. 36, 47 (1946)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/jres/36/jresv36n1p47_A1b.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "Table 7: measured densities of the solutions"
+    },
+    "nbs_rp2619": {
+      "title": "V. E. Bower and R. G. Bates, pH values of the Clark and Lubs buffer solutions at 25 °C, J. Res. NBS 55, 197 (1955), Research Paper 2619",
+      "url": "https://nvlpubs.nist.gov/nistpubs/jres/55/jresv55n4p197_A1b.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "Table 4: recipe of the pH 7.00 buffer"
+    },
+    "nbs_sp260_53": {
+      "title": "NBS Special Publication 260-53, Standardization of pH Measurements (1977)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication260-53.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "Recipes and certified pH values of the buffers"
+    },
+    "nbs_tn270": {
+      "title": "D. D. Wagman, W. H. Evans, V. B. Parker, R. H. Schumm and others, Selected Values of Chemical Thermodynamic Properties, NBS Technical Notes 270-3 (1968), 270-4 (1969), 270-6 (1971) and 270-8 (1981)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote270-3.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-25",
+      "note": "The other notes have 270-4, 270-6 and 270-8 in the address. Read from the page images; tools/fetch_nbs_tables.py gives the page and the printed number of every row. Converted from calories (4.184 J) and from 1 atm to 0.1 MPa. All values at 298.15 K"
+    },
+    "nbs_tn690": {
+      "title": "J. Hord, Is Hydrogen Safe?, NBS Technical Note 690 (1976)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote690.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "Ignition and burning of hydrogen"
+    },
+    "niosh_npg": {
+      "title": "NIOSH Pocket Guide to Chemical Hazards",
+      "url": "https://www.cdc.gov/niosh/npg/",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "noaa_cameo": {
+      "title": "CAMEO Chemicals, NOAA and US EPA",
+      "url": "https://cameochemicals.noaa.gov/",
+      "licence": "Free of charge for the safe handling of chemicals; some data belongs to the organizations that provided it; single facts are cited",
+      "retrieved": "2026-12-24",
+      "note": "As given by PubChem. The note of each value has the compound number (CID)"
+    },
+    "ohaus_ex423": {
+      "title": "OHAUS Explorer EX423 precision balance, as listed by Rice Lake and Fisher Scientific",
+      "url": "https://www.ricelake.com/products/explorer-series-ohaus-precision-balance/",
+      "licence": "Copyright of the sellers; single specifications are cited",
+      "retrieved": "2026-12-24",
+      "note": "Read from a search summary of the pages"
+    },
+    "openstax_chemistry": {
+      "title": "P. Flowers, K. Theopold, R. Langley, W. R. Robinson, Chemistry 2e, OpenStax (2019), appendices",
+      "url": "https://openstax.org/details/books/chemistry-2e",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-24",
+      "note": "Appendix E (vapor pressure of water), appendix J (solubility products) and appendix L (standard electrode potentials)"
+    },
+    "osha_1910_1450": {
+      "title": "29 CFR 1910.1450 Appendix A, Occupational exposure to hazardous chemicals in laboratories",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1450AppA",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "Goggles, gloves, lab coats and hoods"
+    },
+    "osha_3818": {
+      "title": "OSHA InfoSheet 3818, eyewash stations",
+      "url": "https://www.osha.gov/sites/default/files/publications/OSHA3818.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "osha_hoods": {
+      "title": "OSHA QuickFacts, Laboratory Safety: Chemical Fume Hoods",
+      "url": "https://www.osha.gov/sites/default/files/publications/OSHAquickfacts-lab-safety-chemical-fume-hoods.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "pai_2024": {
+      "title": "S.-C. Pai, C.-H. Li and B. M. Stephens, Colorimetric Determination of Dissolved Oxygen: Assessment of Methodological Influences on Iodine Spectra, Isosbestic Point, Precision and Accuracy, ACS Omega 9 (2024) 47350, doi:10.1021/acsomega.4c09084",
+      "url": "https://europepmc.org/article/PMC/PMC11603272",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-24",
+      "note": "Molar absorptivities at 25 °C in Table 3, scans from 400 to 700 nm in Fig. 3a"
+    },
+    "phreeqc": {
+      "title": "USGS PHREEQC database phreeqc.dat",
+      "url": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/c58ac3ff80ae9b7fe3634fc946bf7158e98170cc/database/phreeqc.dat",
+      "licence": "USGS software User Rights Notice: free to use, copy, modify and distribute. Acknowledge the USGS, state modifications, and pass the notice on",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "phreeqc_core10": {
+      "title": "USGS PHREEQC database core10.dat",
+      "url": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/c58ac3ff80ae9b7fe3634fc946bf7158e98170cc/database/core10.dat",
+      "licence": "USGS software User Rights Notice: free to use, copy, modify and distribute. Acknowledge the USGS, state modifications, and pass the notice on",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "phreeqc_kinec": {
+      "title": "PHREEQC database Kinec.v2.dat, as distributed by the USGS",
+      "url": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/c58ac3ff80ae9b7fe3634fc946bf7158e98170cc/database/Kinec.v2.dat",
+      "licence": "USGS software User Rights Notice: free to use, copy, modify and distribute. Acknowledge the USGS, state modifications, and pass the notice on",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "hagemann_1999": {
+      "title": "S. Hagemann (1999), solubility of PbCl2 in CaCl2 solutions at 25 °C, as plotted in SAND2020-5208C, Sandia National Laboratories, page 15",
+      "url": "https://www.osti.gov/servlets/purl/1783662",
+      "licence": "Facts only: three points read from a plot by an independent check of ChemLab, used to test the library and not stored as data",
+      "retrieved": "2026-12-25",
+      "note": "Read to about 0.002 mol/kg"
+    },
+    "phreeqc_pitzer": {
+      "title": "USGS PHREEQC database pitzer.dat",
+      "url": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/c58ac3ff80ae9b7fe3634fc946bf7158e98170cc/database/pitzer.dat",
+      "licence": "USGS software User Rights Notice: free to use, copy, modify and distribute. Acknowledge the USGS, state modifications, and pass the notice on",
+      "retrieved": "2026-12-25",
+      "note": ""
+    },
+    "prescott_1917": {
+      "title": "A. B. Prescott and O. C. Johnson, Qualitative Chemical Analysis, Van Nostrand (1917)",
+      "url": "https://archive.org/details/qualitativechemi00presrich",
+      "licence": "Out of copyright",
+      "retrieved": "2026-12-25",
+      "note": "Article on hydriodic acid: 2 KI + 3 H2SO4 = I2 + SO2 + 2 KHSO4 + 2 H2O with concentrated acid in excess"
+    },
+    "prideaux_1917": {
+      "title": "E. B. R. Prideaux, The Theory and Use of Indicators, D. Van Nostrand Company, New York (1917)",
+      "url": "https://archive.org/details/theoryuseofindic00prid",
+      "licence": "Public domain in the United States, published there before 1931",
+      "retrieved": "2026-12-25",
+      "note": "Methyl orange, page 146: K = 4.25 x 10^-4 at 25 °C, measured by H. T. Tizard, J. Chem. Soc. 97, 2477 (1910)"
+    },
+    "pubchem_elements": {
+      "title": "PubChem Periodic Table of Elements",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON",
+      "licence": "US government work (NIH/NLM), free to reuse",
+      "retrieved": "2026-12-24",
+      "note": "Atomic radii are van der Waals radii"
+    },
+    "pubchem_ghs": {
+      "title": "GHS classifications collected by PubChem, among them those of the EU, Japan (NITE) and Australia",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/ghs/",
+      "licence": "PubChem is a US government work; single facts of the listed authorities are cited",
+      "retrieved": "2026-12-24",
+      "note": "Each note gives the PubChem CID"
+    },
+    "pubchem_hsdb": {
+      "title": "Hazardous Substances Data Bank, US National Library of Medicine, as given by PubChem",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "The note of each value has the PubChem compound number (CID)"
+    },
+    "saluena_2021": {
+      "title": "X. Salueña-Berna, M. Marín-Genescà, L. Massagués Vidal and J. M. Dagà-Monmany, Waste aluminum application as energy valorization for hydrogen fuel cells for mobile low power machines applications, Materials 14, 7323 (2021), doi:10.3390/ma14237323",
+      "url": "https://europepmc.org/article/PMC/PMC8658544",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-25",
+      "note": ""
+    },
+    "seidell_1919": {
+      "title": "A. Seidell, Solubilities of Inorganic and Organic Compounds, 2nd edition, Van Nostrand (1919)",
+      "url": "https://archive.org/details/2ndsolubilitieso00seiduoft",
+      "licence": "Out of copyright",
+      "retrieved": "2026-12-24",
+      "note": "The tables are in the order of the metals' names. Typed from the scanned book"
+    },
+    "tamura_1996": {
+      "title": "Z. Tamura, S. Abe, K. Ito and M. Maeda, Spectrophotometric Analysis of the Relationship between Dissociation and Coloration, and of the Structural Formulas of Phenolphthalein in Aqueous Solution, Analytical Sciences 12 (1996) 927",
+      "url": "https://www.jstage.jst.go.jp/article/analsci1985/12/6/12_6_927/_article",
+      "licence": "Free access on J-STAGE; facts are cited",
+      "retrieved": "2026-12-24",
+      "note": "Spectra in Fig. 1, 1e-5 mol/L in 1 cm; constants for 0.2 mol/L phosphate at 25 °C"
+    },
+    "thermoddem": {
+      "title": "BRGM Thermoddem database version 1.10, as distributed with USGS PHREEQC",
+      "url": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/c58ac3ff80ae9b7fe3634fc946bf7158e98170cc/database/PHREEQC_ThermoddemV1.10_15Dec2020.dat",
+      "licence": "Published by BRGM for free use with acknowledgement; distributed by the USGS under its User Rights Notice",
+      "retrieved": "2026-12-24",
+      "note": "From the French geological survey, https://thermoddem.brgm.fr/"
+    },
+    "thermoml": {
+      "title": "ThermoML/Data Archive, NIST Thermodynamics Research Center",
+      "url": "https://trc.nist.gov/ThermoML/",
+      "licence": "NIST open licence, https://www.nist.gov/open/license",
+      "retrieved": "2026-12-24",
+      "note": "Measurements from journal papers. The note of a value has the DOI of the paper"
+    },
+    "uscg_chris": {
+      "title": "US Coast Guard, Chemical Hazards Response Information System (1999), sheets served by NOAA",
+      "url": "https://cameochemicals.noaa.gov/chris/",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "The note of each value names the sheet"
+    },
+    "usgs_b2131": {
+      "title": "R. A. Robie and B. S. Hemingway, Thermodynamic Properties of Minerals and Related Substances at 298.15 K, US Geological Survey Bulletin 2131 (1995)",
+      "url": "https://pubs.usgs.gov/bul/2131/report.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "Typed from the scanned tables: molar volumes, and heat data where the NBS tables have none or are wrong. The volumes were compared with densities in PubChem"
+    },
+    "usgs_ofr_2004_1068": {
+      "title": "J. L. Palandri and Y. K. Kharaka, A Compilation of Rate Parameters of Water-Mineral Interaction Kinetics, USGS Open-File Report 2004-1068",
+      "url": "https://pubs.usgs.gov/of/2004/1068/",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": "Tables 33, 34 and 37"
+    },
+    "usgs_twri9_a6_4": {
+      "title": "USGS National Field Manual, chapter A6.4, pH",
+      "url": "https://pubs.usgs.gov/twri/twri9a6/twri9a64/twri9a_6.4_ver2.0.pdf",
+      "licence": "US government work, public domain",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "wateq4f": {
+      "title": "USGS WATEQ4F database wateq4f.dat, as distributed with PHREEQC",
+      "url": "https://raw.githubusercontent.com/usgs-coupled/phreeqc3/c58ac3ff80ae9b7fe3634fc946bf7158e98170cc/database/wateq4f.dat",
+      "licence": "USGS software User Rights Notice: free to use, copy, modify and distribute. Acknowledge the USGS, state modifications, and pass the notice on",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "whatman_42": {
+      "title": "Whatman quantitative filter paper grade 42, as listed by Avantor",
+      "url": "https://www.avantorsciences.com/us/en/product/4829703/whatmantm-quantitative-filter-papers-ashless-grades-ash-0-007-grade-42",
+      "licence": "Copyright Avantor; single facts from a catalogue are cited",
+      "retrieved": "2026-12-24",
+      "note": "Read from a search summary of the page"
+    },
+    "wikidata_elements": {
+      "title": "Wikidata, items that are an instance of chemical element (Q11344)",
+      "url": "https://www.wikidata.org/wiki/Q11344",
+      "licence": "CC0 1.0",
+      "retrieved": "2026-12-24",
+      "note": "Properties P2067 (mass), P361 (group and period) and P575 (time of discovery)"
+    },
+    "wikipedia_borosilicate": {
+      "title": "Borosilicate glass, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Borosilicate_glass",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-24",
+      "note": "Density, heat capacity and thermal shock"
+    },
+    "wikipedia_bunsen": {
+      "title": "Bunsen burner, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bunsen_burner",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-24",
+      "note": "Flame temperature"
+    },
+    "wikipedia_indicators": {
+      "title": "pH indicator, Wikipedia, version of 14 May 2026",
+      "url": "https://en.wikipedia.org/w/index.php?title=PH_indicator&oldid=1354116288",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-24",
+      "note": "The table of transition ranges"
+    },
+    "wikipedia_khp": {
+      "title": "Potassium hydrogen phthalate, Wikipedia, which cites the data sheet of Merck Millipore",
+      "url": "https://en.wikipedia.org/w/index.php?title=Potassium_hydrogen_phthalate&oldid=1380038339",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-24",
+      "note": ""
+    },
+    "wikipedia_polystyrene": {
+      "title": "Polystyrene, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Polystyrene",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-24",
+      "note": "Heat capacity and conductivity of foam"
+    },
+    "worm_aqequil": {
+      "title": "G. Boyer, J. Robare, N. Park, T. Ely, E. Shock, WORM thermodynamic database, wrm_data_latest.csv in the Python package AqEquil",
+      "url": "https://github.com/worm-portal/AqEquil",
+      "licence": "MIT, Copyright (c) 2026 Grayson Boyer, Jordyn Robare, Nuri Park, Tucker Ely, and Everett Shock",
+      "retrieved": "2026-12-24",
+      "note": "From the group at Arizona State University that made the SUPCRT files slop98 and slop07. The layout, and by its own account part of the reference list, come from CHNOSZ. The note of a value names the paper as the file does, for example SH88 is Shock and Helgeson 1988, and SSWS97 is Shock, Sassani, Willis and Sverjensky 1997"
+    }
+  }
+}

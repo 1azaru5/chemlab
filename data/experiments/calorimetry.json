@@ -1,0 +1,237 @@
+{
+ "id": "calorimetry",
+ "title": "Heat of neutralization",
+ "objective": "Measure how much heat is set free when hydrochloric acid and sodium hydroxide neutralize each other, for each mole of water formed.",
+ "background": "When an acid meets a base, protons and hydroxide ions join to form water:\nH⁺ + OH⁻ → H₂O\nThis sets heat free. In a coffee-cup calorimeter almost all of that heat stays in the liquid, so you can work it out from the change of temperature:\nq = m · c · ΔT\n\nUse m = mass of the whole solution (1.00 g for each mL is good enough), and c = 4.18 J/(g·°C), the value for water. The cup and its lid take up another 7.8 J for each degree.\n\nThe enthalpy ΔH is the heat for each mole of water formed. The Reaction gives heat away, so its ΔH is negative.",
+ "needs": [
+  {
+   "apparatus": "calorimeter",
+   "count": 1,
+   "use": "keeps the heat in"
+  },
+  {
+   "apparatus": "cylinder_100",
+   "count": 2,
+   "use": "to measure both solutions. Rinse it in between, or take two"
+  },
+  {
+   "apparatus": "thermometer",
+   "count": 1,
+   "use": "for the temperature before and after"
+  },
+  {
+   "reagent": "hcl_1m",
+   "use": "50 mL"
+  },
+  {
+   "reagent": "naoh_1m",
+   "use": "50 mL"
+  }
+ ],
+ "subjects": {
+  "cup": {
+   "kinds": [
+    "calorimeter",
+    "beaker_100",
+    "beaker_250",
+    "beaker_600",
+    "flask_125",
+    "flask_250"
+   ],
+   "receives": [
+    "hcl_1m",
+    "naoh_1m"
+   ]
+  }
+ },
+ "values": {
+  "rise": "extreme_temperature(cup) - start_temperature(cup)",
+  "solution_g": "received(cup, hcl_1m) + received(cup, naoh_1m) + received(cup, water)",
+  "cup_J_per_K": {
+   "value": 7.8,
+   "unit": "J/K",
+   "source": "chemlab_estimate",
+   "note": "wall_heat_capacity_J_per_K of the calorimeter in apparatus.json"
+  },
+  "heat_kJ": "rise * (solution_g * heat_capacity('H2O(l)') + choose(is_kind(cup, calorimeter), cup_J_per_K, 0)) / 1000",
+  "acid_mol": "received(cup, hcl_1m) / 1000 * dissolved(hcl_1m, 'H+(aq)')",
+  "base_mol": "received(cup, naoh_1m) / 1000 * dissolved(naoh_1m, 'OH-(aq)')",
+  "water_mol": "min(acid_mol, base_mol)",
+  "measured": "min(through(cup, hcl_1m, cylinder_100, cylinder_10, pipette_25, pipette_10, burette_50), through(cup, naoh_1m, cylinder_100, cylinder_10, pipette_25, pipette_10, burette_50))"
+ },
+ "steps": [
+  {
+   "id": "protect",
+   "text": "Put on goggles, gloves and a lab coat.",
+   "hint": "They hang on the wall hooks behind the place where you start, next to the Reagent shelves. Goggles stay on until everything is put away.",
+   "done": "wearing(goggles) and wearing(lab_coat)"
+  },
+  {
+   "id": "first",
+   "text": "Measure about 50 mL of one solution and pour it into the calorimeter.",
+   "hint": "Read the cylinder at the bottom of the meniscus and write the volume down.",
+   "done": "received(cup, hcl_1m) > 5 or received(cup, naoh_1m) > 5"
+  },
+  {
+   "id": "start",
+   "text": "Put the thermometer in and write down the starting temperature.",
+   "hint": "Wait until the display is steady. The second solution should be at the same temperature, that of the room.",
+   "done": "readings('°C') >= 1"
+  },
+  {
+   "id": "mix",
+   "text": "Pour in about 50 mL of the other solution quickly, but without splashing, and stir.",
+   "hint": "A slow trickle gives the heat time to get away. But if you tip it as far as it goes, it splashes. A few seconds for all of it is right.",
+   "done": "received(cup, hcl_1m) > 5 and received(cup, naoh_1m) > 5"
+  },
+  {
+   "id": "highest",
+   "text": "Watch the thermometer and write down the highest temperature.",
+   "hint": "It climbs within seconds, and then it falls slowly as the cup loses heat.",
+   "done": "received(cup, hcl_1m) > 5 and received(cup, naoh_1m) > 5 and readings('°C') >= 2"
+  },
+  {
+   "id": "calculate",
+   "text": "Calculate the heat and the enthalpy, and give your answers.",
+   "hint": "Heat = (mass of solution × 4.18 + 7.8) × rise, in joules. Moles of water = volume in liters × concentration of the Reagent that runs out first.",
+   "done": "answered(rise) and answered(heat) and answered(enthalpy)"
+  }
+ ],
+ "answers": [
+  {
+   "id": "rise",
+   "name": "Change of temperature",
+   "prompt": "Rise of the temperature",
+   "unit": "°C",
+   "points": 15,
+   "expected": "rise",
+   "within": 0.04,
+   "nothing_beyond": 0.2,
+   "right": "You read the thermometer well.",
+   "close": "Close. Read the highest temperature, and wait until the first one is steady.",
+   "wrong": "This is not how far the temperature rose. It is the highest temperature minus the one before mixing.",
+   "mistakes": []
+  },
+  {
+   "id": "heat",
+   "name": "Heat",
+   "prompt": "Heat taken up by the solution and the cup",
+   "unit": "kJ",
+   "points": 20,
+   "expected": "heat_kJ",
+   "within": 0.05,
+   "nothing_beyond": 0.25,
+   "right": "This is the heat that your measurements give.",
+   "close": "Close to what your measurements give. Did you count the whole solution and the cup?",
+   "wrong": "This is not what your measurements give. Use the mass of both solutions together, and the rise of the temperature.",
+   "mistakes": [
+    {
+     "answer_is": "heat_kJ * 1000",
+     "share": 0.5,
+     "comment": "This is in joules. The answer was asked for in kilojoules."
+    },
+    {
+     "answer_is": "heat_kJ / 2",
+     "share": 0.4,
+     "comment": "You counted only one of the two solutions. Both of them are warmed."
+    },
+    {
+     "answer_is": "-heat_kJ",
+     "share": 0.7,
+     "comment": "The solution takes this heat up, so here the sign is plus."
+    }
+   ]
+  },
+  {
+   "id": "enthalpy",
+   "name": "Enthalpy of neutralization",
+   "prompt": "Enthalpy for each mole of water formed, ΔH",
+   "unit": "kJ/mol",
+   "points": 25,
+   "expected": "-heat_kJ / water_mol",
+   "within": 0.06,
+   "nothing_beyond": 0.25,
+   "right": "This is the enthalpy that your measurements give. Well done.",
+   "close": "Close to what your measurements give. Check your moles of water.",
+   "wrong": "This is not what your measurements give. Divide the heat by the moles of water formed, and give it a minus sign.",
+   "mistakes": [
+    {
+     "answer_is": "heat_kJ / water_mol",
+     "share": 0.6,
+     "comment": "The size is right. But the Reaction gives heat away, so ΔH must be negative."
+    },
+    {
+     "answer_is": "-1000 * heat_kJ / water_mol",
+     "share": 0.5,
+     "comment": "This is in joules for each mole. The answer was asked for in kilojoules."
+    },
+    {
+     "answer_is": "-heat_kJ / (acid_mol + base_mol)",
+     "share": 0.4,
+     "comment": "You added up acid and base. One of each makes one water, so count only the one that runs out first."
+    }
+   ]
+  }
+ ],
+ "grading": {
+  "technique": [
+   {
+    "name": "Keeping the heat in",
+    "points": 8,
+    "score": "is_kind(cup, calorimeter)",
+    "comments": [
+     {
+      "when": "is_kind(cup, calorimeter)",
+      "text": "You used the calorimeter."
+     },
+     {
+      "text": "Mix in the coffee-cup calorimeter. Glass takes up heat and lets it out into the room."
+     }
+    ]
+   },
+   {
+    "name": "Starting temperature",
+    "points": 6,
+    "score": "thermometer_ready(cup) or readings('°C') >= 2",
+    "comments": [
+     {
+      "when": "thermometer_ready(cup) or readings('°C') >= 2",
+      "text": "You knew the temperature before mixing."
+     },
+     {
+      "text": "Measure the temperature before you mix, or you can only guess how far it rose."
+     }
+    ]
+   },
+   {
+    "name": "Stirring",
+    "points": 5,
+    "score": "ramp(-stirred(cup), -10, 0)",
+    "comments": [
+     {
+      "when": "stirred(cup) >= 10",
+      "text": "You stirred after mixing."
+     },
+     {
+      "text": "Stir after mixing, so that the thermometer sees the whole solution."
+     }
+    ]
+   },
+   {
+    "name": "Measuring the volumes",
+    "points": 6,
+    "score": "ramp(-measured, -0.9, 0)",
+    "comments": [
+     {
+      "when": "measured >= 0.9",
+      "text": "You measured both volumes."
+     },
+     {
+      "text": "Measure both solutions with a cylinder or a pipette before you mix them."
+     }
+    ]
+   }
+  ],
+  "safety_points": 15
+ }
+}

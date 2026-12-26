@@ -1,0 +1,1421 @@
+{
+ "apparatus": [
+  {
+   "id": "beaker_100",
+   "name": "100 mL beaker",
+   "class": "container",
+   "shape": "beaker",
+   "mass_g": 25.1,
+   "capacity_mL": 100,
+   "inner_profile_mm": [
+    [
+     0,
+     20.1
+    ],
+    [
+     1.2,
+     22.9
+    ],
+    [
+     4,
+     24.1
+    ],
+    [
+     71.1,
+     24.1
+    ]
+   ],
+   "wall_mm": 0.9,
+   "graduations": {
+    "from_mL": 20,
+    "to_mL": 80,
+    "step_mL": 20,
+    "tolerance_mL": 4.0,
+    "reads_from": "bottom",
+    "marks_mm": [
+     [
+      20,
+      11.34
+     ],
+     [
+      40,
+      22.3
+     ],
+     [
+      60,
+      33.26
+     ],
+     [
+      80,
+      44.22
+     ]
+    ]
+   },
+   "wall_heat_capacity_J_per_K": 20.82,
+   "loss_W_per_K": 0.125,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "outer_diameter_mm": 50,
+   "outer_height_mm": 72,
+   "spout": true,
+   "source": "iso_3819",
+   "note": "Low form: 50 mm wide, 72 mm high, wall at least 0.9 mm. The rounded corner is an estimate, and the marks are taken as good to 5 % of the largest one. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate."
+  },
+  {
+   "id": "beaker_250",
+   "name": "250 mL beaker",
+   "class": "container",
+   "shape": "beaker",
+   "mass_g": 58.8,
+   "capacity_mL": 250,
+   "inner_profile_mm": [
+    [
+     0,
+     29.9
+    ],
+    [
+     1.2,
+     32.7
+    ],
+    [
+     4,
+     33.9
+    ],
+    [
+     95.9,
+     33.9
+    ]
+   ],
+   "wall_mm": 1.1,
+   "graduations": {
+    "from_mL": 50,
+    "to_mL": 200,
+    "step_mL": 50,
+    "tolerance_mL": 10.0,
+    "reads_from": "bottom",
+    "marks_mm": [
+     [
+      50,
+      14.12
+     ],
+     [
+      100,
+      27.97
+     ],
+     [
+      150,
+      41.82
+     ],
+     [
+      200,
+      55.67
+     ]
+    ]
+   },
+   "wall_heat_capacity_J_per_K": 48.78,
+   "loss_W_per_K": 0.24,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "outer_diameter_mm": 70,
+   "outer_height_mm": 97,
+   "spout": true,
+   "source": "iso_3819",
+   "note": "Low form: 70 mm wide, 97 mm high, wall at least 1.1 mm. The rounded corner is an estimate, and the marks are taken as good to 5 % of the largest one. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate."
+  },
+  {
+   "id": "beaker_600",
+   "name": "600 mL beaker",
+   "class": "container",
+   "shape": "beaker",
+   "mass_g": 118.2,
+   "capacity_mL": 600,
+   "inner_profile_mm": [
+    [
+     0,
+     39.7
+    ],
+    [
+     1.2,
+     42.5
+    ],
+    [
+     4,
+     43.7
+    ],
+    [
+     126.7,
+     43.7
+    ]
+   ],
+   "wall_mm": 1.3,
+   "graduations": {
+    "from_mL": 100,
+    "to_mL": 500,
+    "step_mL": 100,
+    "tolerance_mL": 25.0,
+    "reads_from": "bottom",
+    "marks_mm": [
+     [
+      100,
+      16.88
+     ],
+     [
+      200,
+      33.55
+     ],
+     [
+      300,
+      50.22
+     ],
+     [
+      400,
+      66.89
+     ],
+     [
+      500,
+      83.56
+     ]
+    ]
+   },
+   "wall_heat_capacity_J_per_K": 98.12,
+   "loss_W_per_K": 0.408,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "outer_diameter_mm": 90,
+   "outer_height_mm": 128,
+   "spout": true,
+   "source": "iso_3819",
+   "note": "Low form: 90 mm wide, 128 mm high, wall at least 1.3 mm. The rounded corner is an estimate, and the marks are taken as good to 5 % of the largest one. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate."
+  },
+  {
+   "id": "flask_125",
+   "name": "125 mL Erlenmeyer flask",
+   "class": "container",
+   "shape": "erlenmeyer",
+   "mass_g": 59.2,
+   "capacity_mL": 125,
+   "inner_profile_mm": [
+    [
+     0,
+     29
+    ],
+    [
+     3,
+     32
+    ],
+    [
+     8,
+     32
+    ],
+    [
+     82,
+     11.5
+    ],
+    [
+     112.5,
+     11.5
+    ]
+   ],
+   "wall_mm": 1.5,
+   "graduations": {
+    "from_mL": 50,
+    "to_mL": 100,
+    "step_mL": 25,
+    "tolerance_mL": 5,
+    "reads_from": "bottom",
+    "marks_mm": [
+     [
+      50,
+      16.41
+     ],
+     [
+      75,
+      26.35
+     ],
+     [
+      100,
+      38.87
+     ]
+    ]
+   },
+   "wall_heat_capacity_J_per_K": 49.16,
+   "loss_W_per_K": 0.177,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "outer_diameter_mm": 67,
+   "outer_height_mm": 114,
+   "neck_inner_diameter_mm": 23,
+   "source": "dwk_pyrex_4980",
+   "note": "67 mm wide, 114 mm high, neck 23 mm inside. Wall of 1.5 mm and the height of the shoulder are estimates. Marks are good to 5 %. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate."
+  },
+  {
+   "id": "flask_250",
+   "name": "250 mL Erlenmeyer flask",
+   "class": "container",
+   "shape": "erlenmeyer",
+   "mass_g": 87.4,
+   "capacity_mL": 250,
+   "inner_profile_mm": [
+    [
+     0,
+     36
+    ],
+    [
+     4,
+     39.5
+    ],
+    [
+     12,
+     39.5
+    ],
+    [
+     104,
+     13.5
+    ],
+    [
+     130.5,
+     13.5
+    ]
+   ],
+   "wall_mm": 1.5,
+   "graduations": {
+    "from_mL": 50,
+    "to_mL": 200,
+    "step_mL": 50,
+    "tolerance_mL": 10,
+    "reads_from": "bottom",
+    "marks_mm": [
+     [
+      50,
+      10.54
+     ],
+     [
+      100,
+      21.36
+     ],
+     [
+      150,
+      34.32
+     ],
+     [
+      200,
+      51.03
+     ]
+    ]
+   },
+   "wall_heat_capacity_J_per_K": 72.52,
+   "loss_W_per_K": 0.261,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "outer_diameter_mm": 82,
+   "outer_height_mm": 132,
+   "neck_inner_diameter_mm": 27,
+   "source": "dwk_pyrex_4980",
+   "note": "82 mm wide, 132 mm high, neck 27 mm inside. Wall of 1.5 mm and the height of the shoulder are estimates. Marks are good to 5 %. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate."
+  },
+  {
+   "id": "test_tube",
+   "name": "test tube",
+   "class": "container",
+   "shape": "test_tube",
+   "mass_g": 18.3,
+   "capacity_mL": 21,
+   "inner_profile_mm": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.133,
+     1.346
+    ],
+    [
+     0.525,
+     2.641
+    ],
+    [
+     1.163,
+     3.833
+    ],
+    [
+     2.021,
+     4.879
+    ],
+    [
+     3.067,
+     5.737
+    ],
+    [
+     4.259,
+     6.375
+    ],
+    [
+     5.554,
+     6.767
+    ],
+    [
+     6.9,
+     6.9
+    ],
+    [
+     158.9,
+     6.9
+    ]
+   ],
+   "wall_mm": 1.1,
+   "wall_heat_capacity_J_per_K": 15.17,
+   "loss_W_per_K": 0.075,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "outer_diameter_mm": 16,
+   "outer_height_mm": 160,
+   "source": "dwk_test_tube",
+   "note": "16 mm wide, 160 mm long, wall 1.0 to 1.2 mm, 21 mL. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate."
+  },
+  {
+   "id": "burette_50",
+   "name": "50 mL burette",
+   "class": "container",
+   "shape": "burette",
+   "mass_g": 53.1,
+   "capacity_mL": 53.83,
+   "inner_profile_mm": [
+    [
+     0,
+     0.5
+    ],
+    [
+     30,
+     1.5
+    ],
+    [
+     70,
+     1.5
+    ],
+    [
+     80,
+     5.642
+    ],
+    [
+     110,
+     5.642
+    ],
+    [
+     670,
+     5.642
+    ]
+   ],
+   "wall_mm": 1.0,
+   "graduations": {
+    "from_mL": 0,
+    "to_mL": 50,
+    "step_mL": 0.1,
+    "tolerance_mL": 0.05,
+    "reads_from": "top",
+    "marks_mm": [
+     [
+      0,
+      609.98
+     ],
+     [
+      10,
+      509.98
+     ],
+     [
+      20,
+      409.99
+     ],
+     [
+      30,
+      309.99
+     ],
+     [
+      40,
+      210.0
+     ],
+     [
+      50,
+      110.0
+     ]
+    ]
+   },
+   "wall_heat_capacity_J_per_K": 44.11,
+   "loss_W_per_K": 0.238,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "full_flow_mL_per_s": 0.45,
+   "drop_mL": 0.05,
+   "dead_volume_mL": 3.83,
+   "source": "nbs_circular_602",
+   "note": "Tolerance 0.05 mL, scale at most 70 cm long, 0 mark 4 to 10 cm below the top. The bore of 1 cm2 puts 0.1 mL on 1 mm and is our choice within those limits; the wall is an estimate. 3.83 mL stay below the 50 mL mark, so the reading is capacity_mL minus the volume. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate. The full flow empties it in 111 s, within the 105 to 180 s of table 6 for a 50 cm scale."
+  },
+  {
+   "id": "pipette_10",
+   "name": "10 mL volumetric pipette",
+   "class": "container",
+   "shape": "pipette",
+   "mass_g": 19.1,
+   "capacity_mL": 10,
+   "inner_profile_mm": [
+    [
+     0,
+     0.4
+    ],
+    [
+     20,
+     1.75
+    ],
+    [
+     170,
+     1.75
+    ],
+    [
+     180,
+     5.5
+    ],
+    [
+     255.664,
+     5.5
+    ],
+    [
+     265.664,
+     1.75
+    ],
+    [
+     465.664,
+     1.75
+    ]
+   ],
+   "wall_mm": 1.0,
+   "graduations": {
+    "from_mL": 0,
+    "to_mL": 10,
+    "step_mL": 10,
+    "tolerance_mL": 0.02,
+    "reads_from": "bottom",
+    "marks_mm": [
+     [
+      10,
+      305.66
+     ]
+    ]
+   },
+   "wall_heat_capacity_J_per_K": 15.83,
+   "loss_W_per_K": 0.086,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "full_flow_mL_per_s": 0.4,
+   "source": "nbs_circular_602",
+   "note": "Tolerance 0.02 mL, bore at the mark at most 4 mm, mark at most 6 cm above the bulb, at least 20 s to empty. The lengths and the bulb are our choice within those limits; the wall is an estimate. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate."
+  },
+  {
+   "id": "pipette_25",
+   "name": "25 mL volumetric pipette",
+   "class": "container",
+   "shape": "pipette",
+   "mass_g": 25.9,
+   "capacity_mL": 25,
+   "inner_profile_mm": [
+    [
+     0,
+     0.4
+    ],
+    [
+     20,
+     1.75
+    ],
+    [
+     170,
+     1.75
+    ],
+    [
+     180,
+     8.0
+    ],
+    [
+     286.395,
+     8.0
+    ],
+    [
+     296.395,
+     1.75
+    ],
+    [
+     496.395,
+     1.75
+    ]
+   ],
+   "wall_mm": 1.0,
+   "graduations": {
+    "from_mL": 0,
+    "to_mL": 25,
+    "step_mL": 25,
+    "tolerance_mL": 0.03,
+    "reads_from": "bottom",
+    "marks_mm": [
+     [
+      25,
+      336.4
+     ]
+    ]
+   },
+   "wall_heat_capacity_J_per_K": 21.52,
+   "loss_W_per_K": 0.116,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "full_flow_mL_per_s": 0.71,
+   "source": "nbs_circular_602",
+   "note": "Tolerance 0.03 mL, bore at the mark at most 4 mm, mark at most 6 cm above the bulb, at least 30 s to empty. The lengths and the bulb are our choice within those limits; the wall is an estimate. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate."
+  },
+  {
+   "id": "cylinder_10",
+   "name": "10 mL graduated cylinder",
+   "class": "container",
+   "shape": "cylinder",
+   "mass_g": 13.2,
+   "capacity_mL": 10,
+   "inner_profile_mm": [
+    [
+     0,
+     6.25
+    ],
+    [
+     111.487,
+     6.25
+    ]
+   ],
+   "wall_mm": 1.2,
+   "graduations": {
+    "from_mL": 1,
+    "to_mL": 10,
+    "step_mL": 0.2,
+    "tolerance_mL": 0.1,
+    "reads_from": "bottom",
+    "marks_mm": [
+     [
+      1.0,
+      8.15
+     ],
+     [
+      2.0,
+      16.3
+     ],
+     [
+      3.0,
+      24.45
+     ],
+     [
+      4.0,
+      32.59
+     ],
+     [
+      5.0,
+      40.74
+     ],
+     [
+      6.0,
+      48.89
+     ],
+     [
+      7.0,
+      57.04
+     ],
+     [
+      8.0,
+      65.19
+     ],
+     [
+      9.0,
+      73.34
+     ],
+     [
+      10.0,
+      81.49
+     ]
+    ]
+   },
+   "wall_heat_capacity_J_per_K": 10.93,
+   "loss_W_per_K": 0.049,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "foot_diameter_mm": 32,
+   "source": "nbs_circular_602",
+   "note": "Made to deliver: tolerance 0.10 mL, scale at least 5 bores long, top mark 30 mm below the rim, no lines below the first number. The wall and the foot are estimates. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate."
+  },
+  {
+   "id": "cylinder_100",
+   "name": "100 mL graduated cylinder",
+   "class": "container",
+   "shape": "cylinder",
+   "mass_g": 67.8,
+   "capacity_mL": 100,
+   "inner_profile_mm": [
+    [
+     0,
+     13
+    ],
+    [
+     228.349,
+     13
+    ]
+   ],
+   "wall_mm": 1.5,
+   "graduations": {
+    "from_mL": 10,
+    "to_mL": 100,
+    "step_mL": 1,
+    "tolerance_mL": 0.4,
+    "reads_from": "bottom",
+    "marks_mm": [
+     [
+      10.0,
+      18.83
+     ],
+     [
+      20.0,
+      37.67
+     ],
+     [
+      30.0,
+      56.5
+     ],
+     [
+      40.0,
+      75.34
+     ],
+     [
+      50.0,
+      94.17
+     ],
+     [
+      60.0,
+      113.01
+     ],
+     [
+      70.0,
+      131.84
+     ],
+     [
+      80.0,
+      150.68
+     ],
+     [
+      90.0,
+      169.51
+     ],
+     [
+      100.0,
+      188.35
+     ]
+    ]
+   },
+   "wall_heat_capacity_J_per_K": 56.25,
+   "loss_W_per_K": 0.203,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "foot_diameter_mm": 60,
+   "source": "nbs_circular_602",
+   "note": "Made to deliver: tolerance 0.40 mL, scale at least 5 bores long, top mark 40 mm below the rim, no lines below the first number. The wall and the foot are estimates. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate."
+  },
+  {
+   "id": "weighing_boat",
+   "name": "weighing boat",
+   "class": "container",
+   "shape": "weighing_boat",
+   "mass_g": 2.0,
+   "capacity_mL": 100,
+   "inner_profile_mm": [
+    [
+     0,
+     31.6
+    ],
+    [
+     24,
+     45.1
+    ]
+   ],
+   "wall_mm": 0.3,
+   "wall_heat_capacity_J_per_K": 2.6,
+   "loss_W_per_K": 0.098,
+   "outer_width_mm": 80,
+   "softens_above_C": 90,
+   "source": "carolina_boat",
+   "note": "Square, 80 mm wide, 100 mL. The profile is a circle of equal area; the depth of 24 mm follows from the capacity. Wall, 2 g mass and heat loss are estimates; heat capacity 1.3 J/(g K) from wikipedia_polystyrene."
+  },
+  {
+   "id": "calorimeter",
+   "name": "coffee-cup calorimeter with lid",
+   "class": "container",
+   "shape": "calorimeter",
+   "mass_g": 6.0,
+   "capacity_mL": 200,
+   "inner_profile_mm": [
+    [
+     0,
+     22.0
+    ],
+    [
+     86,
+     36.5
+    ]
+   ],
+   "wall_mm": 4.0,
+   "wall_heat_capacity_J_per_K": 7.8,
+   "loss_W_per_K": 0.1,
+   "loss_without_lid_W_per_K": 0.3,
+   "has_lid": true,
+   "material": {
+    "value": 1.3,
+    "unit": "J/(g K)",
+    "source": "wikipedia_polystyrene",
+    "note": "Heat capacity of the foam"
+   },
+   "outer_diameter_mm": 81,
+   "outer_height_mm": 89,
+   "source": "dart_8j8",
+   "note": "Two nested 8 oz foam cups, 81 mm wide at the top, 51 mm at the bottom and 89 mm high. The inside is the outside less the wall, 235.9 mL up to the rim, which fits the 8 oz (236.6 mL) of the cup. The wall of 4 mm for both and the mass of 6 g with lid are estimates. Heat capacity from 1.3 J/(g K). Heat loss: foam of 0.033 W/(m K) (wikipedia_polystyrene) and 10 W/(m2 K) to the air over 0.023 m2 give 0.10 W/K with the lid on."
+  },
+  {
+   "id": "filter_funnel",
+   "name": "filter funnel",
+   "class": "container",
+   "shape": "funnel",
+   "mass_g": 49.0,
+   "capacity_mL": 80,
+   "inner_profile_mm": [
+    [
+     0,
+     2
+    ],
+    [
+     150,
+     2
+    ],
+    [
+     212.35,
+     38
+    ]
+   ],
+   "wall_mm": 1.8,
+   "wall_heat_capacity_J_per_K": 40.65,
+   "loss_W_per_K": 0.122,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "stem_length_mm": 150,
+   "cone_angle_deg": 60,
+   "source": "dwk_funnel",
+   "note": "80 mm wide, 60° cone, stem 150 mm long and 6 mm wide outside. Bore of 4 mm and wall are estimates. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate."
+  },
+  {
+   "id": "filter_paper",
+   "name": "filter paper, 11 cm, ashless",
+   "class": "container",
+   "shape": "filter_paper",
+   "mass_g": 0.95,
+   "capacity_mL": 30,
+   "inner_profile_mm": [
+    [
+     0,
+     0
+    ],
+    [
+     47.63,
+     27.5
+    ]
+   ],
+   "wall_mm": 0.2,
+   "wall_heat_capacity_J_per_K": 1.23,
+   "loss_W_per_K": 0.048,
+   "retention_um": 2.5,
+   "ash_percent": 0.007,
+   "flat_diameter_mm": 110,
+   "source": "whatman_42",
+   "note": "Grade 42: 100 g/m2, 0.2 mm thick, holds back 98 % of particles of 2.5 um, at most 0.007 % ash. A circle of 110 mm folded into a 60° cone. Heat capacity of 1.3 J/(g K) and heat loss are estimates."
+  },
+  {
+   "id": "gas_tube_50",
+   "name": "50 mL gas collection tube",
+   "class": "container",
+   "shape": "gas_tube",
+   "mass_g": 56.7,
+   "capacity_mL": 50,
+   "inner_profile_mm": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.108,
+     1.101
+    ],
+    [
+     0.429,
+     2.159
+    ],
+    [
+     0.951,
+     3.134
+    ],
+    [
+     1.652,
+     3.989
+    ],
+    [
+     2.507,
+     4.691
+    ],
+    [
+     3.483,
+     5.212
+    ],
+    [
+     4.541,
+     5.533
+    ],
+    [
+     5.642,
+     5.642
+    ],
+    [
+     540,
+     5.642
+    ]
+   ],
+   "wall_mm": 1.2,
+   "graduations": {
+    "from_mL": 1,
+    "to_mL": 50,
+    "step_mL": 0.1,
+    "tolerance_mL": 0.2,
+    "reads_from": "bottom",
+    "marks_mm": [
+     [
+      5,
+      51.92
+     ],
+     [
+      10,
+      101.91
+     ],
+     [
+      20,
+      201.91
+     ],
+     [
+      30,
+      301.91
+     ],
+     [
+      40,
+      401.9
+     ],
+     [
+      50,
+      501.9
+     ]
+    ]
+   },
+   "wall_heat_capacity_J_per_K": 47.06,
+   "loss_W_per_K": 0.212,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "used_inverted": true,
+   "source": "nbs_circular_602",
+   "note": "Heights run from the closed end, which is on top in use, so the reading is the volume of gas. The bore of 1 cm2 is our choice; the tolerance is that of a 50 mL cylinder made to contain; the wall is an estimate. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate."
+  },
+  {
+   "id": "water_trough",
+   "name": "water trough",
+   "class": "container",
+   "shape": "trough",
+   "mass_g": 420.3,
+   "capacity_mL": 4500,
+   "inner_profile_mm": [
+    [
+     0,
+     138
+    ],
+    [
+     100,
+     138
+    ]
+   ],
+   "wall_mm": 3,
+   "wall_heat_capacity_J_per_K": 798.6,
+   "loss_W_per_K": 1.475,
+   "outer_size_mm": [
+    306,
+    206,
+    103
+   ],
+   "source": "chemlab_estimate",
+   "note": "Plastic pan of 300 by 200 by 100 mm. The profile is a circle of equal area. All values are estimates; heat capacity 1.9 J/(g K) for polyethylene."
+  },
+  {
+   "id": "reagent_bottle",
+   "name": "500 mL reagent bottle",
+   "class": "container",
+   "shape": "bottle",
+   "mass_g": 251.1,
+   "capacity_mL": 500,
+   "inner_profile_mm": [
+    [
+     0,
+     36
+    ],
+    [
+     4,
+     40
+    ],
+    [
+     122,
+     40
+    ],
+    [
+     140,
+     16
+    ],
+    [
+     172,
+     16
+    ]
+   ],
+   "wall_mm": 2.5,
+   "wall_heat_capacity_J_per_K": 208.37,
+   "loss_W_per_K": 0.45,
+   "max_thermal_shock_K": 166,
+   "breaks_above_m_per_s": 2.0,
+   "stopper": true,
+   "outer_diameter_mm": 85,
+   "source": "chemlab_estimate",
+   "note": "Typical 500 mL glass bottle, about 85 mm wide and 175 mm high. The shape is an estimate. Mass is worked out from the shape and the density of the glass, 2.23 g/cm3; heat capacity 0.83 J/(g K) and thermal shock from wikipedia_borosilicate. Heat loss is an estimate, 10 W/(m2 K) over the whole wall. It breaks above 2 m/s, a fall of 20 cm onto a hard floor, which is an estimate."
+  },
+  {
+   "id": "wash_bottle",
+   "name": "500 mL wash bottle",
+   "class": "container",
+   "shape": "wash_bottle",
+   "mass_g": 43.6,
+   "capacity_mL": 500,
+   "inner_profile_mm": [
+    [
+     0,
+     34
+    ],
+    [
+     3,
+     37
+    ],
+    [
+     118,
+     37
+    ],
+    [
+     135,
+     14
+    ],
+    [
+     155,
+     14
+    ]
+   ],
+   "wall_mm": 1.2,
+   "wall_heat_capacity_J_per_K": 82.93,
+   "loss_W_per_K": 0.383,
+   "source": "chemlab_estimate",
+   "note": "Typical polyethylene wash bottle. All values are estimates; heat capacity 1.9 J/(g K) for polyethylene."
+  },
+  {
+   "id": "stopper_tube",
+   "name": "stopper with delivery tube",
+   "class": "support",
+   "shape": "stopper_tube",
+   "mass_g": 25,
+   "size_mm": [
+    213,
+    173,
+    27
+   ],
+   "bore_mm": 5,
+   "fits": [
+    "flask_125",
+    "flask_250"
+   ],
+   "source": "chemlab_estimate",
+   "note": "Fits the necks of 23 and 27 mm. The size is that of the model with its bent tube. Size, mass and the 5 mm bore are estimates."
+  },
+  {
+   "id": "balance",
+   "name": "analytical balance",
+   "class": "instrument",
+   "shape": "balance",
+   "mass_g": 9600,
+   "size_mm": [
+    231,
+    351,
+    394
+   ],
+   "pan_diameter_mm": 130,
+   "instrument": {
+    "measures": "mass",
+    "unit": "g",
+    "min": 0,
+    "max": 420,
+    "resolution": 0.001,
+    "noise": 0.001,
+    "linearity": 0.002,
+    "response_time_s": 0.5,
+    "stable_after_s": 1.5,
+    "zero_drift_per_hour": 0.001,
+    "span_drift_per_K": 3e-06,
+    "warm_object_error_per_K": -0.0005
+   },
+   "source": "ohaus_ex423",
+   "note": "Resolution, repeatability, linearity, 1.5 s to settle, 3 ppm/°C, 130 mm pan, size and mass from the listings. The zero drift, draft and heat effects are estimates."
+  },
+  {
+   "id": "ph_meter",
+   "name": "pH meter",
+   "class": "instrument",
+   "shape": "ph_meter",
+   "mass_g": 900,
+   "size_mm": [
+    200,
+    70,
+    180
+   ],
+   "instrument": {
+    "measures": "pH",
+    "unit": "",
+    "min": 0,
+    "max": 14,
+    "resolution": 0.01,
+    "noise": 0.004,
+    "accuracy": 0.01,
+    "response_time_s": 6.7,
+    "stable_after_s": 20,
+    "drift_per_hour": 0.01,
+    "uncalibrated_offset": 0.15,
+    "uncalibrated_slope_min": 0.95,
+    "uncalibrated_slope_max": 1.0,
+    "calibration_check_limit": {
+     "value": 0.05,
+     "source": "usgs_twri9_a6_4",
+     "note": "A buffer that reads further off means the electrode must be calibrated again"
+    },
+    "min_depth_mm": 20
+   },
+   "source": "fisher_ph",
+   "note": "Resolution 0.01, accuracy 0.01, 95 % of a step in 20 s (a time constant of 6.7 s). Slope of a sound electrode 95 to 102 %, and a check in buffer must agree within 0.05 (usgs_twri9_a6_4). Noise, drift, the offset before calibration, size and mass are estimates."
+  },
+  {
+   "id": "thermometer",
+   "name": "digital thermometer",
+   "class": "instrument",
+   "shape": "thermometer",
+   "mass_g": 60,
+   "size_mm": [
+    15,
+    230,
+    15
+   ],
+   "instrument": {
+    "measures": "temperature",
+    "unit": "°C",
+    "min": -20,
+    "max": 150,
+    "resolution": 0.1,
+    "noise": 0.03,
+    "accuracy": 0.2,
+    "response_time_s": 3.1,
+    "response_time_in_air_s": 155,
+    "stable_after_s": 13,
+    "drift_per_hour": 0,
+    "min_depth_mm": 15
+   },
+   "source": "nbs_monograph_150",
+   "note": "Time constant 3.1 s in stirred water, that of a calorimetric thermometer (section on lag), and up to 50 times longer in still air. Resolution 0.1 °C, range, noise, accuracy, drift, size and mass are estimates."
+  },
+  {
+   "id": "barometer",
+   "name": "barometer",
+   "class": "instrument",
+   "shape": "barometer",
+   "mass_g": 400,
+   "size_mm": [
+    150,
+    150,
+    40
+   ],
+   "instrument": {
+    "measures": "pressure",
+    "unit": "kPa",
+    "min": 80,
+    "max": 110,
+    "resolution": 0.01,
+    "noise": 0.01,
+    "accuracy": 0.05,
+    "response_time_s": 1,
+    "stable_after_s": 3,
+    "drift_per_hour": 0
+   },
+   "source": "chemlab_estimate",
+   "note": "Digital wall barometer. All values are estimates."
+  },
+  {
+   "id": "bunsen_burner",
+   "name": "Bunsen burner",
+   "class": "heat_source",
+   "shape": "bunsen_burner",
+   "mass_g": 350,
+   "size_mm": [
+    80,
+    150,
+    80
+   ],
+   "heat": {
+    "max_power_W": 1000,
+    "efficiency": 0.3,
+    "max_temperature_C": 1560,
+    "open_flame": true,
+    "time_constant_s": 1
+   },
+   "source": "wikipedia_bunsen",
+   "note": "The hottest flame reaches 1560 °C. The power, the share of it that reaches the glass, size and mass are estimates."
+  },
+  {
+   "id": "hot_plate",
+   "name": "hot plate",
+   "class": "heat_source",
+   "shape": "hot_plate",
+   "mass_g": 2500,
+   "size_mm": [
+    180,
+    100,
+    260
+   ],
+   "heat": {
+    "max_power_W": 500,
+    "max_temperature_C": 400,
+    "plate_heat_capacity_J_per_K": 600,
+    "contact_W_per_K": 3,
+    "open_flame": false,
+    "hot_surface_above_C": 60
+   },
+   "source": "chemlab_estimate",
+   "note": "Typical laboratory hot plate with stirrer. All values are estimates."
+  },
+  {
+   "id": "drying_oven",
+   "name": "drying oven",
+   "class": "heat_source",
+   "shape": "drying_oven",
+   "mass_g": 45000,
+   "size_mm": [
+    600,
+    700,
+    550
+   ],
+   "heat": {
+    "max_power_W": 1200,
+    "min_temperature_C": 40,
+    "max_temperature_C": 250,
+    "default_temperature_C": 110,
+    "heat_transfer_W_per_m2_K": 20,
+    "time_constant_s": 600,
+    "control_noise_K": 1,
+    "open_flame": false
+   },
+   "source": "chemlab_estimate",
+   "note": "Typical 50 L laboratory oven. All values are estimates."
+  },
+  {
+   "id": "burette_stand",
+   "name": "burette stand with clamp",
+   "class": "support",
+   "shape": "burette_stand",
+   "mass_g": 1800,
+   "size_mm": [
+    200,
+    750,
+    130
+   ],
+   "holds": "burette_50",
+   "source": "chemlab_estimate",
+   "note": "Typical size and mass, estimated."
+  },
+  {
+   "id": "tripod",
+   "name": "tripod with wire gauze",
+   "class": "support",
+   "shape": "tripod",
+   "mass_g": 450,
+   "size_mm": [
+    150,
+    210,
+    150
+   ],
+   "source": "chemlab_estimate",
+   "note": "Typical size and mass, estimated."
+  },
+  {
+   "id": "test_tube_rack",
+   "name": "test tube rack",
+   "class": "support",
+   "shape": "test_tube_rack",
+   "mass_g": 150,
+   "size_mm": [
+    250,
+    75,
+    105
+   ],
+   "places": 12,
+   "fits_diameter_mm": 18,
+   "source": "chemlab_estimate",
+   "note": "Typical size and mass, estimated."
+  },
+  {
+   "id": "spatula",
+   "name": "spatula",
+   "class": "support",
+   "shape": "spatula",
+   "mass_g": 20,
+   "size_mm": [
+    8,
+    1,
+    180
+   ],
+   "scoop_g": 0.5,
+   "source": "chemlab_estimate",
+   "note": "Typical size and mass, estimated."
+  },
+  {
+   "id": "stirring_rod",
+   "name": "glass stirring rod",
+   "class": "support",
+   "shape": "stirring_rod",
+   "mass_g": 17,
+   "size_mm": [
+    6,
+    250,
+    6
+   ],
+   "source": "chemlab_estimate",
+   "note": "Typical size and mass, estimated."
+  },
+  {
+   "id": "fume_hood",
+   "name": "fume hood",
+   "class": "safety",
+   "shape": "fume_hood",
+   "mass_g": 250000,
+   "size_mm": [
+    1500,
+    2400,
+    850
+   ],
+   "safety": {
+    "face_velocity_m_per_s": 0.5,
+    "capture_fraction": 0.99,
+    "keep_behind_sash_mm": 150
+   },
+   "source": "chemlab_estimate",
+   "note": "Typical 1.5 m hood; all values are estimates. Keep things 150 mm (six inches) behind the sash (osha_hoods)."
+  },
+  {
+   "id": "goggles",
+   "name": "splash goggles",
+   "class": "safety",
+   "shape": "goggles",
+   "mass_g": 80,
+   "size_mm": [
+    160,
+    80,
+    90
+   ],
+   "safety": {
+    "protects": [
+     "eyes"
+    ]
+   },
+   "source": "chemlab_estimate",
+   "note": "Typical size and mass, estimated. The rules for wearing them are in hazards.json."
+  },
+  {
+   "id": "gloves",
+   "name": "nitrile gloves",
+   "class": "safety",
+   "shape": "gloves",
+   "mass_g": 8,
+   "size_mm": [
+    100,
+    240,
+    2
+   ],
+   "safety": {
+    "protects": [
+     "hands"
+    ]
+   },
+   "source": "chemlab_estimate",
+   "note": "Typical size and mass, estimated. The rules for wearing them are in hazards.json."
+  },
+  {
+   "id": "lab_coat",
+   "name": "lab coat",
+   "class": "safety",
+   "shape": "lab_coat",
+   "mass_g": 500,
+   "size_mm": [
+    550,
+    1050,
+    50
+   ],
+   "safety": {
+    "protects": [
+     "body"
+    ]
+   },
+   "source": "chemlab_estimate",
+   "note": "Typical size and mass, estimated. The rules for wearing it are in hazards.json."
+  },
+  {
+   "id": "fire_extinguisher",
+   "name": "carbon dioxide fire extinguisher",
+   "class": "safety",
+   "shape": "fire_extinguisher",
+   "mass_g": 6500,
+   "size_mm": [
+    160,
+    465,
+    148
+   ],
+   "safety": {
+    "agent": "CO2(g)",
+    "agent_g": 2000,
+    "discharge_s": 8,
+    "range_m": 2
+   },
+   "source": "chemlab_estimate",
+   "note": "Typical 2 kg extinguisher; all values are estimates."
+  },
+  {
+   "id": "eyewash",
+   "name": "eyewash station",
+   "class": "safety",
+   "shape": "eyewash",
+   "mass_g": 9000,
+   "size_mm": [
+    300,
+    1000,
+    450
+   ],
+   "safety": {
+    "flow_L_per_min": 1.5,
+    "rinse_min": 15
+   },
+   "source": "osha_3818",
+   "note": "At least 1.5 L/min for 15 minutes. Size and mass are estimates."
+  }
+ ]
+}

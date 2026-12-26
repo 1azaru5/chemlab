@@ -1,0 +1,1135 @@
+{
+ "reagents": [
+  {
+   "id": "water",
+   "name": "deionized water",
+   "label": "Deionized H₂O",
+   "form": "liquid",
+   "unit": "mL",
+   "shelf": "water",
+   "hazards": [],
+   "safety_note": "No hazard; never pour water into a concentrated acid.",
+   "substance": "H2O(l)",
+   "density": {
+    "value": 0.99705,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "At 25 °C"
+   }
+  },
+  {
+   "id": "hcl_1m",
+   "name": "hydrochloric acid, 1 M",
+   "label": "HCl (aq)\n1 M",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "acids",
+   "hazards": [
+    "irritant"
+   ],
+   "safety_note": "Irritates skin and eyes: wear goggles and gloves, and rinse splashes with plenty of water.",
+   "hazard_statements": {
+    "codes": [
+     "H314",
+     "H331"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 313. Codes of hydrogen chloride. This dilute solution is milder."
+   },
+   "dissolved": {
+    "H+(aq)": 1,
+    "Cl-(aq)": 1
+   },
+   "density": {
+    "value": 1.0146,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "3.59 % at 25 °C"
+   }
+  },
+  {
+   "id": "hcl_6m",
+   "name": "hydrochloric acid, 6 M",
+   "label": "HCl (aq)\n6 M",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "acids",
+   "hazards": [
+    "corrosive",
+    "irritant"
+   ],
+   "safety_note": "Corrosive, with a sharp vapor: wear goggles, gloves and a lab coat, and work in the fume hood.",
+   "hazard_statements": {
+    "codes": [
+     "H314",
+     "H331"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 313. Codes of hydrogen chloride."
+   },
+   "dissolved": {
+    "H+(aq)": 6,
+    "Cl-(aq)": 6
+   },
+   "density": {
+    "value": 1.0956,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "19.97 % at 25 °C"
+   }
+  },
+  {
+   "id": "hcl_conc",
+   "name": "hydrochloric acid, concentrated",
+   "label": "HCl (aq)\nconcentrated, 36 %",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "acids",
+   "hazards": [
+    "corrosive",
+    "toxic"
+   ],
+   "safety_note": "Gives off choking hydrogen chloride and burns skin and eyes: open it only in the fume hood, with goggles, gloves and a lab coat. In a real lab it also warms up with water, by about 15 °C in as much water again. ChemLab does not show that heat.",
+   "hazard_statements": {
+    "codes": [
+     "H314",
+     "H331"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 313. Codes of hydrogen chloride."
+   },
+   "dissolved": {
+    "H+(aq)": 11.64,
+    "Cl-(aq)": 11.64
+   },
+   "density": {
+    "value": 1.1789,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "36 % at 20 °C, which makes 11.64 mol/L"
+   }
+  },
+  {
+   "id": "h2so4_1m",
+   "name": "sulfuric acid, 1 M",
+   "label": "H₂SO₄ (aq)\n1 M",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "acids",
+   "hazards": [
+    "corrosive"
+   ],
+   "safety_note": "Burns skin and eyes, and gets stronger as it dries: wear goggles and gloves and wipe up every drop.",
+   "hazard_statements": {
+    "codes": [
+     "H314"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 1118. Codes of the pure Substance."
+   },
+   "dissolved": {
+    "H+(aq)": 1,
+    "HSO4-(aq)": 1
+   },
+   "density": {
+    "value": 1.0588,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "9.26 % at 25 °C"
+   }
+  },
+  {
+   "id": "h2so4_conc",
+   "name": "sulfuric acid, concentrated",
+   "label": "H₂SO₄\nconcentrated",
+   "form": "liquid",
+   "unit": "mL",
+   "shelf": "acids",
+   "hazards": [
+    "corrosive"
+   ],
+   "safety_note": "Causes severe burns and heats violently with water: always add the acid slowly to the water, never water to the acid. Mixing it with ethanol gets dangerously hot in a real lab too. ChemLab does not show that heat.",
+   "hazard_statements": {
+    "codes": [
+     "H314"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 1118. Codes of the pure Substance."
+   },
+   "substance": "H2SO4(l)",
+   "density": {
+    "value": 1.8302,
+    "unit": "g/cm3",
+    "source": "doe_pac",
+    "note": "CID 1118, at 25 °C"
+   }
+  },
+  {
+   "id": "acetic_1m",
+   "name": "acetic acid, 1 M",
+   "label": "CH₃COOH (aq)\n1 M",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "acids",
+   "hazards": [
+    "irritant"
+   ],
+   "safety_note": "Irritates eyes and skin and smells of vinegar: wear goggles.",
+   "hazard_statements": {
+    "codes": [
+     "H226",
+     "H314"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 176. Codes of pure acetic acid. This solution is 6 % and does not burn."
+   },
+   "dissolved": {
+    "CH3COOH(aq)": 1
+   }
+  },
+  {
+   "id": "h3po4_1m",
+   "name": "phosphoric acid, 1 M",
+   "label": "H₃PO₄ (aq)\n1 M",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "acids",
+   "hazards": [
+    "irritant"
+   ],
+   "safety_note": "Irritates skin and eyes: wear goggles and rinse splashes with water.",
+   "hazard_statements": {
+    "codes": [
+     "H314"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 1004. Code of the pure acid. This dilute solution is milder."
+   },
+   "dissolved": {
+    "H3PO4(aq)": 1
+   },
+   "density": {
+    "value": 1.0481,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "9.35 % at 25 °C"
+   }
+  },
+  {
+   "id": "naoh_1m",
+   "name": "sodium hydroxide, 1 M",
+   "label": "NaOH (aq)\n1 M",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "bases",
+   "hazards": [
+    "corrosive"
+   ],
+   "safety_note": "Attacks skin and above all eyes, often before it hurts: wear goggles and gloves and rinse at once.",
+   "hazard_statements": {
+    "codes": [
+     "H314"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 14798. Codes of the pure Substance."
+   },
+   "dissolved": {
+    "Na+(aq)": 1,
+    "OH-(aq)": 1
+   },
+   "density": {
+    "value": 1.0394,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "3.85 % at 25 °C"
+   }
+  },
+  {
+   "id": "naoh_0_1m",
+   "name": "sodium hydroxide, about 0.1 M",
+   "label": "NaOH (aq)\nabout 0.1 M\nstandardize before use",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "bases",
+   "hazards": [
+    "irritant"
+   ],
+   "safety_note": "Irritates eyes and skin: wear goggles, and rinse splashes with water.",
+   "hazard_statements": {
+    "codes": [
+     "H314"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 14798. Code of the solid. This dilute solution is milder."
+   },
+   "dissolved": {
+    "Na+(aq)": 0.1,
+    "OH-(aq)": 0.1
+   },
+   "density": {
+    "value": 1.0015,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "0.40 % at 25 °C, at exactly 0.1 mol/L"
+   },
+   "concentration_spread": {
+    "value": 0.05,
+    "source": "chemlab_design",
+    "note": "The true concentration lies within 5 % of the label, so a titration can tell it from 0.1 M"
+   }
+  },
+  {
+   "id": "naoh_solid",
+   "name": "sodium hydroxide pellets",
+   "label": "NaOH\npellets",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "bases",
+   "hazards": [
+    "corrosive"
+   ],
+   "safety_note": "Burns skin and eyes and gives off much heat in water: never touch the pellets, and add them to water a few at a time.",
+   "hazard_statements": {
+    "codes": [
+     "H314"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 14798. Codes of the pure Substance."
+   },
+   "substance": "NaOH(s)",
+   "density": {
+    "value": 2.13,
+    "unit": "g/cm3",
+    "source": "doe_pac",
+    "note": "CID 14798"
+   }
+  },
+  {
+   "id": "nh3_1m",
+   "name": "ammonia solution, 1 M",
+   "label": "NH₃ (aq)\n1 M",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "bases",
+   "hazards": [
+    "irritant"
+   ],
+   "safety_note": "The vapor irritates eyes and nose: wear goggles and keep the bottle closed.",
+   "hazard_statements": {
+    "codes": [
+     "H314",
+     "H400"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 14923. Codes of concentrated ammonia solution. This one is milder."
+   },
+   "dissolved": {
+    "NH3(aq)": 1
+   },
+   "density": {
+    "value": 0.991,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "1.72 % at 20 °C"
+   }
+  },
+  {
+   "id": "nh3_conc",
+   "name": "ammonia solution, concentrated",
+   "label": "NH₃ (aq)\nconcentrated, 28 %",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "bases",
+   "hazards": [
+    "corrosive",
+    "toxic",
+    "environment"
+   ],
+   "safety_note": "Gives off choking ammonia and burns skin and eyes: use it only in the fume hood, with goggles, gloves and a lab coat.",
+   "hazard_statements": {
+    "codes": [
+     "H314",
+     "H400"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 14923. Codes of the pure Substance."
+   },
+   "dissolved": {
+    "NH3(aq)": 14.76
+   },
+   "density": {
+    "value": 0.898,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "28 % at 20 °C, which makes 14.76 mol/L"
+   }
+  },
+  {
+   "id": "khp",
+   "name": "potassium hydrogen phthalate, primary standard",
+   "label": "KHC₈H₄O₄\nprimary standard\ndried",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "solids",
+   "hazards": [],
+   "safety_note": "Not classified as hazardous; avoid raising dust and wash your hands afterwards.",
+   "substance": "KC8H5O4(s)",
+   "density": {
+    "value": 1.631,
+    "unit": "g/cm3",
+    "source": "cod",
+    "note": "Entry 1511783: 4 formula units in 831.47 cubic ångström"
+   }
+  },
+  {
+   "id": "nacl",
+   "name": "sodium chloride",
+   "label": "NaCl",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "solids",
+   "hazards": [],
+   "safety_note": "Not classified as hazardous; never taste anything in the lab, not even table salt.",
+   "substance": "NaCl(s)",
+   "density": {
+    "value": 2.163,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 27.02 cm3/mol"
+   }
+  },
+  {
+   "id": "kcl",
+   "name": "potassium chloride",
+   "label": "KCl",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "solids",
+   "hazards": [],
+   "safety_note": "Not classified as hazardous; wash your hands afterwards.",
+   "substance": "KCl(s)",
+   "density": {
+    "value": 1.987,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 37.52 cm3/mol"
+   }
+  },
+  {
+   "id": "ki",
+   "name": "potassium iodide",
+   "label": "KI",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "solids",
+   "hazards": [
+    "irritant",
+    "health_hazard"
+   ],
+   "safety_note": "Irritates the eyes and harms the thyroid when swallowed repeatedly: wear goggles and avoid dust.",
+   "hazard_statements": {
+    "codes": [
+     "H320",
+     "H372"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 4875. Pure Substance, classification of NITE, Japan."
+   },
+   "substance": "KI(s)",
+   "density": {
+    "value": 3.13,
+    "unit": "g/cm3",
+    "source": "doe_pac",
+    "note": "CID 4875"
+   }
+  },
+  {
+   "id": "na2co3",
+   "name": "sodium carbonate, anhydrous",
+   "label": "Na₂CO₃\nanhydrous",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "solids",
+   "hazards": [
+    "irritant"
+   ],
+   "safety_note": "Causes serious eye irritation: wear goggles.",
+   "hazard_statements": {
+    "codes": [
+     "H319"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 10340. Codes of the pure Substance."
+   },
+   "substance": "Na2CO3(s)",
+   "density": {
+    "value": 2.548,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 41.60 cm3/mol"
+   }
+  },
+  {
+   "id": "nahco3",
+   "name": "sodium hydrogen carbonate",
+   "label": "NaHCO₃",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "solids",
+   "hazards": [],
+   "safety_note": "Not classified as hazardous; it foams with acids, so add it slowly.",
+   "substance": "NaHCO3(s)",
+   "density": {
+    "value": 2.206,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 38.08 cm3/mol"
+   }
+  },
+  {
+   "id": "caco3",
+   "name": "calcium carbonate",
+   "label": "CaCO₃\npowder",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "solids",
+   "hazards": [],
+   "safety_note": "Not classified as hazardous; it foams with acids, so add it slowly.",
+   "substance": "CaCO3(s)",
+   "density": {
+    "value": 2.71,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 36.93 cm3/mol"
+   }
+  },
+  {
+   "id": "cacl2",
+   "name": "calcium chloride, anhydrous",
+   "label": "CaCl₂\nanhydrous",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "solids",
+   "hazards": [
+    "irritant"
+   ],
+   "safety_note": "Causes serious eye irritation and warms up in water: wear goggles.",
+   "hazard_statements": {
+    "codes": [
+     "H319"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 5284359. Codes of the pure Substance."
+   },
+   "substance": "CaCl2(s)",
+   "density": {
+    "value": 2.187,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 50.75 cm3/mol"
+   }
+  },
+  {
+   "id": "bacl2_2h2o",
+   "name": "barium chloride dihydrate",
+   "label": "BaCl₂·2H₂O",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "solids",
+   "hazards": [
+    "toxic"
+   ],
+   "safety_note": "Toxic if swallowed: wear gloves, avoid dust, and put the waste in the heavy-metal container.",
+   "hazard_statements": {
+    "codes": [
+     "H301",
+     "H332"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 25204. Codes of barium chloride."
+   },
+   "substance": "BaCl2:2H2O(s)",
+   "density": {
+    "value": 3.097,
+    "unit": "g/cm3",
+    "source": "noaa_cameo",
+    "note": "CID 5284346"
+   }
+  },
+  {
+   "id": "na2so4",
+   "name": "sodium sulfate, anhydrous",
+   "label": "Na₂SO₄\nanhydrous",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "solids",
+   "hazards": [],
+   "safety_note": "Little hazard; wear goggles as with every powder.",
+   "substance": "Na2SO4(s)",
+   "density": {
+    "value": 2.663,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 53.33 cm3/mol"
+   }
+  },
+  {
+   "id": "cuso4_5h2o",
+   "name": "copper(II) sulfate pentahydrate",
+   "label": "CuSO₄·5H₂O",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "solids",
+   "hazards": [
+    "corrosive",
+    "irritant",
+    "environment"
+   ],
+   "safety_note": "Can damage the eyes for good and is harmful if swallowed: wear goggles, and never pour it down the drain.",
+   "hazard_statements": {
+    "codes": [
+     "H302",
+     "H318",
+     "H400",
+     "H410"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 24463. Codes of the pentahydrate."
+   },
+   "substance": "CuSO4:5H2O(s)",
+   "density": {
+    "value": 2.291,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 108.97 cm3/mol"
+   }
+  },
+  {
+   "id": "mgso4_7h2o",
+   "name": "magnesium sulfate heptahydrate",
+   "label": "MgSO₄·7H₂O",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "solids",
+   "hazards": [],
+   "safety_note": "Not classified as hazardous; wash your hands afterwards.",
+   "substance": "MgSO4:7H2O(s)",
+   "density": {
+    "value": 1.679,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 146.80 cm3/mol"
+   }
+  },
+  {
+   "id": "nh4cl",
+   "name": "ammonium chloride",
+   "label": "NH₄Cl",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "solids",
+   "hazards": [
+    "irritant"
+   ],
+   "safety_note": "Harmful if swallowed and irritates the eyes: wear goggles, and do not mix it with strong bases outside the fume hood.",
+   "hazard_statements": {
+    "codes": [
+     "H302",
+     "H319"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 25517. Codes of the pure Substance."
+   },
+   "substance": "NH4Cl(s)",
+   "density": {
+    "value": 1.526,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 35.06 cm3/mol"
+   }
+  },
+  {
+   "id": "agno3_0_1m",
+   "name": "silver nitrate, 0.1 M",
+   "label": "AgNO₃ (aq)\n0.1 M",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "solutions",
+   "hazards": [
+    "irritant",
+    "environment"
+   ],
+   "safety_note": "Stains skin black and irritates the eyes: wear gloves and goggles, and collect the waste.",
+   "hazard_statements": {
+    "codes": [
+     "H272",
+     "H314",
+     "H400",
+     "H410"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 24470. Codes of the solid."
+   },
+   "dissolved": {
+    "Ag+(aq)": 0.1,
+    "NO3-(aq)": 0.1
+   },
+   "density": {
+    "value": 1.013,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "1.68 % at 20 °C"
+   }
+  },
+  {
+   "id": "pbno3_0_1m",
+   "name": "lead(II) nitrate, 0.1 M",
+   "label": "Pb(NO₃)₂ (aq)\n0.1 M",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "solutions",
+   "hazards": [
+    "health_hazard",
+    "environment"
+   ],
+   "safety_note": "Lead harms the nervous system and unborn children: wear gloves, wash your hands, and collect all waste.",
+   "hazard_statements": {
+    "codes": [
+     "H302",
+     "H318",
+     "H332",
+     "H341",
+     "H351",
+     "H360",
+     "H373"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 24924. Codes of the solid, classification of Australia."
+   },
+   "dissolved": {
+    "Pb+2(aq)": 0.1,
+    "NO3-(aq)": 0.2
+   },
+   "density": {
+    "value": 1.0256,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "3.23 % at 25 °C"
+   }
+  },
+  {
+   "id": "ki_0_1m",
+   "name": "potassium iodide, 0.1 M",
+   "label": "KI (aq)\n0.1 M",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "solutions",
+   "hazards": [],
+   "safety_note": "Little hazard at this strength; wear goggles.",
+   "hazard_statements": {
+    "codes": [
+     "H320",
+     "H372"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 4875. Codes of the solid, classification of NITE, Japan."
+   },
+   "dissolved": {
+    "K+(aq)": 0.1,
+    "I-(aq)": 0.1
+   },
+   "density": {
+    "value": 1.0091,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "1.65 % at 25 °C"
+   }
+  },
+  {
+   "id": "bacl2_0_1m",
+   "name": "barium chloride, 0.1 M",
+   "label": "BaCl₂ (aq)\n0.1 M",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "solutions",
+   "hazards": [
+    "toxic"
+   ],
+   "safety_note": "Soluble barium is toxic if swallowed: wear gloves, wash your hands, and collect the waste.",
+   "hazard_statements": {
+    "codes": [
+     "H301",
+     "H332"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 25204. Codes of barium chloride."
+   },
+   "dissolved": {
+    "Ba+2(aq)": 0.1,
+    "Cl-(aq)": 0.2
+   },
+   "density": {
+    "value": 1.0152,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "2.05 % at 25 °C"
+   }
+  },
+  {
+   "id": "na2so4_0_1m",
+   "name": "sodium sulfate, 0.1 M",
+   "label": "Na₂SO₄ (aq)\n0.1 M",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "solutions",
+   "hazards": [],
+   "safety_note": "Little hazard; wear goggles as in all lab work.",
+   "dissolved": {
+    "Na+(aq)": 0.2,
+    "SO4-2(aq)": 0.1
+   },
+   "density": {
+    "value": 1.0098,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "1.41 % at 25 °C"
+   }
+  },
+  {
+   "id": "cuso4_0_1m",
+   "name": "copper(II) sulfate, 0.1 M",
+   "label": "CuSO₄ (aq)\n0.1 M",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "solutions",
+   "hazards": [
+    "irritant",
+    "environment"
+   ],
+   "safety_note": "Irritates the eyes and poisons water life: wear goggles and collect the waste.",
+   "hazard_statements": {
+    "codes": [
+     "H302",
+     "H318",
+     "H400",
+     "H410"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 24463. Codes of the pentahydrate."
+   },
+   "dissolved": {
+    "Cu+2(aq)": 0.1,
+    "SO4-2(aq)": 0.101,
+    "H+(aq)": 0.002
+   },
+   "density": {
+    "value": 1.0132,
+    "unit": "g/cm3",
+    "source": "ict_vol3",
+    "note": "1.58 % at 25 °C"
+   },
+   "recipe": {
+    "text": "Contains 0.001 mol/L sulfuric acid, which keeps basic copper sulfate from clouding the solution.",
+    "source": "chemlab_design"
+   }
+  },
+  {
+   "id": "sulfate_unknown",
+   "name": "sulfate sample of unknown strength",
+   "label": "Sulfate sample\nunknown",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "solutions",
+   "hazards": [],
+   "safety_note": "Little hazard; wear goggles as in all lab work.",
+   "dissolved": {
+    "Na+(aq)": 0.16,
+    "SO4-2(aq)": 0.08
+   },
+   "concentration_spread": {
+    "value": 0.2,
+    "source": "chemlab_design",
+    "note": "Sodium sulfate between 0.064 and 0.096 mol/L. A 25 mL portion gives 0.37 to 0.56 g of barium sulfate"
+   }
+  },
+  {
+   "id": "mg_ribbon",
+   "name": "magnesium ribbon",
+   "label": "Mg\nribbon",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "metals",
+   "hazards": [
+    "flammable"
+   ],
+   "safety_note": "Burns with a blinding white flame that water and carbon dioxide extinguishers make worse: keep it away from flames, and never look at burning magnesium.",
+   "hazard_statements": {
+    "codes": [
+     "H260"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 5462224. Code of the powder. Ribbon is much less dangerous, but it burns."
+   },
+   "substance": "Mg(s)",
+   "density": {
+    "value": 1.737,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 13.996 cm3/mol"
+   }
+  },
+  {
+   "id": "zn_granules",
+   "name": "zinc granules",
+   "label": "Zn\ngranules",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "metals",
+   "hazards": [],
+   "safety_note": "Gives off flammable hydrogen with acids: keep flames away.",
+   "substance": "Zn(s)",
+   "density": {
+    "value": 7.136,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 9.162 cm3/mol"
+   }
+  },
+  {
+   "id": "cu_wire",
+   "name": "copper wire",
+   "label": "Cu\nwire",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "metals",
+   "hazards": [],
+   "safety_note": "Little hazard; mind the sharp ends.",
+   "substance": "Cu(s)",
+   "density": {
+    "value": 8.934,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 7.113 cm3/mol"
+   }
+  },
+  {
+   "id": "fe_filings",
+   "name": "iron filings",
+   "label": "Fe\nfilings",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "metals",
+   "hazards": [],
+   "safety_note": "Keep the filings out of your eyes, and keep flames away when they react with acid.",
+   "substance": "Fe(s)",
+   "density": {
+    "value": 7.874,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 7.092 cm3/mol"
+   }
+  },
+  {
+   "id": "al_foil",
+   "name": "aluminum foil",
+   "label": "Al\nfoil",
+   "form": "solid",
+   "unit": "g",
+   "shelf": "metals",
+   "hazards": [],
+   "safety_note": "Reacts with strong acids and bases after a delay, then heats up and gives off hydrogen: use small pieces.",
+   "substance": "Al(s)",
+   "density": {
+    "value": 2.698,
+    "unit": "g/cm3",
+    "source": "usgs_b2131",
+    "note": "Molar volume 9.999 cm3/mol"
+   }
+  },
+  {
+   "id": "phenolphthalein",
+   "name": "phenolphthalein indicator",
+   "label": "Phenolphthalein\n0.1 % in 50 % ethanol",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "indicators",
+   "hazards": [
+    "flammable",
+    "health_hazard"
+   ],
+   "safety_note": "The alcohol burns and phenolphthalein is suspected of causing cancer: keep it from flames, use drops, and wash your hands.",
+   "hazard_statements": {
+    "codes": [
+     "H341",
+     "H350",
+     "H361f"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 4764. Codes of the pure Substance."
+   },
+   "dissolved": {
+    "C20H14O4(aq)": 0.00314,
+    "C2H5OH(l)": 8.5
+   },
+   "recipe": {
+    "text": "1 g of phenolphthalein and 500 mL of ethanol in each litre. Strength is our choice; the entry of the Substance gives the source of its color and constant.",
+    "source": "chemlab_design"
+   }
+  },
+  {
+   "id": "methyl_orange",
+   "name": "methyl orange indicator",
+   "label": "Methyl orange\n0.1 %",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "indicators",
+   "hazards": [],
+   "safety_note": "Little hazard in drops, but it stains and must not be swallowed.",
+   "dissolved": {
+    "Na+(aq)": 0.00306,
+    "C14H14N3O3S-(aq)": 0.00306
+   },
+   "recipe": {
+    "text": "1 g of the sodium salt in each litre of water. Strength is our choice; the entry of the Substance gives the source of its color and constant.",
+    "source": "chemlab_design"
+   }
+  },
+  {
+   "id": "bromothymol_blue",
+   "name": "bromothymol blue indicator",
+   "label": "Bromothymol blue\n0.04 %",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "indicators",
+   "hazards": [],
+   "safety_note": "Little hazard in drops, but it stains skin and clothes.",
+   "dissolved": {
+    "Na+(aq)": 0.00064,
+    "C27H27Br2O5S-(aq)": 0.00064
+   },
+   "recipe": {
+    "text": "0.4 g in each litre of water, as the sodium salt. Strength is our choice; the entry of the Substance gives the source of its color and constant.",
+    "source": "chemlab_design"
+   }
+  },
+  {
+   "id": "buffer_4",
+   "name": "buffer solution, pH 4.01",
+   "label": "Buffer\npH 4.01",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "buffers",
+   "hazards": [],
+   "safety_note": "Little hazard; never pour used buffer back into the bottle.",
+   "dissolved": {
+    "K+(aq)": 0.05,
+    "C8H5O4-(aq)": 0.05
+   },
+   "recipe": {
+    "text": "0.05 mol/L potassium hydrogen phthalate; NBS dissolves 10.12 g in a litre. It certified 4.004 at 25 °C for 0.05 mol/kg.",
+    "source": "nbs_sp260_53"
+   }
+  },
+  {
+   "id": "buffer_7",
+   "name": "buffer solution, pH 7.00",
+   "label": "Buffer\npH 7.00",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "buffers",
+   "hazards": [],
+   "safety_note": "Little hazard; never pour used buffer back into the bottle.",
+   "dissolved": {
+    "K+(aq)": 0.05,
+    "Na+(aq)": 0.0291,
+    "H2PO4-(aq)": 0.0209,
+    "HPO4-2(aq)": 0.0291
+   },
+   "recipe": {
+    "text": "50 mL of 0.1 M KH2PO4 and 29.1 mL of 0.1 M NaOH, diluted to 100 mL.",
+    "source": "nbs_rp2619"
+   }
+  },
+  {
+   "id": "buffer_10",
+   "name": "buffer solution, pH 10.01",
+   "label": "Buffer\npH 10.01",
+   "form": "solution",
+   "unit": "mL",
+   "shelf": "buffers",
+   "hazards": [],
+   "safety_note": "Little hazard; close the bottle, because carbon dioxide from the air lowers its pH.",
+   "dissolved": {
+    "Na+(aq)": 0.075,
+    "HCO3-(aq)": 0.025,
+    "CO3-2(aq)": 0.025
+   },
+   "recipe": {
+    "text": "0.025 mol/L each of sodium hydrogen carbonate and sodium carbonate. NBS certified 10.014 at 25 °C for 0.025 mol/kg.",
+    "source": "nbs_sp260_53"
+   }
+  },
+  {
+   "id": "ethanol",
+   "name": "ethanol",
+   "label": "C₂H₅OH\nethanol",
+   "form": "liquid",
+   "unit": "mL",
+   "shelf": "solvents",
+   "hazards": [
+    "flammable",
+    "irritant"
+   ],
+   "safety_note": "Highly flammable, with a flame that is hard to see: put out every flame before you open the bottle. With concentrated sulfuric acid it gets dangerously hot in a real lab. ChemLab does not show that heat.",
+   "hazard_statements": {
+    "codes": [
+     "H225"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 702. Codes of the pure Substance."
+   },
+   "substance": "C2H5OH(l)",
+   "density": {
+    "value": 0.7846,
+    "unit": "g/cm3",
+    "source": "uscg_chris",
+    "note": "At 25 °C, from the values at 75 and 80 °F, EAL.pdf"
+   }
+  },
+  {
+   "id": "hexane",
+   "name": "hexane",
+   "label": "C₆H₁₄\nhexane",
+   "form": "liquid",
+   "unit": "mL",
+   "shelf": "solvents",
+   "hazards": [
+    "flammable",
+    "irritant",
+    "health_hazard",
+    "environment"
+   ],
+   "safety_note": "Highly flammable, and its vapor harms the nerves: use it only in the fume hood, far from flames.",
+   "hazard_statements": {
+    "codes": [
+     "H225",
+     "H304",
+     "H315",
+     "H336",
+     "H361f",
+     "H372",
+     "H411"
+    ],
+    "source": "pubchem_ghs",
+    "note": "PubChem CID 8058. Codes of the pure Substance."
+   },
+   "substance": "C6H14(l)",
+   "density": {
+    "value": 0.6542,
+    "unit": "g/cm3",
+    "source": "uscg_chris",
+    "note": "At 25 °C, from the values at 75 and 80 °F, HXA.pdf"
+   }
+  }
+ ]
+}

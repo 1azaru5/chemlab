@@ -1,0 +1,135 @@
+# ChemLab
+
+ChemLab is a chemistry lab on your computer. You walk around in it, take glassware and bottles from the shelves, pour, heat, stir, titrate and weigh. The chemistry is calculated while you work: the amounts, the heat, the pH, what dissolves and how fast it reacts. It is made for undergraduate students, and it is free and open source.
+
+![The lab](docs/pictures/lab.jpg)
+
+| | |
+|---|---|
+| ![Reading a burette](docs/pictures/burette.jpg) | ![The Lab Notebook](docs/pictures/lab-notebook.jpg) |
+| ![The catalog](docs/pictures/catalog.jpg) | ![The periodic table](docs/pictures/periodic-table.jpg) |
+
+There are two ways to work:
+
+- **Sandbox**: any Reagent with any Apparatus, without goals.
+- **Guided Experiments**: four experiments with steps, a Lab Notebook, a grade and a report you can save.
+  1. Standardizing sodium hydroxide with KHP
+  2. The heat of neutralization in a coffee-cup calorimeter
+  3. Sulfate by weighing barium sulfate
+  4. The molar volume of hydrogen
+
+You read the instruments yourself, with their real resolution and noise. Goggles, gloves, lab coat and fume hood matter: the program keeps a Safety Score, and a severe accident ends the Session with an explanation.
+
+ChemLab is for learning. Do not plan real experiments with it. Real Reagents need supervision, a risk assessment and the safety data sheet.
+
+## Start it
+
+You need 64-bit Linux with glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 or anything later) and a graphics driver with OpenGL 3.3. It is designed for a laptop with two processor cores, 8 GB of memory and Intel HD Graphics 520.
+
+1. Unpack `ChemLab-0.1.0-linux-x86_64.tar.gz`. If you only have the source code, [build it](#build-it) first.
+2. Start `ChemLab.x86_64`. Keep it in one folder with `ChemLab.pck` and `libchemlab.so`.
+
+The first time you open the lab, it takes longer (about 11 seconds on that laptop), because the graphics driver prepares the shaders. After that it takes one or two seconds.
+
+It is not made ready for Windows and macOS yet. The source code is meant to work there, but nobody has tried it.
+
+## Keys
+
+| Key | What it does |
+|---|---|
+| W A S D or arrows, mouse | Walk, look around |
+| Shift, or tap W twice and hold it | Run |
+| Ctrl or C | Crouch |
+| Space | Lean over the bench |
+| Left mouse button | Pick up, put down, hold to pour |
+| E | Switch on, set to zero, put a stopper in or out |
+| Mouse wheel, or + and - | Choose or adjust |
+| R | Hold to stir or swirl |
+| X | Put away |
+| G | Let go |
+| Right mouse button or F | Look closely, for a burette or a scale |
+| Q | Look at another part |
+| N | Write down a reading |
+| T | Speed of time: 1×, 10×, 60× |
+| Tab | Lab Notebook, answers and grade |
+| B | Catalog of Reagents and Apparatus |
+| P | Periodic table |
+| 1 to 5 | Answer a Hazard |
+| I, H, L | Instructions, hint, hide or show the steps |
+| Esc | Menu |
+
+What each button does with the thing you look at is shown at the bottom left.
+
+## Build it
+
+ChemLab is built on Linux. You need a C++20 compiler (GCC or Clang), CMake 3.24 or newer, Ninja, Python 3, Git, curl, unzip and rsync. The wrappers look for the engine and its C++ bindings in `.tools/`:
+
+```sh
+mkdir -p .tools/godot-4.8
+curl -L -o .tools/godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+unzip .tools/godot.zip -d .tools/godot-4.8
+ln -s godot-4.8/Godot_v4.8-stable_linux.x86_64 .tools/godot
+git clone --depth 1 --branch 10.0.1-stable https://github.com/godotengine/godot-cpp .tools/godot-cpp
+```
+
+Then build the chemistry library, import the models and start the game:
+
+```sh
+tools/build.sh extension
+.tools/godot --headless --path game --import
+.tools/godot --path game
+```
+
+To make a release for others:
+
+```sh
+tools/export.sh
+```
+
+The result is in `build/release/`. The first run fetches Godot's export template (30 MB). The release contains the C++ library, so that it also runs on older systems. For this the compiler needs `libstdc++.a`. On Debian and Ubuntu it comes with the compiler. On Fedora install `libstdc++-static`, or put the file into `.tools/libstdcxx-static/`.
+
+## Test it
+
+```sh
+tools/test.sh                       # the chemistry library
+tools/test.sh equilibrium           # only the tests with this word in their name
+tools/test.sh --sanitize            # also looks for memory errors, takes minutes
+python3 tools/check_data.py         # every value in data/, its unit and its source
+```
+
+The tests of the game play it with simulated keys and mouse. They draw offscreen and need [gamescope](https://github.com/ValveSoftware/gamescope):
+
+```sh
+tools/godot.sh --path game --fixed-fps 60 -s res://screens/tests/play_student.gd    # a whole titration
+```
+
+## Add data
+
+All data is JSON in `data/`. Edit it only there, because `game/data` is a copy that the build makes. Each value has a unit and names its source in `data/sources.json`. The fields are described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#data-files).
+
+- **A Reagent**: add it to `reagents.json`. Everything in it must be a Substance that ChemLab knows.
+- **An Apparatus**: add it to `apparatus.json`, and make its model with the scripts in `art/`.
+- **A Guided Experiment**: add a file to `data/experiments/`. It then appears in the menu.
+- **A Substance, equilibrium or half-reaction**: change the tables in `tools/fetch_*.py` and run `python3 tools/fetch_all.py`. The JSON files of these are generated, so changes made in them are lost.
+
+Run `python3 tools/check_data.py` and `tools/test.sh` afterwards, then build the extension again. Use only sources with an open licence. Procedures for making explosives, chemical weapons or drugs are not accepted.
+
+## What it does not do yet
+
+- There is no organic chemistry kit: no distillation, reflux, separatory funnel or chromatography.
+- There is no spectrophotometer, no accounts or classes for teachers, no multiplayer and no VR.
+- Volumes add up when liquids mix. 50 mL of ethanol and 50 mL of water give 100 mL, where real ones give about 96 mL.
+- The pH of concentrated acids and of concentrated sodium hydroxide is only a rough guide.
+- Hydrochloric acid does not warm up when it is diluted. In a real lab the concentrated acid does.
+- Glass that is knocked over but does not break stays standing and spills nothing.
+- The hydrogen in the fourth experiment comes out about 2 % high.
+
+The full list is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#accepted-limits).
+
+## How it is made
+
+`core/` is the chemistry library in C++, which knows nothing about the game. `extension/` connects it to the [Godot](https://godotengine.org) engine, and `game/` is the lab. `art/` holds the Blender scripts that make the models. Read [docs/DESIGN.md](docs/DESIGN.md) for what ChemLab should become, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the parts fit together, [GLOSSARY.md](GLOSSARY.md) for the words used, and [docs/adr/](docs/adr/) for the reasons.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The models and pictures are under [CC BY 4.0](LICENSE-assets). The data comes from public sources: see [NOTICE](NOTICE) and [docs/data-licences.md](docs/data-licences.md), which also lists the few values without an open licence.

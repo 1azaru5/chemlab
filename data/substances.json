@@ -1,0 +1,4401 @@
+{
+  "substances": [
+    {
+      "id": "H2O(l)",
+      "name": "water",
+      "formula": "H2O",
+      "display": "H₂O(l)",
+      "form": "liquid",
+      "charge": 0,
+      "composition": {"H": 2, "O": 1},
+      "enthalpy_of_formation": {"value": -285.83, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 69.91, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 75.29, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "vapor_pressure": {
+        "A": 7.25578,
+        "B": 1765.664,
+        "C": -36.76,
+        "min_K": 273.15,
+        "max_K": 373.15,
+        "unit": "kPa",
+        "source": "openstax_chemistry",
+        "note": "log10(p) = A - B / (T + C), with T in kelvin. Fitted to the table in appendix E, which it matches within 0.3 %"
+      }
+    },
+    {
+      "id": "H+(aq)",
+      "name": "hydrogen ion",
+      "formula": "H",
+      "display": "H⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"H": 1},
+      "enthalpy_of_formation": {"value": 0, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 0, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 0, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {"value": 0.0, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Zero by convention"},
+      "activity": {"a": 9.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Na+(aq)",
+      "name": "sodium ion",
+      "formula": "Na",
+      "display": "Na⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Na": 1},
+      "enthalpy_of_formation": {"value": -240.12, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 58.99, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 46.44, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {"value": -1.11, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 4.08, "b": 0.082, "source": "phreeqc"}
+    },
+    {
+      "id": "K+(aq)",
+      "name": "potassium ion",
+      "formula": "K",
+      "display": "K⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"K": 1},
+      "enthalpy_of_formation": {"value": -252.379, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 102.51, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 21.76, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {"value": 9.06, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 3.5, "b": 0.015, "source": "phreeqc"}
+    },
+    {
+      "id": "NH4+(aq)",
+      "name": "ammonium ion",
+      "formula": "NH4",
+      "display": "NH₄⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"N": 1, "H": 4},
+      "enthalpy_of_formation": {"value": -132.507, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 113.39, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 79.91, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {"value": 18.13, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 2.5, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Mg+2(aq)",
+      "name": "magnesium ion",
+      "formula": "Mg",
+      "display": "Mg²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Mg": 1},
+      "enthalpy_of_formation": {"value": -466.851, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": -138.07, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -22.3, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SH88"},
+      "molar_volume": {"value": -21.55, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 5.5, "b": 0.2, "source": "phreeqc"}
+    },
+    {
+      "id": "Ca+2(aq)",
+      "name": "calcium ion",
+      "formula": "Ca",
+      "display": "Ca²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Ca": 1},
+      "enthalpy_of_formation": {"value": -542.832, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": -53.14, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -31.5, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SH88"},
+      "molar_volume": {"value": -18.06, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 5.0, "b": 0.165, "source": "phreeqc"}
+    },
+    {
+      "id": "Ba+2(aq)",
+      "name": "barium ion",
+      "formula": "Ba",
+      "display": "Ba²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Ba": 1},
+      "enthalpy_of_formation": {"value": -537.644, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 9.62, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -51.5, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SH88"},
+      "molar_volume": {"value": -12.6, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 7.1, "b": 0.0553, "source": "phreeqc"}
+    },
+    {
+      "id": "Zn+2(aq)",
+      "name": "zinc ion",
+      "formula": "Zn",
+      "display": "Zn²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Zn": 1},
+      "enthalpy_of_formation": {"value": -153.888, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": -112.13, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 46.02, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {"value": -24.3, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97.5"},
+      "activity": {"a": 5.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Cu+2(aq)",
+      "name": "copper(II) ion",
+      "formula": "Cu",
+      "display": "Cu²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Cu": 1},
+      "enthalpy_of_formation": {"value": 64.768, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": -99.58, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -23.8, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SH88"},
+      "molar_volume": {"value": -24.6, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 6.0, "b": 0.0, "source": "phreeqc"},
+      "absorptivity": {"rgb": [3.13, 0.276, 0.019], "unit": "L/(mol cm)", "source": "nbs_circular_484"}
+    },
+    {
+      "id": "Cu+(aq)",
+      "name": "copper(I) ion",
+      "formula": "Cu",
+      "display": "Cu⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Cu": 1},
+      "enthalpy_of_formation": {"value": 71.672, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 40.58, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 57.3, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97.2"},
+      "molar_volume": {"value": -8.0, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97.2"},
+      "activity": {"a": 2.5, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Fe+2(aq)",
+      "name": "iron(II) ion",
+      "formula": "Fe",
+      "display": "Fe²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Fe": 1},
+      "enthalpy_of_formation": {"value": -91.1, "unit": "kJ/mol", "source": "usgs_b2131", "note": "Page 7"},
+      "entropy": {"value": -107.1, "unit": "J/(mol K)", "source": "usgs_b2131", "note": "Page 7"},
+      "heat_capacity": {"value": -33.1, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "molar_volume": {"value": -22.2, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "activity": {"a": 6.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Fe+3(aq)",
+      "name": "iron(III) ion",
+      "formula": "Fe",
+      "display": "Fe³⁺(aq)",
+      "form": "aqueous",
+      "charge": 3,
+      "composition": {"Fe": 1},
+      "enthalpy_of_formation": {"value": -49.9, "unit": "kJ/mol", "source": "usgs_b2131", "note": "Page 7"},
+      "entropy": {"value": -280, "unit": "J/(mol K)", "source": "usgs_b2131", "note": "Page 7"},
+      "heat_capacity": {"value": -77.8, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "molar_volume": {"value": -37.0, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "activity": {"a": 9.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Al+3(aq)",
+      "name": "aluminum ion",
+      "formula": "Al",
+      "display": "Al³⁺(aq)",
+      "form": "aqueous",
+      "charge": 3,
+      "composition": {"Al": 1},
+      "enthalpy_of_formation": {"value": -531.368, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": -321.75, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -136.0, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97.4"},
+      "molar_volume": {"value": -44.4, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97.4"},
+      "activity": {"a": 9.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Ag+(aq)",
+      "name": "silver ion",
+      "formula": "Ag",
+      "display": "Ag⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Ag": 1},
+      "enthalpy_of_formation": {"value": 105.579, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 72.68, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 21.76, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {"value": -0.8, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88.3"}
+    },
+    {
+      "id": "Pb+2(aq)",
+      "name": "lead(II) ion",
+      "formula": "Pb",
+      "display": "Pb²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Pb": 1},
+      "enthalpy_of_formation": {"value": -1.674, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 10.46, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -53.1, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SH88"},
+      "molar_volume": {"value": -15.6, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"}
+    },
+    {
+      "id": "Cl-(aq)",
+      "name": "chloride ion",
+      "formula": "Cl",
+      "display": "Cl⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Cl": 1},
+      "enthalpy_of_formation": {"value": -167.159, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 56.48, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -136.4, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {"value": 17.79, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 3.5, "b": 0.015, "source": "phreeqc"}
+    },
+    {
+      "id": "I-(aq)",
+      "name": "iodide ion",
+      "formula": "I",
+      "display": "I⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"I": 1},
+      "enthalpy_of_formation": {"value": -55.187, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 111.29, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -142.26, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {"value": 36.31, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"}
+    },
+    {
+      "id": "NO3-(aq)",
+      "name": "nitrate ion",
+      "formula": "NO3",
+      "display": "NO₃⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"N": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -207.359, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 146.44, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -86.61, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {"value": 29.0, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 3.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "SO4-2(aq)",
+      "name": "sulfate ion",
+      "formula": "SO4",
+      "display": "SO₄²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"S": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -909.267, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 20.08, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -292.88, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {"value": 13.88, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 5.0, "b": -0.04, "source": "phreeqc"}
+    },
+    {
+      "id": "CO3-2(aq)",
+      "name": "carbonate ion",
+      "formula": "CO3",
+      "display": "CO₃²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"C": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -677.139, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": -56.9, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -290.8, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SH88"},
+      "molar_volume": {"value": -5.02, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "PO4-3(aq)",
+      "name": "phosphate ion",
+      "formula": "PO4",
+      "display": "PO₄³⁻(aq)",
+      "form": "aqueous",
+      "charge": -3,
+      "composition": {"P": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -1277.375, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": -221.75, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -521.3, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "molar_volume": {"value": -30.6, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "activity": {"a": 4.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "CH3COO-(aq)",
+      "name": "acetate ion",
+      "formula": "CH3COO",
+      "display": "CH₃COO⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"C": 2, "H": 3, "O": 2},
+      "enthalpy_of_formation": {"value": -486.013, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 86.61, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -6.28, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {"value": 40.5, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper Sho95"}
+    },
+    {
+      "id": "C8H4O4-2(aq)",
+      "name": "phthalate ion",
+      "formula": "C8H4O4",
+      "display": "C₈H₄O₄²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"C": 8, "H": 4, "O": 4}
+    },
+    {
+      "id": "O2(aq)",
+      "name": "dissolved oxygen",
+      "formula": "O2",
+      "display": "O₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"O": 2},
+      "enthalpy_of_formation": {"value": -11.715, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 110.88, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 234.3, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SHS89"},
+      "molar_volume": {"value": 30.38, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SHS89"}
+    },
+    {
+      "id": "H2(aq)",
+      "name": "dissolved hydrogen",
+      "formula": "H2",
+      "display": "H₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"H": 2},
+      "enthalpy_of_formation": {"value": -4.184, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 57.74, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 166.9, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SHS89"},
+      "molar_volume": {"value": 25.2, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SHS89"},
+      "activity": {"a": 0.0, "b": 0.105, "source": "phreeqc"}
+    },
+    {
+      "id": "N2(aq)",
+      "name": "dissolved nitrogen",
+      "formula": "N2",
+      "display": "N₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"N": 2},
+      "heat_capacity": {"value": 234.3, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SHS89"},
+      "molar_volume": {"value": 33.3, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SHS89"}
+    },
+    {
+      "id": "I2(aq)",
+      "name": "dissolved iodine",
+      "formula": "I2",
+      "display": "I₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"I": 2},
+      "enthalpy_of_formation": {"value": 22.594, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 137.24, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "absorptivity": {"rgb": [17.4, 188.0, 560.0], "unit": "L/(mol cm)", "source": "pai_2024"}
+    },
+    {
+      "id": "C2H5OH(aq)",
+      "name": "dissolved ethanol",
+      "formula": "C2H5OH",
+      "display": "C₂H₅OH(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"C": 2, "H": 6, "O": 1},
+      "enthalpy_of_formation": {"value": -288.278, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 148.53, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 263.0, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper PS01"},
+      "molar_volume": {"value": 55.1, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper PS01"}
+    },
+    {
+      "id": "OH-(aq)",
+      "name": "hydroxide ion",
+      "formula": "OH",
+      "display": "OH⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"O": 1, "H": 1},
+      "enthalpy_of_formation": {"value": -229.994, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": -10.75, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -148.53, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {"value": -4.18, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 3.5, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "HSO4-(aq)",
+      "name": "hydrogen sulfate ion",
+      "formula": "HSO4",
+      "display": "HSO₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"H": 1, "S": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -887.343, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 131.8, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -83.68, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {"value": 35.2, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"}
+    },
+    {
+      "id": "NH3(aq)",
+      "name": "dissolved ammonia",
+      "formula": "NH3",
+      "display": "NH₃(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"N": 1, "H": 3},
+      "enthalpy_of_formation": {"value": -80.291, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 111.29, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 65.4, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SHS89"},
+      "molar_volume": {"value": 24.43, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SHS89"}
+    },
+    {
+      "id": "HCO3-(aq)",
+      "name": "hydrogen carbonate ion",
+      "formula": "HCO3",
+      "display": "HCO₃⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"H": 1, "C": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -691.992, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 91.21, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -35.4, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SH88"},
+      "molar_volume": {"value": 24.6, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 5.4, "b": 0.0078, "source": "phreeqc"}
+    },
+    {
+      "id": "CO2(aq)",
+      "name": "dissolved carbon dioxide",
+      "formula": "CO2",
+      "display": "CO₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"C": 1, "O": 2},
+      "enthalpy_of_formation": {"value": -413.798, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 117.57, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 217.0, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper PS01"},
+      "molar_volume": {"value": 33.5, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper PS01"},
+      "activity": {"a": 0.0, "b": 0.066, "source": "phreeqc"}
+    },
+    {
+      "id": "HPO4-2(aq)",
+      "name": "hydrogen phosphate ion",
+      "formula": "HPO4",
+      "display": "HPO₄²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"H": 1, "P": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -1292.145, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": -33.47, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -243.9, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SH88"},
+      "molar_volume": {"value": 5.4, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 5.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "H2PO4-(aq)",
+      "name": "dihydrogen phosphate ion",
+      "formula": "H2PO4",
+      "display": "H₂PO₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"H": 2, "P": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -1296.287, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 90.37, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -29.3, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SH88"},
+      "molar_volume": {"value": 31.3, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "H3PO4(aq)",
+      "name": "phosphoric acid",
+      "formula": "H3PO4",
+      "display": "H₃PO₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"H": 3, "P": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -1288.337, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 158.16, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 98.7, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SHS89"},
+      "molar_volume": {"value": 48.1, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SHS89"}
+    },
+    {
+      "id": "CH3COOH(aq)",
+      "name": "acetic acid",
+      "formula": "CH3COOH",
+      "display": "CH₃COOH(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"C": 2, "H": 4, "O": 2},
+      "enthalpy_of_formation": {"value": -485.762, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 178.66, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 169.7, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper Sho95"},
+      "molar_volume": {"value": 52.01, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper Sho95"}
+    },
+    {
+      "id": "C8H5O4-(aq)",
+      "name": "hydrogen phthalate ion",
+      "formula": "C8H5O4",
+      "display": "C₈H₅O₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"C": 8, "H": 5, "O": 4},
+      "molar_volume": {
+        "value": 103.1,
+        "unit": "cm3/mol",
+        "source": "nbs_rp1690",
+        "note": "From the density of a solution with 0.1 mol of the potassium salt per kg of water, 1.00616 g/cm3, less the volume of K+"
+      }
+    },
+    {
+      "id": "C8H6O4(aq)",
+      "name": "dissolved phthalic acid",
+      "formula": "C8H6O4",
+      "display": "C₈H₆O₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"C": 8, "H": 6, "O": 4}
+    },
+    {
+      "id": "MgOH+(aq)",
+      "name": "hydroxomagnesium ion",
+      "formula": "MgOH",
+      "display": "MgOH⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Mg": 1, "O": 1, "H": 1},
+      "heat_capacity": {"value": 128.9, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "molar_volume": {"value": 1.9, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "activity": {"a": 6.5, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "CaOH+(aq)",
+      "name": "hydroxocalcium ion",
+      "formula": "CaOH",
+      "display": "CaOH⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Ca": 1, "O": 1, "H": 1},
+      "heat_capacity": {"value": 5.9, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "molar_volume": {"value": 5.9, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97"}
+    },
+    {
+      "id": "BaOH+(aq)",
+      "name": "hydroxobarium ion",
+      "formula": "BaOH",
+      "display": "BaOH⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Ba": 1, "O": 1, "H": 1},
+      "heat_capacity": {"value": -93.7, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "molar_volume": {"value": 9.2, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "activity": {"a": 5.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "AlOH+2(aq)",
+      "name": "hydroxoaluminum ion",
+      "formula": "AlOH",
+      "display": "AlOH²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Al": 1, "O": 1, "H": 1},
+      "heat_capacity": {"value": 55.2, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97.4"},
+      "molar_volume": {
+        "value": -27.11,
+        "unit": "cm3/mol",
+        "source": "phreeqc",
+        "note": "At an ionic strength of 0.1"
+      },
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Al(OH)2+(aq)",
+      "name": "dihydroxoaluminum ion",
+      "formula": "Al(OH)2",
+      "display": "Al(OH)₂⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Al": 1, "O": 2, "H": 2},
+      "heat_capacity": {
+        "value": -50.2,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97.4, for AlO+; one water added"
+      },
+      "molar_volume": {
+        "value": 18.67,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97.4, for AlO+; one water added"
+      },
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Al(OH)3(aq)",
+      "name": "dissolved aluminum hydroxide",
+      "formula": "Al(OH)3",
+      "display": "Al(OH)₃(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Al": 1, "O": 3, "H": 3},
+      "heat_capacity": {
+        "value": -133.9,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97.4, for HAlO2; one water added"
+      },
+      "molar_volume": {
+        "value": 31.07,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97.4, for HAlO2; one water added"
+      }
+    },
+    {
+      "id": "Al(OH)4-(aq)",
+      "name": "tetrahydroxoaluminate ion",
+      "formula": "Al(OH)4",
+      "display": "Al(OH)₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Al": 1, "O": 4, "H": 4},
+      "heat_capacity": {
+        "value": 100.8,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97.4, for AlO2-; two waters added"
+      },
+      "molar_volume": {
+        "value": 46.14,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97.4, for AlO2-; two waters added"
+      },
+      "activity": {"a": 4.5, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "ZnOH+(aq)",
+      "name": "hydroxozinc ion",
+      "formula": "ZnOH",
+      "display": "ZnOH⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Zn": 1, "O": 1, "H": 1},
+      "heat_capacity": {"value": 41.8, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97.5"},
+      "molar_volume": {"value": -5.3, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97.5"}
+    },
+    {
+      "id": "Zn(OH)2(aq)",
+      "name": "dissolved zinc hydroxide",
+      "formula": "Zn(OH)2",
+      "display": "Zn(OH)₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Zn": 1, "O": 2, "H": 2},
+      "heat_capacity": {
+        "value": 33.5,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97.5, for ZnO; one water added"
+      },
+      "molar_volume": {
+        "value": -3.83,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97.5, for ZnO; one water added"
+      }
+    },
+    {
+      "id": "Zn(OH)3-(aq)",
+      "name": "trihydroxozincate ion",
+      "formula": "Zn(OH)3",
+      "display": "Zn(OH)₃⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Zn": 1, "O": 3, "H": 3},
+      "heat_capacity": {
+        "value": 159.0,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97.5, for HZnO2-; one water added"
+      },
+      "molar_volume": {
+        "value": 4.67,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97.5, for HZnO2-; one water added"
+      }
+    },
+    {
+      "id": "Zn(OH)4-2(aq)",
+      "name": "tetrahydroxozincate ion",
+      "formula": "Zn(OH)4",
+      "display": "Zn(OH)₄²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"Zn": 1, "O": 4, "H": 4},
+      "heat_capacity": {
+        "value": 87.8,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97.5, for ZnO2-2; two waters added"
+      },
+      "molar_volume": {
+        "value": 9.74,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97.5, for ZnO2-2; two waters added"
+      }
+    },
+    {
+      "id": "FeOH+(aq)",
+      "name": "hydroxoiron(II) ion",
+      "formula": "FeOH",
+      "display": "FeOH⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Fe": 1, "O": 1, "H": 1},
+      "heat_capacity": {"value": 62.8, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "molar_volume": {"value": -16.5, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "activity": {"a": 5.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Fe(OH)2(aq)",
+      "name": "dissolved iron(II) hydroxide",
+      "formula": "Fe(OH)2",
+      "display": "Fe(OH)₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Fe": 1, "O": 2, "H": 2},
+      "heat_capacity": {
+        "value": 75.3,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for FeO; one water added"
+      },
+      "molar_volume": {
+        "value": 1.57,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for FeO; one water added"
+      }
+    },
+    {
+      "id": "Fe(OH)3-(aq)",
+      "name": "trihydroxoferrate(II) ion",
+      "formula": "Fe(OH)3",
+      "display": "Fe(OH)₃⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Fe": 1, "O": 3, "H": 3},
+      "heat_capacity": {
+        "value": 167.3,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for HFeO2-; one water added"
+      },
+      "molar_volume": {
+        "value": 5.17,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for HFeO2-; one water added"
+      },
+      "activity": {"a": 5.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "FeOH+2(aq)",
+      "name": "hydroxoiron(III) ion",
+      "formula": "FeOH",
+      "display": "FeOH²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Fe": 1, "O": 1, "H": 1},
+      "heat_capacity": {"value": -34.3, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "molar_volume": {"value": -24.9, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "activity": {"a": 5.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Fe(OH)2+(aq)",
+      "name": "dihydroxoiron(III) ion",
+      "formula": "Fe(OH)2",
+      "display": "Fe(OH)₂⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Fe": 1, "O": 2, "H": 2},
+      "heat_capacity": {
+        "value": -126.0,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for FeO+; one water added"
+      },
+      "molar_volume": {
+        "value": -23.73,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for FeO+; one water added"
+      },
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Fe(OH)3(aq)",
+      "name": "dissolved iron(III) hydroxide",
+      "formula": "Fe(OH)3",
+      "display": "Fe(OH)₃(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Fe": 1, "O": 3, "H": 3},
+      "heat_capacity": {
+        "value": -236.8,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for HFeO2; one water added"
+      },
+      "molar_volume": {
+        "value": 25.27,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for HFeO2; one water added"
+      }
+    },
+    {
+      "id": "Fe(OH)4-(aq)",
+      "name": "tetrahydroxoferrate(III) ion",
+      "formula": "Fe(OH)4",
+      "display": "Fe(OH)₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Fe": 1, "O": 4, "H": 4},
+      "heat_capacity": {
+        "value": -85.0,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for FeO2-; two waters added"
+      },
+      "molar_volume": {
+        "value": 37.04,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for FeO2-; two waters added"
+      },
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Fe2(OH)2+4(aq)",
+      "name": "dihydroxodiiron(III) ion",
+      "formula": "Fe2(OH)2",
+      "display": "Fe₂(OH)₂⁴⁺(aq)",
+      "form": "aqueous",
+      "charge": 4,
+      "composition": {"Fe": 2, "O": 2, "H": 2}
+    },
+    {
+      "id": "CuOH+(aq)",
+      "name": "hydroxocopper(II) ion",
+      "formula": "CuOH",
+      "display": "CuOH⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Cu": 1, "O": 1, "H": 1},
+      "heat_capacity": {"value": 66.9, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "molar_volume": {"value": -14.7, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "activity": {"a": 4.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Cu(OH)2(aq)",
+      "name": "dissolved copper(II) hydroxide",
+      "formula": "Cu(OH)2",
+      "display": "Cu(OH)₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Cu": 1, "O": 2, "H": 2},
+      "heat_capacity": {
+        "value": 69.4,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for CuO; one water added"
+      },
+      "molar_volume": {
+        "value": 0.47,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for CuO; one water added"
+      }
+    },
+    {
+      "id": "Cu(OH)3-(aq)",
+      "name": "trihydroxocuprate(II) ion",
+      "formula": "Cu(OH)3",
+      "display": "Cu(OH)₃⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Cu": 1, "O": 3, "H": 3},
+      "heat_capacity": {
+        "value": -28.1,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for HCuO2-; one water added"
+      },
+      "molar_volume": {
+        "value": 13.47,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for HCuO2-; one water added"
+      }
+    },
+    {
+      "id": "Cu(OH)4-2(aq)",
+      "name": "tetrahydroxocuprate(II) ion",
+      "formula": "Cu(OH)4",
+      "display": "Cu(OH)₄²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"Cu": 1, "O": 4, "H": 4},
+      "heat_capacity": {
+        "value": -73.3,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for CuO2-2; two waters added"
+      },
+      "molar_volume": {
+        "value": 18.84,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for CuO2-2; two waters added"
+      }
+    },
+    {
+      "id": "Cu2(OH)2+2(aq)",
+      "name": "dihydroxodicopper(II) ion",
+      "formula": "Cu2(OH)2",
+      "display": "Cu₂(OH)₂²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Cu": 2, "O": 2, "H": 2}
+    },
+    {
+      "id": "AgOH(aq)",
+      "name": "dissolved silver hydroxide",
+      "formula": "AgOH",
+      "display": "AgOH(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Ag": 1, "O": 1, "H": 1},
+      "heat_capacity": {"value": -44.4, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "molar_volume": {"value": 3.9, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97"}
+    },
+    {
+      "id": "Ag(OH)2-(aq)",
+      "name": "dihydroxoargentate(I) ion",
+      "formula": "Ag(OH)2",
+      "display": "Ag(OH)₂⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Ag": 1, "O": 2, "H": 2}
+    },
+    {
+      "id": "PbOH+(aq)",
+      "name": "hydroxolead(II) ion",
+      "formula": "PbOH",
+      "display": "PbOH⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Pb": 1, "O": 1, "H": 1},
+      "heat_capacity": {"value": -83.7, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSWS97"},
+      "molar_volume": {"value": 3.4, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSWS97"}
+    },
+    {
+      "id": "Pb(OH)2(aq)",
+      "name": "dissolved lead(II) hydroxide",
+      "formula": "Pb(OH)2",
+      "display": "Pb(OH)₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Pb": 1, "O": 2, "H": 2},
+      "heat_capacity": {
+        "value": -100.4,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for PbO; one water added"
+      },
+      "molar_volume": {
+        "value": 26.37,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for PbO; one water added"
+      }
+    },
+    {
+      "id": "Pb(OH)3-(aq)",
+      "name": "trihydroxoplumbate(II) ion",
+      "formula": "Pb(OH)3",
+      "display": "Pb(OH)₃⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Pb": 1, "O": 3, "H": 3},
+      "heat_capacity": {
+        "value": -217.6,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for HPbO2-; one water added"
+      },
+      "molar_volume": {
+        "value": 34.27,
+        "unit": "cm3/mol",
+        "source": "worm_aqequil",
+        "note": "Paper SSWS97, for HPbO2-; one water added"
+      }
+    },
+    {
+      "id": "Pb(OH)4-2(aq)",
+      "name": "tetrahydroxoplumbate(II) ion",
+      "formula": "Pb(OH)4",
+      "display": "Pb(OH)₄²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"Pb": 1, "O": 4, "H": 4}
+    },
+    {
+      "id": "CuNH3+2(aq)",
+      "name": "amminecopper(II) ion",
+      "formula": "CuNH3",
+      "display": "CuNH₃²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Cu": 1, "N": 1, "H": 3},
+      "enthalpy_of_formation": {"value": -38.911, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 12.13, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "absorptivity": {"rgb": [10.9, 0.988, 0.0], "unit": "L/(mol cm)", "source": "bjerrum_1932"}
+    },
+    {
+      "id": "Cu(NH3)2+2(aq)",
+      "name": "diamminecopper(II) ion",
+      "formula": "Cu(NH3)2",
+      "display": "Cu(NH₃)₂²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Cu": 1, "N": 2, "H": 6},
+      "enthalpy_of_formation": {"value": -142.256, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 111.29, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "absorptivity": {
+        "rgb": [25.1, 7.76, 0.547],
+        "unit": "L/(mol cm)",
+        "source": "bjerrum_1932",
+        "note": "Below 520 nm with the tail of the tetraammine ion"
+      }
+    },
+    {
+      "id": "Cu(NH3)3+2(aq)",
+      "name": "triamminecopper(II) ion",
+      "formula": "Cu(NH3)3",
+      "display": "Cu(NH₃)₃²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Cu": 1, "N": 3, "H": 9},
+      "enthalpy_of_formation": {"value": -245.601, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 199.58, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "absorptivity": {
+        "rgb": [38.5, 17.4, 0.888],
+        "unit": "L/(mol cm)",
+        "source": "bjerrum_1932",
+        "note": "Below 520 nm with the tail of the tetraammine ion"
+      }
+    },
+    {
+      "id": "Cu(NH3)4+2(aq)",
+      "name": "tetraamminecopper(II) ion",
+      "formula": "Cu(NH3)4",
+      "display": "Cu(NH₃)₄²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Cu": 1, "N": 4, "H": 12},
+      "enthalpy_of_formation": {"value": -348.527, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 273.63, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "absorptivity": {
+        "rgb": [40.9, 39.3, 3.77],
+        "unit": "L/(mol cm)",
+        "source": "bjerrum_1932",
+        "note": "In water"
+      }
+    },
+    {
+      "id": "AgNH3+(aq)",
+      "name": "amminesilver(I) ion",
+      "formula": "AgNH3",
+      "display": "AgNH₃⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Ag": 1, "N": 1, "H": 3}
+    },
+    {
+      "id": "Ag(NH3)2+(aq)",
+      "name": "diamminesilver(I) ion",
+      "formula": "Ag(NH3)2",
+      "display": "Ag(NH₃)₂⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Ag": 1, "N": 2, "H": 6},
+      "enthalpy_of_formation": {"value": -111.294, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 245.18, "unit": "J/(mol K)", "source": "nbs_tn270"}
+    },
+    {
+      "id": "ZnNH3+2(aq)",
+      "name": "amminezinc ion",
+      "formula": "ZnNH3",
+      "display": "ZnNH₃²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Zn": 1, "N": 1, "H": 3}
+    },
+    {
+      "id": "Zn(NH3)2+2(aq)",
+      "name": "diamminezinc ion",
+      "formula": "Zn(NH3)2",
+      "display": "Zn(NH₃)₂²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Zn": 1, "N": 2, "H": 6}
+    },
+    {
+      "id": "Zn(NH3)3+2(aq)",
+      "name": "triamminezinc ion",
+      "formula": "Zn(NH3)3",
+      "display": "Zn(NH₃)₃²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Zn": 1, "N": 3, "H": 9}
+    },
+    {
+      "id": "Zn(NH3)4+2(aq)",
+      "name": "tetraamminezinc ion",
+      "formula": "Zn(NH3)4",
+      "display": "Zn(NH₃)₄²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Zn": 1, "N": 4, "H": 12},
+      "enthalpy_of_formation": {"value": -533.46, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 301.25, "unit": "J/(mol K)", "source": "nbs_tn270"}
+    },
+    {
+      "id": "NaSO4-(aq)",
+      "name": "sodium sulfate ion pair",
+      "formula": "NaSO4",
+      "display": "NaSO₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Na": 1, "S": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -1144.701, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 108.78, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {
+        "value": -22.2,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper MS97, from the parameters of its equation of state"
+      },
+      "molar_volume": {
+        "value": 18.33,
+        "unit": "cm3/mol",
+        "source": "phreeqc",
+        "note": "At an ionic strength of 0.1"
+      },
+      "activity": {"a": 3.5, "b": 0.1072, "source": "phreeqc"}
+    },
+    {
+      "id": "KSO4-(aq)",
+      "name": "potassium sulfate ion pair",
+      "formula": "KSO4",
+      "display": "KSO₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"K": 1, "S": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -1157.42, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 151.04, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": -45.6, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "molar_volume": {"value": 27.8, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "activity": {"a": 5.4, "b": 0.19, "source": "phreeqc"}
+    },
+    {
+      "id": "NH4SO4-(aq)",
+      "name": "ammonium sulfate ion pair",
+      "formula": "NH4SO4",
+      "display": "NH₄SO₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"N": 1, "H": 4, "S": 1, "O": 4},
+      "molar_volume": {
+        "value": 33.99,
+        "unit": "cm3/mol",
+        "source": "phreeqc",
+        "note": "At an ionic strength of 0.1"
+      },
+      "activity": {"a": 7.5, "b": -0.057, "source": "phreeqc"}
+    },
+    {
+      "id": "MgSO4(aq)",
+      "name": "magnesium sulfate ion pair",
+      "formula": "MgSO4",
+      "display": "MgSO₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Mg": 1, "S": 1, "O": 4},
+      "heat_capacity": {
+        "value": -90.9,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper MS97, from the parameters of its equation of state"
+      },
+      "molar_volume": {"value": -0.4, "unit": "cm3/mol", "source": "phreeqc", "note": "At an ionic strength of 0.1"},
+      "activity": {"a": 0.0, "b": 0.2, "source": "phreeqc"}
+    },
+    {
+      "id": "Mg(SO4)2-2(aq)",
+      "name": "disulfatomagnesate ion",
+      "formula": "Mg(SO4)2",
+      "display": "Mg(SO₄)₂²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"Mg": 1, "S": 2, "O": 8},
+      "molar_volume": {"value": 43.2, "unit": "cm3/mol", "source": "phreeqc", "note": "At an ionic strength of 0.1"},
+      "activity": {"a": 7.0, "b": 0.047, "source": "phreeqc"}
+    },
+    {
+      "id": "CaSO4(aq)",
+      "name": "calcium sulfate ion pair",
+      "formula": "CaSO4",
+      "display": "CaSO₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Ca": 1, "S": 1, "O": 4},
+      "heat_capacity": {"value": -104.6, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "molar_volume": {"value": 4.7, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "activity": {"a": 0.0, "b": 0.0445, "source": "phreeqc"}
+    },
+    {
+      "id": "ZnSO4(aq)",
+      "name": "zinc sulfate ion pair",
+      "formula": "ZnSO4",
+      "display": "ZnSO₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Zn": 1, "S": 1, "O": 4},
+      "molar_volume": {"value": 6.48, "unit": "cm3/mol", "source": "phreeqc", "note": "At an ionic strength of 0.1"},
+      "activity": {"a": 0.0, "b": 0.1, "source": "phreeqc"}
+    },
+    {
+      "id": "Zn(SO4)2-2(aq)",
+      "name": "disulfatozincate ion",
+      "formula": "Zn(SO4)2",
+      "display": "Zn(SO₄)₂²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"Zn": 1, "S": 2, "O": 8},
+      "molar_volume": {
+        "value": 45.11,
+        "unit": "cm3/mol",
+        "source": "phreeqc",
+        "note": "At an ionic strength of 0.1"
+      },
+      "activity": {"a": 0.59, "b": 0.1, "source": "phreeqc"}
+    },
+    {
+      "id": "CuSO4(aq)",
+      "name": "copper(II) sulfate ion pair",
+      "formula": "CuSO4",
+      "display": "CuSO₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Cu": 1, "S": 1, "O": 4},
+      "molar_volume": {
+        "value": 13.09,
+        "unit": "cm3/mol",
+        "source": "phreeqc",
+        "note": "At an ionic strength of 0.1"
+      }
+    },
+    {
+      "id": "FeSO4(aq)",
+      "name": "iron(II) sulfate ion pair",
+      "formula": "FeSO4",
+      "display": "FeSO₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Fe": 1, "S": 1, "O": 4}
+    },
+    {
+      "id": "FeSO4+(aq)",
+      "name": "sulfatoiron(III) ion",
+      "formula": "FeSO4",
+      "display": "FeSO₄⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Fe": 1, "S": 1, "O": 4},
+      "activity": {"a": 5.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Fe(SO4)2-(aq)",
+      "name": "disulfatoferrate(III) ion",
+      "formula": "Fe(SO4)2",
+      "display": "Fe(SO₄)₂⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Fe": 1, "S": 2, "O": 8}
+    },
+    {
+      "id": "AlSO4+(aq)",
+      "name": "sulfatoaluminum ion",
+      "formula": "AlSO4",
+      "display": "AlSO₄⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Al": 1, "S": 1, "O": 4},
+      "molar_volume": {"value": -5.6, "unit": "cm3/mol", "source": "phreeqc_kinec"},
+      "activity": {"a": 4.5, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "Al(SO4)2-(aq)",
+      "name": "disulfatoaluminate ion",
+      "formula": "Al(SO4)2",
+      "display": "Al(SO₄)₂⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Al": 1, "S": 2, "O": 8},
+      "activity": {"a": 4.5, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "AgSO4-(aq)",
+      "name": "silver sulfate ion pair",
+      "formula": "AgSO4",
+      "display": "AgSO₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Ag": 1, "S": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -797.47, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 133.89, "unit": "J/(mol K)", "source": "nbs_tn270"}
+    },
+    {
+      "id": "PbSO4(aq)",
+      "name": "dissolved lead(II) sulfate",
+      "formula": "PbSO4",
+      "display": "PbSO₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Pb": 1, "S": 1, "O": 4}
+    },
+    {
+      "id": "ZnCl+(aq)",
+      "name": "chlorozinc ion",
+      "formula": "ZnCl",
+      "display": "ZnCl⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Zn": 1, "Cl": 1},
+      "heat_capacity": {"value": 83.3, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97.3"},
+      "molar_volume": {"value": -1.28, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97.3"},
+      "activity": {"a": 4.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "ZnCl2(aq)",
+      "name": "dissolved zinc chloride",
+      "formula": "ZnCl2",
+      "display": "ZnCl₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Zn": 1, "Cl": 2},
+      "heat_capacity": {"value": 145.2, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97.3"},
+      "molar_volume": {"value": 24.82, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97.3"}
+    },
+    {
+      "id": "ZnCl3-(aq)",
+      "name": "trichlorozincate ion",
+      "formula": "ZnCl3",
+      "display": "ZnCl₃⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Zn": 1, "Cl": 3},
+      "heat_capacity": {"value": 175.6, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97.3"},
+      "molar_volume": {"value": 53.9, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97.3"},
+      "activity": {"a": 4.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "ZnCl4-2(aq)",
+      "name": "tetrachlorozincate ion",
+      "formula": "ZnCl4",
+      "display": "ZnCl₄²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"Zn": 1, "Cl": 4},
+      "activity": {"a": 5.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "CuCl+(aq)",
+      "name": "chlorocopper(II) ion",
+      "formula": "CuCl",
+      "display": "CuCl⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Cu": 1, "Cl": 1},
+      "heat_capacity": {"value": 123.0, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "molar_volume": {"value": -1.72, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "activity": {"a": 4.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "CuCl2(aq)",
+      "name": "dissolved copper(II) chloride",
+      "formula": "CuCl2",
+      "display": "CuCl₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Cu": 1, "Cl": 2},
+      "heat_capacity": {"value": 226.9, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "molar_volume": {"value": 24.32, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97"}
+    },
+    {
+      "id": "CuCl2-(aq)",
+      "name": "dichlorocuprate(I) ion",
+      "formula": "CuCl2",
+      "display": "CuCl₂⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Cu": 1, "Cl": 2},
+      "heat_capacity": {"value": 138.0, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97.3"},
+      "molar_volume": {"value": 45.43, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97.3"},
+      "activity": {"a": 4.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "FeCl+2(aq)",
+      "name": "chloroiron(III) ion",
+      "formula": "FeCl",
+      "display": "FeCl²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Fe": 1, "Cl": 1},
+      "heat_capacity": {"value": 14.1, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "molar_volume": {"value": -22.34, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "activity": {"a": 5.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "FeCl2+(aq)",
+      "name": "dichloroiron(III) ion",
+      "formula": "FeCl2",
+      "display": "FeCl₂⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Fe": 1, "Cl": 2},
+      "activity": {"a": 5.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "PbCl+(aq)",
+      "name": "chlorolead(II) ion",
+      "formula": "PbCl",
+      "display": "PbCl⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Pb": 1, "Cl": 1},
+      "heat_capacity": {"value": 20.5, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "molar_volume": {"value": 8.53, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97"}
+    },
+    {
+      "id": "PbCl2(aq)",
+      "name": "dissolved lead(II) chloride",
+      "formula": "PbCl2",
+      "display": "PbCl₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Pb": 1, "Cl": 2},
+      "heat_capacity": {"value": 8.4, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "molar_volume": {"value": 35.74, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97"}
+    },
+    {
+      "id": "PbCl3-(aq)",
+      "name": "trichloroplumbate(II) ion",
+      "formula": "PbCl3",
+      "display": "PbCl₃⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Pb": 1, "Cl": 3},
+      "heat_capacity": {"value": -49.8, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "molar_volume": {"value": 66.07, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97"}
+    },
+    {
+      "id": "PbCl4-2(aq)",
+      "name": "tetrachloroplumbate(II) ion",
+      "formula": "PbCl4",
+      "display": "PbCl₄²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"Pb": 1, "Cl": 4},
+      "heat_capacity": {"value": -147.2, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "molar_volume": {"value": 99.86, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97"}
+    },
+    {
+      "id": "AgCl(aq)",
+      "name": "dissolved silver chloride",
+      "formula": "AgCl",
+      "display": "AgCl(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Ag": 1, "Cl": 1},
+      "enthalpy_of_formation": {"value": -72.802, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 153.97, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 28.0, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97.3"},
+      "molar_volume": {"value": 25.24, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97.3"}
+    },
+    {
+      "id": "AgCl2-(aq)",
+      "name": "dichloroargentate(I) ion",
+      "formula": "AgCl2",
+      "display": "AgCl₂⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Ag": 1, "Cl": 2},
+      "enthalpy_of_formation": {"value": -245.182, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 231.38, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 32.6, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97.3"},
+      "molar_volume": {"value": 54.37, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97.3"}
+    },
+    {
+      "id": "AgCl3-2(aq)",
+      "name": "trichloroargentate(I) ion",
+      "formula": "AgCl3",
+      "display": "AgCl₃²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"Ag": 1, "Cl": 3},
+      "heat_capacity": {"value": 44.7, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97.3"},
+      "molar_volume": {"value": 86.82, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97.3"}
+    },
+    {
+      "id": "PbI+(aq)",
+      "name": "iodolead(II) ion",
+      "formula": "PbI",
+      "display": "PbI⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Pb": 1, "I": 1}
+    },
+    {
+      "id": "PbI2(aq)",
+      "name": "dissolved lead(II) iodide",
+      "formula": "PbI2",
+      "display": "PbI₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Pb": 1, "I": 2}
+    },
+    {
+      "id": "PbI3-(aq)",
+      "name": "triiodoplumbate(II) ion",
+      "formula": "PbI3",
+      "display": "PbI₃⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Pb": 1, "I": 3}
+    },
+    {
+      "id": "PbI4-2(aq)",
+      "name": "tetraiodoplumbate(II) ion",
+      "formula": "PbI4",
+      "display": "PbI₄²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"Pb": 1, "I": 4}
+    },
+    {
+      "id": "AgI(aq)",
+      "name": "dissolved silver iodide",
+      "formula": "AgI",
+      "display": "AgI(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Ag": 1, "I": 1}
+    },
+    {
+      "id": "AgI2-(aq)",
+      "name": "diiodoargentate(I) ion",
+      "formula": "AgI2",
+      "display": "AgI₂⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Ag": 1, "I": 2}
+    },
+    {
+      "id": "AgI3-2(aq)",
+      "name": "triiodoargentate(I) ion",
+      "formula": "AgI3",
+      "display": "AgI₃²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"Ag": 1, "I": 3},
+      "enthalpy_of_formation": {"value": -182.004, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 253.13, "unit": "J/(mol K)", "source": "nbs_tn270"}
+    },
+    {
+      "id": "AgI4-3(aq)",
+      "name": "tetraiodoargentate(I) ion",
+      "formula": "AgI4",
+      "display": "AgI₄³⁻(aq)",
+      "form": "aqueous",
+      "charge": -3,
+      "composition": {"Ag": 1, "I": 4}
+    },
+    {
+      "id": "I3-(aq)",
+      "name": "triiodide ion",
+      "formula": "I3",
+      "display": "I₃⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"I": 3},
+      "enthalpy_of_formation": {"value": -51.463, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 239.32, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 54.8, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SH88"},
+      "molar_volume": {"value": 57.2, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SH88"},
+      "absorptivity": {
+        "rgb": [17.4, 110.0, 1940.0],
+        "unit": "L/(mol cm)",
+        "source": "pai_2024",
+        "note": "Between 400 and 430 nm continued on a logarithmic scale"
+      }
+    },
+    {
+      "id": "PbNO3+(aq)",
+      "name": "lead(II) nitrate ion pair",
+      "formula": "PbNO3",
+      "display": "PbNO₃⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Pb": 1, "N": 1, "O": 3}
+    },
+    {
+      "id": "NaHCO3(aq)",
+      "name": "sodium hydrogen carbonate ion pair",
+      "formula": "NaHCO3",
+      "display": "NaHCO₃(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Na": 1, "H": 1, "C": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -943.91, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 113.8, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "molar_volume": {
+        "value": 24.51,
+        "unit": "cm3/mol",
+        "source": "phreeqc",
+        "note": "At an ionic strength of 0.1"
+      },
+      "activity": {"a": 0.0, "b": 0.151, "source": "phreeqc"}
+    },
+    {
+      "id": "KHCO3(aq)",
+      "name": "potassium hydrogen carbonate ion pair",
+      "formula": "KHCO3",
+      "display": "KHCO₃(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"K": 1, "H": 1, "C": 1, "O": 3},
+      "molar_volume": {
+        "value": 28.65,
+        "unit": "cm3/mol",
+        "source": "phreeqc",
+        "note": "At an ionic strength of 0.1"
+      },
+      "activity": {"a": 0.0, "b": 0.172, "source": "phreeqc"}
+    },
+    {
+      "id": "MgCO3(aq)",
+      "name": "magnesium carbonate ion pair",
+      "formula": "MgCO3",
+      "display": "MgCO₃(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Mg": 1, "C": 1, "O": 3},
+      "heat_capacity": {"value": -114.6, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "molar_volume": {"value": -18.18, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97"}
+    },
+    {
+      "id": "MgHCO3+(aq)",
+      "name": "magnesium hydrogen carbonate ion pair",
+      "formula": "MgHCO3",
+      "display": "MgHCO₃⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Mg": 1, "H": 1, "C": 1, "O": 3},
+      "heat_capacity": {
+        "value": 254.2,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SK95, from the parameters of its equation of state"
+      },
+      "molar_volume": {"value": 5.66, "unit": "cm3/mol", "source": "phreeqc", "note": "At an ionic strength of 0.1"},
+      "activity": {"a": 4.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "CaCO3(aq)",
+      "name": "calcium carbonate ion pair",
+      "formula": "CaCO3",
+      "display": "CaCO₃(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Ca": 1, "C": 1, "O": 3},
+      "heat_capacity": {"value": -123.8, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "molar_volume": {"value": -15.66, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97"}
+    },
+    {
+      "id": "CaHCO3+(aq)",
+      "name": "calcium hydrogen carbonate ion pair",
+      "formula": "CaHCO3",
+      "display": "CaHCO₃⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Ca": 1, "H": 1, "C": 1, "O": 3},
+      "heat_capacity": {
+        "value": 233.6,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SK95, from the parameters of its equation of state"
+      },
+      "molar_volume": {"value": 9.83, "unit": "cm3/mol", "source": "phreeqc", "note": "At an ionic strength of 0.1"},
+      "activity": {"a": 6.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "BaCO3(aq)",
+      "name": "barium carbonate ion pair",
+      "formula": "BaCO3",
+      "display": "BaCO₃(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Ba": 1, "C": 1, "O": 3},
+      "heat_capacity": {"value": -143.9, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "molar_volume": {"value": -11.81, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97"}
+    },
+    {
+      "id": "BaHCO3+(aq)",
+      "name": "barium hydrogen carbonate ion pair",
+      "formula": "BaHCO3",
+      "display": "BaHCO₃⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Ba": 1, "H": 1, "C": 1, "O": 3},
+      "heat_capacity": {
+        "value": 153.9,
+        "unit": "J/(mol K)",
+        "source": "worm_aqequil",
+        "note": "Paper SK95, from the parameters of its equation of state"
+      }
+    },
+    {
+      "id": "ZnCO3(aq)",
+      "name": "zinc carbonate ion pair",
+      "formula": "ZnCO3",
+      "display": "ZnCO₃(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Zn": 1, "C": 1, "O": 3}
+    },
+    {
+      "id": "ZnHCO3+(aq)",
+      "name": "zinc hydrogen carbonate ion pair",
+      "formula": "ZnHCO3",
+      "display": "ZnHCO₃⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Zn": 1, "H": 1, "C": 1, "O": 3}
+    },
+    {
+      "id": "CuCO3(aq)",
+      "name": "copper(II) carbonate ion pair",
+      "formula": "CuCO3",
+      "display": "CuCO₃(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Cu": 1, "C": 1, "O": 3}
+    },
+    {
+      "id": "CuHCO3+(aq)",
+      "name": "copper(II) hydrogen carbonate ion pair",
+      "formula": "CuHCO3",
+      "display": "CuHCO₃⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Cu": 1, "H": 1, "C": 1, "O": 3}
+    },
+    {
+      "id": "Cu(CO3)2-2(aq)",
+      "name": "dicarbonatocuprate(II) ion",
+      "formula": "Cu(CO3)2",
+      "display": "Cu(CO₃)₂²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"Cu": 1, "C": 2, "O": 6}
+    },
+    {
+      "id": "FeHCO3+(aq)",
+      "name": "iron(II) hydrogen carbonate ion pair",
+      "formula": "FeHCO3",
+      "display": "FeHCO₃⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Fe": 1, "H": 1, "C": 1, "O": 3}
+    },
+    {
+      "id": "FeCO3(aq)",
+      "name": "iron(II) carbonate ion pair",
+      "formula": "FeCO3",
+      "display": "FeCO₃(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Fe": 1, "C": 1, "O": 3}
+    },
+    {
+      "id": "PbCO3(aq)",
+      "name": "lead(II) carbonate ion pair",
+      "formula": "PbCO3",
+      "display": "PbCO₃(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Pb": 1, "C": 1, "O": 3}
+    },
+    {
+      "id": "PbHCO3+(aq)",
+      "name": "lead(II) hydrogen carbonate ion pair",
+      "formula": "PbHCO3",
+      "display": "PbHCO₃⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Pb": 1, "H": 1, "C": 1, "O": 3}
+    },
+    {
+      "id": "Pb(CO3)2-2(aq)",
+      "name": "dicarbonatoplumbate(II) ion",
+      "formula": "Pb(CO3)2",
+      "display": "Pb(CO₃)₂²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"Pb": 1, "C": 2, "O": 6}
+    },
+    {
+      "id": "NaHPO4-(aq)",
+      "name": "sodium hydrogen phosphate ion pair",
+      "formula": "NaHPO4",
+      "display": "NaHPO₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Na": 1, "H": 1, "P": 1, "O": 4},
+      "molar_volume": {"value": 40.7, "unit": "cm3/mol", "source": "phreeqc", "note": "At an ionic strength of 0.1"},
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "KHPO4-(aq)",
+      "name": "potassium hydrogen phosphate ion pair",
+      "formula": "KHPO4",
+      "display": "KHPO₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"K": 1, "H": 1, "P": 1, "O": 4},
+      "molar_volume": {
+        "value": 38.49,
+        "unit": "cm3/mol",
+        "source": "phreeqc",
+        "note": "At an ionic strength of 0.1"
+      },
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "MgPO4-(aq)",
+      "name": "magnesium phosphate ion pair",
+      "formula": "MgPO4",
+      "display": "MgPO₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Mg": 1, "P": 1, "O": 4},
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "MgHPO4(aq)",
+      "name": "magnesium hydrogen phosphate ion pair",
+      "formula": "MgHPO4",
+      "display": "MgHPO₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Mg": 1, "H": 1, "P": 1, "O": 4}
+    },
+    {
+      "id": "MgH2PO4+(aq)",
+      "name": "magnesium dihydrogen phosphate ion pair",
+      "formula": "MgH2PO4",
+      "display": "MgH₂PO₄⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Mg": 1, "H": 2, "P": 1, "O": 4},
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "CaPO4-(aq)",
+      "name": "calcium phosphate ion pair",
+      "formula": "CaPO4",
+      "display": "CaPO₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Ca": 1, "P": 1, "O": 4},
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "CaHPO4(aq)",
+      "name": "calcium hydrogen phosphate ion pair",
+      "formula": "CaHPO4",
+      "display": "CaHPO₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Ca": 1, "H": 1, "P": 1, "O": 4}
+    },
+    {
+      "id": "CaH2PO4+(aq)",
+      "name": "calcium dihydrogen phosphate ion pair",
+      "formula": "CaH2PO4",
+      "display": "CaH₂PO₄⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Ca": 1, "H": 2, "P": 1, "O": 4},
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "FeHPO4(aq)",
+      "name": "iron(II) hydrogen phosphate ion pair",
+      "formula": "FeHPO4",
+      "display": "FeHPO₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Fe": 1, "H": 1, "P": 1, "O": 4}
+    },
+    {
+      "id": "FeH2PO4+(aq)",
+      "name": "iron(II) dihydrogen phosphate ion pair",
+      "formula": "FeH2PO4",
+      "display": "FeH₂PO₄⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Fe": 1, "H": 2, "P": 1, "O": 4},
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "FeHPO4+(aq)",
+      "name": "hydrogenphosphatoiron(III) ion",
+      "formula": "FeHPO4",
+      "display": "FeHPO₄⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Fe": 1, "H": 1, "P": 1, "O": 4},
+      "activity": {"a": 5.0, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "FeH2PO4+2(aq)",
+      "name": "dihydrogenphosphatoiron(III) ion",
+      "formula": "FeH2PO4",
+      "display": "FeH₂PO₄²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Fe": 1, "H": 2, "P": 1, "O": 4},
+      "activity": {"a": 5.4, "b": 0.0, "source": "phreeqc"}
+    },
+    {
+      "id": "MgCH3COO+(aq)",
+      "name": "acetatomagnesium ion",
+      "formula": "MgCH3COO",
+      "display": "MgCH₃COO⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Mg": 1, "C": 2, "H": 3, "O": 2},
+      "heat_capacity": {"value": 368.2, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SK93"},
+      "molar_volume": {"value": 25.4, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SK93"}
+    },
+    {
+      "id": "CaCH3COO+(aq)",
+      "name": "acetatocalcium ion",
+      "formula": "CaCH3COO",
+      "display": "CaCH₃COO⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Ca": 1, "C": 2, "H": 3, "O": 2},
+      "heat_capacity": {"value": 347.7, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SK93"},
+      "molar_volume": {"value": 29.3, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SK93"}
+    },
+    {
+      "id": "BaCH3COO+(aq)",
+      "name": "acetatobarium ion",
+      "formula": "BaCH3COO",
+      "display": "BaCH₃COO⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Ba": 1, "C": 2, "H": 3, "O": 2},
+      "heat_capacity": {"value": 302.5, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SK93"},
+      "molar_volume": {"value": 35.4, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SK93"}
+    },
+    {
+      "id": "ZnCH3COO+(aq)",
+      "name": "acetatozinc ion",
+      "formula": "ZnCH3COO",
+      "display": "ZnCH₃COO⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Zn": 1, "C": 2, "H": 3, "O": 2},
+      "heat_capacity": {"value": 360.7, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97.4"},
+      "molar_volume": {"value": 21.52, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97.4"}
+    },
+    {
+      "id": "Zn(CH3COO)2(aq)",
+      "name": "dissolved zinc acetate",
+      "formula": "Zn(CH3COO)2",
+      "display": "Zn(CH₃COO)₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Zn": 1, "C": 4, "H": 6, "O": 4},
+      "heat_capacity": {"value": 808.8, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97.4"},
+      "molar_volume": {"value": 73.02, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97.4"}
+    },
+    {
+      "id": "CuCH3COO+(aq)",
+      "name": "acetatocopper(II) ion",
+      "formula": "CuCH3COO",
+      "display": "CuCH₃COO⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Cu": 1, "C": 2, "H": 3, "O": 2},
+      "heat_capacity": {"value": 364.8, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SK93"},
+      "molar_volume": {"value": 22.0, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SK93"}
+    },
+    {
+      "id": "Cu(CH3COO)2(aq)",
+      "name": "dissolved copper(II) acetate",
+      "formula": "Cu(CH3COO)2",
+      "display": "Cu(CH₃COO)₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Cu": 1, "C": 4, "H": 6, "O": 4},
+      "heat_capacity": {"value": 819.2, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SK93"},
+      "molar_volume": {"value": 74.0, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SK93"}
+    },
+    {
+      "id": "AgCH3COO(aq)",
+      "name": "dissolved silver acetate",
+      "formula": "AgCH3COO",
+      "display": "AgCH₃COO(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Ag": 1, "C": 2, "H": 3, "O": 2},
+      "heat_capacity": {"value": 303.3, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SK93"},
+      "molar_volume": {"value": 48.6, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SK93"}
+    },
+    {
+      "id": "PbCH3COO+(aq)",
+      "name": "acetatolead(II) ion",
+      "formula": "PbCH3COO",
+      "display": "PbCH₃COO⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Pb": 1, "C": 2, "H": 3, "O": 2},
+      "heat_capacity": {"value": 298.7, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SK93"},
+      "molar_volume": {"value": 32.1, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SK93"}
+    },
+    {
+      "id": "Pb(CH3COO)2(aq)",
+      "name": "dissolved lead(II) acetate",
+      "formula": "Pb(CH3COO)2",
+      "display": "Pb(CH₃COO)₂(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Pb": 1, "C": 4, "H": 6, "O": 4},
+      "heat_capacity": {"value": 690.4, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SK93"},
+      "molar_volume": {"value": 85.2, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SK93"}
+    },
+    {
+      "id": "FeCH3COO+(aq)",
+      "name": "acetatoiron(II) ion",
+      "formula": "FeCH3COO",
+      "display": "FeCH₃COO⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Fe": 1, "C": 2, "H": 3, "O": 2},
+      "heat_capacity": {"value": 340.2, "unit": "J/(mol K)", "source": "worm_aqequil", "note": "Paper SSH97"},
+      "molar_volume": {"value": 23.86, "unit": "cm3/mol", "source": "worm_aqequil", "note": "Paper SSH97"}
+    },
+    {
+      "id": "FeCH3COO+2(aq)",
+      "name": "acetatoiron(III) ion",
+      "formula": "FeCH3COO",
+      "display": "FeCH₃COO²⁺(aq)",
+      "form": "aqueous",
+      "charge": 2,
+      "composition": {"Fe": 1, "C": 2, "H": 3, "O": 2}
+    },
+    {
+      "id": "Fe(CH3COO)2+(aq)",
+      "name": "diacetatoiron(III) ion",
+      "formula": "Fe(CH3COO)2",
+      "display": "Fe(CH₃COO)₂⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Fe": 1, "C": 4, "H": 6, "O": 4}
+    },
+    {
+      "id": "Fe(CH3COO)3(aq)",
+      "name": "dissolved iron(III) acetate",
+      "formula": "Fe(CH3COO)3",
+      "display": "Fe(CH₃COO)₃(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Fe": 1, "C": 6, "H": 9, "O": 6}
+    },
+    {
+      "id": "NaC8H4O4-(aq)",
+      "name": "sodium phthalate ion pair",
+      "formula": "NaC8H4O4",
+      "display": "NaC₈H₄O₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"Na": 1, "C": 8, "H": 4, "O": 4}
+    },
+    {
+      "id": "KC8H4O4-(aq)",
+      "name": "potassium phthalate ion pair",
+      "formula": "KC8H4O4",
+      "display": "KC₈H₄O₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"K": 1, "C": 8, "H": 4, "O": 4}
+    },
+    {
+      "id": "MgC8H4O4(aq)",
+      "name": "magnesium phthalate ion pair",
+      "formula": "MgC8H4O4",
+      "display": "MgC₈H₄O₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Mg": 1, "C": 8, "H": 4, "O": 4}
+    },
+    {
+      "id": "CaC8H4O4(aq)",
+      "name": "calcium phthalate ion pair",
+      "formula": "CaC8H4O4",
+      "display": "CaC₈H₄O₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Ca": 1, "C": 8, "H": 4, "O": 4}
+    },
+    {
+      "id": "BaC8H4O4(aq)",
+      "name": "barium phthalate ion pair",
+      "formula": "BaC8H4O4",
+      "display": "BaC₈H₄O₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Ba": 1, "C": 8, "H": 4, "O": 4}
+    },
+    {
+      "id": "ZnC8H4O4(aq)",
+      "name": "dissolved zinc phthalate",
+      "formula": "ZnC8H4O4",
+      "display": "ZnC₈H₄O₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Zn": 1, "C": 8, "H": 4, "O": 4}
+    },
+    {
+      "id": "CuC8H4O4(aq)",
+      "name": "dissolved copper(II) phthalate",
+      "formula": "CuC8H4O4",
+      "display": "CuC₈H₄O₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Cu": 1, "C": 8, "H": 4, "O": 4}
+    },
+    {
+      "id": "PbC8H4O4(aq)",
+      "name": "dissolved lead(II) phthalate",
+      "formula": "PbC8H4O4",
+      "display": "PbC₈H₄O₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"Pb": 1, "C": 8, "H": 4, "O": 4}
+    },
+    {
+      "id": "AlC8H4O4+(aq)",
+      "name": "phthalatoaluminum ion",
+      "formula": "AlC8H4O4",
+      "display": "AlC₈H₄O₄⁺(aq)",
+      "form": "aqueous",
+      "charge": 1,
+      "composition": {"Al": 1, "C": 8, "H": 4, "O": 4}
+    },
+    {
+      "id": "C20H14O4(aq)",
+      "name": "phenolphthalein, colorless acid form",
+      "formula": "C20H14O4",
+      "display": "C₂₀H₁₄O₄(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"C": 20, "H": 14, "O": 4}
+    },
+    {
+      "id": "C20H13O4-(aq)",
+      "name": "phenolphthalein, colorless middle form",
+      "formula": "C20H13O4",
+      "display": "C₂₀H₁₃O₄⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"C": 20, "H": 13, "O": 4}
+    },
+    {
+      "id": "C20H12O4-2(aq)",
+      "name": "phenolphthalein, pink base form",
+      "formula": "C20H12O4",
+      "display": "C₂₀H₁₂O₄²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"C": 20, "H": 12, "O": 4},
+      "absorptivity": {
+        "rgb": [115.0, 19800.0, 3100.0],
+        "unit": "L/(mol cm)",
+        "source": "tamura_1996",
+        "note": "Read from Fig. 1, the curve at pH 11.5"
+      },
+      "transition_range": {
+        "lower": 8.3,
+        "upper": 10.0,
+        "source": "wikipedia_indicators",
+        "note": "The pH from the first to the last change of color that the eye sees, from colorless to purple-pink"
+      }
+    },
+    {
+      "id": "C14H15N3O3S(aq)",
+      "name": "methyl orange, red acid form",
+      "formula": "C14H15N3O3S",
+      "display": "C₁₄H₁₅N₃O₃S(aq)",
+      "form": "aqueous",
+      "charge": 0,
+      "composition": {"C": 14, "H": 15, "N": 3, "O": 3, "S": 1},
+      "absorptivity": {
+        "rgb": [283.0, 21300.0, 25400.0],
+        "unit": "L/(mol cm)",
+        "source": "chemlab_estimate",
+        "note": "ESTIMATE. Peak at 507 nm (PubChem). Its height is our judgement: twice that of the yellow form, because the red form is plainly the stronger colored one. Band as wide as that of the yellow form"
+      }
+    },
+    {
+      "id": "C14H14N3O3S-(aq)",
+      "name": "methyl orange, yellow base form",
+      "formula": "C14H14N3O3S",
+      "display": "C₁₄H₁₄N₃O₃S⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"C": 14, "H": 14, "N": 3, "O": 3, "S": 1},
+      "absorptivity": {
+        "rgb": [0.654, 1740.0, 16700.0],
+        "unit": "L/(mol cm)",
+        "source": "chemlab_estimate",
+        "note": "ESTIMATE. Peak of 21600 L/(mol cm) at 464 nm from the CC BY paper PMC12304082; band width from the range of 350 to 550 nm that Wikipedia gives"
+      },
+      "transition_range": {
+        "lower": 3.1,
+        "upper": 4.4,
+        "source": "wikipedia_indicators",
+        "note": "The pH from the first to the last change of color that the eye sees, from red to yellow"
+      }
+    },
+    {
+      "id": "C27H27Br2O5S-(aq)",
+      "name": "bromothymol blue, yellow acid form",
+      "formula": "C27H27Br2O5S",
+      "display": "C₂₇H₂₇Br₂O₅S⁻(aq)",
+      "form": "aqueous",
+      "charge": -1,
+      "composition": {"C": 27, "H": 27, "Br": 2, "O": 5, "S": 1},
+      "absorptivity": {
+        "rgb": [0.00109, 78.2, 11100.0],
+        "unit": "L/(mol cm)",
+        "source": "chemlab_estimate",
+        "note": "ESTIMATE. Peak at 433 nm, its height from the absorbance that suppliers specify at pH 5.8; band as wide as that of methyl orange"
+      }
+    },
+    {
+      "id": "C27H26Br2O5S-2(aq)",
+      "name": "bromothymol blue, blue base form",
+      "formula": "C27H26Br2O5S",
+      "display": "C₂₇H₂₆Br₂O₅S²⁻(aq)",
+      "form": "aqueous",
+      "charge": -2,
+      "composition": {"C": 27, "H": 26, "Br": 2, "O": 5, "S": 1},
+      "absorptivity": {
+        "rgb": [18300.0, 13200.0, 753.0],
+        "unit": "L/(mol cm)",
+        "source": "chemlab_estimate",
+        "note": "ESTIMATE. Peak at 616 nm, its height from the absorbance that suppliers specify at pH 7.6; band shaped like the measured one of phenolphthalein"
+      },
+      "transition_range": {
+        "lower": 6.0,
+        "upper": 7.6,
+        "source": "wikipedia_indicators",
+        "note": "The pH from the first to the last change of color that the eye sees, from yellow to blue"
+      }
+    },
+    {
+      "id": "Mg(s)",
+      "name": "magnesium",
+      "formula": "Mg",
+      "display": "Mg(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Mg": 1},
+      "enthalpy_of_formation": {"value": 0, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 32.68, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 24.89, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 1.737,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 13.996 cm3/mol"
+      },
+      "color": [0.78, 0.78, 0.79],
+      "appearance": {"text": "silvery metal", "source": "noaa_cameo", "note": "CID 5462224"}
+    },
+    {
+      "id": "Al(s)",
+      "name": "aluminum",
+      "formula": "Al",
+      "display": "Al(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Al": 1},
+      "enthalpy_of_formation": {"value": 0, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 28.33, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 24.35, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.698,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 9.999 cm3/mol"
+      },
+      "color": [0.8, 0.81, 0.82],
+      "appearance": {"text": "silvery white metal", "source": "haz_map", "note": "CID 5359268"}
+    },
+    {
+      "id": "Zn(s)",
+      "name": "zinc",
+      "formula": "Zn",
+      "display": "Zn(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Zn": 1},
+      "enthalpy_of_formation": {"value": 0, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 41.63, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 25.4, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 7.136,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 9.162 cm3/mol"
+      },
+      "color": [0.62, 0.64, 0.67],
+      "appearance": {"text": "gray metal", "source": "noaa_cameo", "note": "CID 23994"}
+    },
+    {
+      "id": "Fe(s)",
+      "name": "iron",
+      "formula": "Fe",
+      "display": "Fe(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Fe": 1},
+      "enthalpy_of_formation": {"value": 0, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 27.28, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 25.1, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 7.874,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 7.092 cm3/mol"
+      },
+      "color": [0.45, 0.45, 0.46],
+      "appearance": {"text": "gray, shiny metal", "source": "noaa_cameo", "note": "CID 23925"}
+    },
+    {
+      "id": "Pb(s)",
+      "name": "lead",
+      "formula": "Pb",
+      "display": "Pb(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Pb": 1},
+      "enthalpy_of_formation": {"value": 0, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 64.81, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 26.44, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 11.34,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 18.267 cm3/mol"
+      },
+      "color": [0.44, 0.46, 0.5],
+      "appearance": {"text": "dull bluish gray metal", "source": "noaa_cameo", "note": "CID 5352425"}
+    },
+    {
+      "id": "Cu(s)",
+      "name": "copper",
+      "formula": "Cu",
+      "display": "Cu(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Cu": 1},
+      "enthalpy_of_formation": {"value": 0, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 33.15, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 24.43, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 8.934,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 7.113 cm3/mol"
+      },
+      "color": [0.78, 0.44, 0.28],
+      "appearance": {"text": "reddish, shiny metal", "source": "noaa_cameo", "note": "CID 23978"}
+    },
+    {
+      "id": "Ag(s)",
+      "name": "silver",
+      "formula": "Ag",
+      "display": "Ag(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ag": 1},
+      "enthalpy_of_formation": {"value": 0, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 42.55, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 25.35, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 10.5,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 10.272 cm3/mol"
+      },
+      "color": [0.82, 0.82, 0.82],
+      "appearance": {"text": "silvery metal", "source": "noaa_cameo", "note": "CID 23954"}
+    },
+    {
+      "id": "NaOH(s)",
+      "name": "sodium hydroxide",
+      "formula": "NaOH",
+      "display": "NaOH(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Na": 1, "O": 1, "H": 1},
+      "enthalpy_of_formation": {"value": -425.609, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 64.45, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 59.54, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 2.13, "unit": "g/cm3", "source": "doe_pac", "note": "CID 14798"},
+      "color": [0.96, 0.96, 0.95],
+      "appearance": {"text": "white pellets", "source": "noaa_cameo", "note": "CID 14798"},
+      "solubility": {
+        "value": 28.5,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "Between 109 g NaOH per 100 g water at 20 °C and 119 g at 30 °C. The solid under this solution is NaOH:H2O"
+      }
+    },
+    {
+      "id": "MgO(s)",
+      "name": "magnesium oxide",
+      "formula": "MgO",
+      "display": "MgO(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Mg": 1, "O": 1},
+      "enthalpy_of_formation": {"value": -601.701, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 26.94, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 37.15, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 3.583,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 11.25 cm3/mol"
+      },
+      "color": [0.97, 0.97, 0.96],
+      "appearance": {"text": "white powder", "source": "noaa_cameo", "note": "CID 14792"}
+    },
+    {
+      "id": "Mg(OH)2(s)",
+      "name": "magnesium hydroxide",
+      "formula": "Mg(OH)2",
+      "display": "Mg(OH)₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Mg": 1, "O": 2, "H": 2},
+      "enthalpy_of_formation": {"value": -924.538, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 63.18, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 77.03, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.368,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 24.63 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.94],
+      "appearance": {"text": "white solid", "source": "haz_map", "note": "CID 73981"}
+    },
+    {
+      "id": "Ca(OH)2(s)",
+      "name": "calcium hydroxide",
+      "formula": "Ca(OH)2",
+      "display": "Ca(OH)₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ca": 1, "O": 2, "H": 2},
+      "enthalpy_of_formation": {"value": -986.085, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 83.39, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 87.49, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.241,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 33.06 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.93],
+      "appearance": {"text": "white powder", "source": "noaa_cameo", "note": "CID 6093208"}
+    },
+    {
+      "id": "Ba(OH)2:8H2O(s)",
+      "name": "barium hydroxide octahydrate",
+      "formula": "Ba(OH)2:8H2O",
+      "display": "Ba(OH)₂·8H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ba": 1, "O": 10, "H": 18},
+      "enthalpy_of_formation": {"value": -3342.179, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 426.77, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {
+        "value": 369.6,
+        "unit": "J/(mol K)",
+        "source": "nasa_cr_61363",
+        "note": "0.28 cal/(g K), page 5-73"
+      },
+      "density": {"value": 2.18, "unit": "g/cm3", "source": "doe_pac", "note": "CID 17749109"},
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white crystals", "source": "haz_map", "note": "CID 6093286"},
+      "solubility": {
+        "value": 0.2731,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "4.68 g Ba(OH)2 per 100 g water"
+      }
+    },
+    {
+      "id": "Al(OH)3(s)",
+      "name": "aluminum hydroxide",
+      "formula": "Al(OH)3",
+      "display": "Al(OH)₃(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Al": 1, "O": 3, "H": 3},
+      "enthalpy_of_formation": {"value": -1276.12, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "heat_capacity": {
+        "value": 91.7,
+        "unit": "J/(mol K)",
+        "source": "usgs_b2131",
+        "note": "Of gibbsite, the crystalline form"
+      },
+      "density": {"value": 2.42, "unit": "g/cm3", "source": "doe_pac", "note": "CID 10176082"},
+      "color": [0.95, 0.95, 0.96],
+      "appearance": {"text": "white, bulky solid", "source": "haz_map", "note": "CID 10176082"}
+    },
+    {
+      "id": "Zn(OH)2(s)",
+      "name": "zinc hydroxide",
+      "formula": "Zn(OH)2",
+      "display": "Zn(OH)₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Zn": 1, "O": 2, "H": 2},
+      "enthalpy_of_formation": {"value": -643.248, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 81.59, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 72.38, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 3.089,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 9015545: 4 formula units in 213.743 cubic ångström"
+      },
+      "color": [0.95, 0.95, 0.96],
+      "appearance": {"text": "white solid", "source": "haz_map", "note": "CID 9812759"}
+    },
+    {
+      "id": "Fe(OH)2(s)",
+      "name": "iron(II) hydroxide",
+      "formula": "Fe(OH)2",
+      "display": "Fe(OH)₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Fe": 1, "O": 2, "H": 2},
+      "enthalpy_of_formation": {"value": -569.024, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 87.86, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 3.4, "unit": "g/cm3", "source": "doe_pac", "note": "CID 10129897"},
+      "color": [0.74, 0.83, 0.74],
+      "appearance": {"text": "pale green solid", "source": "haz_map", "note": "CID 10129897"}
+    },
+    {
+      "id": "Fe(OH)3(s)",
+      "name": "iron(III) hydroxide",
+      "formula": "Fe(OH)3",
+      "display": "Fe(OH)₃(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Fe": 1, "O": 3, "H": 3},
+      "enthalpy_of_formation": {"value": -822.993, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "density": {"value": 3.65, "unit": "g/cm3", "source": "doe_pac", "note": "CID 73964"},
+      "color": [0.55, 0.27, 0.11],
+      "appearance": {"text": "rust brown solid", "source": "handbook_mineralogy", "note": "ferrihydrite.pdf"}
+    },
+    {
+      "id": "CuO(s)",
+      "name": "copper(II) oxide",
+      "formula": "CuO",
+      "display": "CuO(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Cu": 1, "O": 1},
+      "enthalpy_of_formation": {"value": -157.318, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 42.63, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 42.3, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 6.509,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 12.22 cm3/mol"
+      },
+      "color": [0.1, 0.09, 0.09],
+      "appearance": {"text": "black powder", "source": "haz_map", "note": "CID 164827"}
+    },
+    {
+      "id": "Cu(OH)2(s)",
+      "name": "copper(II) hydroxide",
+      "formula": "Cu(OH)2",
+      "display": "Cu(OH)₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Cu": 1, "O": 2, "H": 2},
+      "enthalpy_of_formation": {"value": -449.78, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "density": {"value": 3.368, "unit": "g/cm3", "source": "doe_pac", "note": "CID 164826"},
+      "color": [0.37, 0.66, 0.8],
+      "appearance": {"text": "light blue, jelly-like solid", "source": "haz_map", "note": "CID 164826"}
+    },
+    {
+      "id": "Ag2O(s)",
+      "name": "silver oxide",
+      "formula": "Ag2O",
+      "display": "Ag₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ag": 2, "O": 1},
+      "enthalpy_of_formation": {"value": -31.045, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 121.34, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 65.86, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 7.27,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 4318188: 2 formula units in 105.865 cubic ångström"
+      },
+      "color": [0.2, 0.16, 0.15],
+      "appearance": {"text": "dark gray to black solid", "source": "atsdr_silver", "note": "Page 2"}
+    },
+    {
+      "id": "Pb(OH)2(s)",
+      "name": "lead(II) hydroxide",
+      "formula": "Pb(OH)2",
+      "display": "Pb(OH)₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Pb": 1, "O": 2, "H": 2},
+      "enthalpy_of_formation": {"value": -515.887, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "density": {
+        "value": 6.839,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 2012740: 3 formula units in 565.01 cubic ångström. No density of lead(II) hydroxide was found; this is the one of basic lead(II) carbonate, Pb3(CO3)2(OH)2"
+      },
+      "color": [0.95, 0.95, 0.94],
+      "appearance": {"text": "white solid", "source": "haz_map", "note": "CID 9859601"}
+    },
+    {
+      "id": "NaCl(s)",
+      "name": "sodium chloride",
+      "formula": "NaCl",
+      "display": "NaCl(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Na": 1, "Cl": 1},
+      "enthalpy_of_formation": {"value": -411.153, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 72.13, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 50.5, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.163,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 27.02 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white crystals", "source": "haz_map", "note": "CID 5234"},
+      "solubility": {
+        "value": 6.146,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "35.92 g NaCl per 100 g water"
+      }
+    },
+    {
+      "id": "KCl(s)",
+      "name": "potassium chloride",
+      "formula": "KCl",
+      "display": "KCl(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"K": 1, "Cl": 1},
+      "enthalpy_of_formation": {"value": -436.747, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 82.59, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 51.3, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 1.987,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 37.52 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white crystals", "source": "noaa_cameo", "note": "CID 4873"},
+      "solubility": {
+        "value": 4.762,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "35.5 g KCl per 100 g water"
+      }
+    },
+    {
+      "id": "NH4Cl(s)",
+      "name": "ammonium chloride",
+      "formula": "NH4Cl",
+      "display": "NH₄Cl(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"N": 1, "H": 4, "Cl": 1},
+      "enthalpy_of_formation": {"value": -314.428, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 94.56, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 84.1, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 1.526,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 35.06 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white crystals", "source": "noaa_cameo", "note": "CID 25517"},
+      "solubility": {
+        "value": 7.347,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "39.3 g NH4Cl per 100 g water"
+      }
+    },
+    {
+      "id": "CaCl2(s)",
+      "name": "calcium chloride",
+      "formula": "CaCl2",
+      "display": "CaCl₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ca": 1, "Cl": 2},
+      "enthalpy_of_formation": {"value": -795.797, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 104.6, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 72.59, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.187,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 50.75 cm3/mol"
+      },
+      "color": [0.94, 0.94, 0.92],
+      "appearance": {"text": "white granules", "source": "noaa_cameo", "note": "CID 5284359"},
+      "solubility": {
+        "value": 7.569,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "84.0 g CaCl2 per 100 g water. Cameron, Bell and Robinson 1907. The solid under this solution is CaCl2:6H2O"
+      }
+    },
+    {
+      "id": "BaCl2:2H2O(s)",
+      "name": "barium chloride dihydrate",
+      "formula": "BaCl2:2H2O",
+      "display": "BaCl₂·2H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ba": 1, "Cl": 2, "H": 4, "O": 2},
+      "enthalpy_of_formation": {"value": -1460.132, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 202.92, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 161.96, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 3.097, "unit": "g/cm3", "source": "noaa_cameo", "note": "CID 5284346"},
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white crystals", "source": "noaa_cameo", "note": "CID 5284346"},
+      "solubility": {
+        "value": 1.777,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "37 g BaCl2 per 100 g water"
+      }
+    },
+    {
+      "id": "FeCl3:6H2O(s)",
+      "name": "iron(III) chloride hexahydrate",
+      "formula": "FeCl3:6H2O",
+      "display": "FeCl₃·6H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Fe": 1, "Cl": 3, "H": 12, "O": 6},
+      "enthalpy_of_formation": {"value": -2223.796, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "density": {"value": 1.82, "unit": "g/cm3", "source": "doe_pac", "note": "CID 6093258"},
+      "color": [0.8, 0.52, 0.16],
+      "appearance": {"text": "brownish yellow to orange crystals", "source": "haz_map", "note": "CID 6093258"},
+      "solubility": {
+        "value": 6.124,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "Between 91.85 g FeCl3 per 100 g water at 20 °C and 106.8 g at 30 °C"
+      }
+    },
+    {
+      "id": "KI(s)",
+      "name": "potassium iodide",
+      "formula": "KI",
+      "display": "KI(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"K": 1, "I": 1},
+      "enthalpy_of_formation": {"value": -327.9, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 106.32, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 52.93, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 3.13, "unit": "g/cm3", "source": "doe_pac", "note": "CID 4875"},
+      "color": [0.95, 0.95, 0.94],
+      "appearance": {"text": "white crystals", "source": "noaa_cameo", "note": "CID 4875"},
+      "solubility": {
+        "value": 8.916,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "148 g KI per 100 g water"
+      }
+    },
+    {
+      "id": "AgCl(s)",
+      "name": "silver chloride",
+      "formula": "AgCl",
+      "display": "AgCl(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ag": 1, "Cl": 1},
+      "enthalpy_of_formation": {"value": -127.068, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 96.23, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 50.79, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 5.57, "unit": "g/cm3", "source": "usgs_b2131", "note": "Molar volume 25.73 cm3/mol"},
+      "color": [0.93, 0.93, 0.95],
+      "appearance": {"text": "white solid that darkens in light", "source": "haz_map", "note": "CID 24561"}
+    },
+    {
+      "id": "AgI(s)",
+      "name": "silver iodide",
+      "formula": "AgI",
+      "display": "AgI(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ag": 1, "I": 1},
+      "enthalpy_of_formation": {"value": -61.84, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 115.48, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 56.82, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 5.685,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 41.30 cm3/mol"
+      },
+      "color": [0.93, 0.91, 0.62],
+      "appearance": {"text": "light yellow solid", "source": "haz_map", "note": "CID 24563"}
+    },
+    {
+      "id": "PbCl2(s)",
+      "name": "lead(II) chloride",
+      "formula": "PbCl2",
+      "display": "PbCl₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Pb": 1, "Cl": 2},
+      "enthalpy_of_formation": {"value": -359.406, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 135.98, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {
+        "value": 73.2,
+        "unit": "J/(mol K)",
+        "source": "usgs_b2131",
+        "note": "Cotunnite, 122.9 - 858.5 / T^0.5"
+      },
+      "density": {
+        "value": 5.906,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 47.09 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white crystals", "source": "noaa_cameo", "note": "CID 24459"}
+    },
+    {
+      "id": "PbI2(s)",
+      "name": "lead(II) iodide",
+      "formula": "PbI2",
+      "display": "PbI₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Pb": 1, "I": 2},
+      "enthalpy_of_formation": {"value": -175.477, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 174.85, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 77.36, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 6.16, "unit": "g/cm3", "source": "doe_pac", "note": "CID 24931"},
+      "color": [0.97, 0.82, 0.08],
+      "appearance": {"text": "bright yellow crystals", "source": "haz_map", "note": "CID 24931"}
+    },
+    {
+      "id": "CuCl(s)",
+      "name": "copper(I) chloride",
+      "formula": "CuCl",
+      "display": "CuCl(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Cu": 1, "Cl": 1},
+      "enthalpy_of_formation": {"value": -137.235, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 86.19, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 48.53, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 4.139,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 23.92 cm3/mol"
+      },
+      "color": [0.93, 0.94, 0.91],
+      "appearance": {"text": "white solid", "source": "haz_map", "note": "CID 62652"}
+    },
+    {
+      "id": "CuI(s)",
+      "name": "copper(I) iodide",
+      "formula": "CuI",
+      "display": "CuI(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Cu": 1, "I": 1},
+      "enthalpy_of_formation": {"value": -67.781, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 96.65, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 54.06, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 5.711,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 33.35 cm3/mol"
+      },
+      "color": [0.9, 0.86, 0.78],
+      "appearance": {"text": "white to brownish yellow solid", "source": "haz_map", "note": "CID 6432705"}
+    },
+    {
+      "id": "I2(s)",
+      "name": "iodine",
+      "formula": "I2",
+      "display": "I₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"I": 2},
+      "enthalpy_of_formation": {"value": 0, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 116.14, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 54.44, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 4.949,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 51.29 cm3/mol"
+      },
+      "color": [0.17, 0.13, 0.2],
+      "appearance": {
+        "text": "violet black crystals with a metallic shine",
+        "source": "noaa_cameo",
+        "note": "CID 807"
+      }
+    },
+    {
+      "id": "Cu2(OH)3Cl(s)",
+      "name": "basic copper(II) chloride",
+      "formula": "Cu2(OH)3Cl",
+      "display": "Cu₂(OH)₃Cl(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Cu": 2, "O": 3, "H": 3, "Cl": 1},
+      "density": {
+        "value": 3.757,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 9007718: 4 formula units in 377.531 cubic ångström"
+      },
+      "color": [0.25, 0.62, 0.48],
+      "appearance": {"text": "green to blue-green solid", "source": "haz_map", "note": "CID 11969527"}
+    },
+    {
+      "id": "Zn5(OH)8Cl2(s)",
+      "name": "basic zinc chloride",
+      "formula": "Zn5(OH)8Cl2",
+      "display": "Zn₅(OH)₈Cl₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Zn": 5, "O": 8, "H": 8, "Cl": 2},
+      "density": {
+        "value": 3.292,
+        "unit": "g/cm3",
+        "source": "handbook_mineralogy",
+        "note": "Measured, simonkolleite.pdf. Of the mineral simonkolleite, which has one more water"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {
+        "text": "white solid, colorless as crystals",
+        "source": "handbook_mineralogy",
+        "note": "simonkolleite.pdf"
+      }
+    },
+    {
+      "id": "PbOHCl(s)",
+      "name": "basic lead(II) chloride",
+      "formula": "PbOHCl",
+      "display": "PbOHCl(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Pb": 1, "O": 1, "H": 1, "Cl": 1},
+      "density": {
+        "value": 6.22,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 9008250: 4 formula units in 277.27 cubic ångström"
+      }
+    },
+    {
+      "id": "AgNO3(s)",
+      "name": "silver nitrate",
+      "formula": "AgNO3",
+      "display": "AgNO₃(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ag": 1, "N": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -124.39, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 140.92, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 93.05, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 4.35, "unit": "g/cm3", "source": "noaa_cameo", "note": "CID 24470"},
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "colorless or white crystals", "source": "noaa_cameo", "note": "CID 24470"},
+      "solubility": {
+        "value": 15.13,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "257 g AgNO3 per 100 g water"
+      }
+    },
+    {
+      "id": "Pb(NO3)2(s)",
+      "name": "lead(II) nitrate",
+      "formula": "Pb(NO3)2",
+      "display": "Pb(NO₃)₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Pb": 1, "N": 2, "O": 6},
+      "enthalpy_of_formation": {"value": -451.872, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "density": {"value": 4.53, "unit": "g/cm3", "source": "noaa_cameo", "note": "CID 24924"},
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white crystals", "source": "noaa_cameo", "note": "CID 24924"},
+      "solubility": {
+        "value": 1.83,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "60.6 g Pb(NO3)2 per 100 g water. Kremers. Mulder found 56.4 g"
+      }
+    },
+    {
+      "id": "NaNO3(s)",
+      "name": "sodium nitrate",
+      "formula": "NaNO3",
+      "display": "NaNO₃(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Na": 1, "N": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -467.855, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 116.52, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 92.88, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 2.26, "unit": "g/cm3", "source": "usgs_b2131", "note": "Molar volume 37.60 cm3/mol"},
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white crystals", "source": "noaa_cameo", "note": "CID 24268"},
+      "solubility": {
+        "value": 10.69,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "47.6 g NaNO3 per 100 g of saturated solution"
+      }
+    },
+    {
+      "id": "KNO3(s)",
+      "name": "potassium nitrate",
+      "formula": "KNO3",
+      "display": "KNO₃(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"K": 1, "N": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -494.632, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 133.05, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 96.4, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.105,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 48.04 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.94],
+      "appearance": {"text": "white crystals", "source": "noaa_cameo", "note": "CID 24434"},
+      "solubility": {
+        "value": 3.803,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "38.448 g KNO3 per 100 g water. Armstrong and Eyre 1910"
+      }
+    },
+    {
+      "id": "Ba(NO3)2(s)",
+      "name": "barium nitrate",
+      "formula": "Ba(NO3)2",
+      "display": "Ba(NO₃)₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ba": 1, "N": 2, "O": 6},
+      "enthalpy_of_formation": {"value": -992.068, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 213.8, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 151.38, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 3.243,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 80.58 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white crystals", "source": "noaa_cameo", "note": "CID 24798"},
+      "solubility": {
+        "value": 0.398,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "10.4 g Ba(NO3)2 per 100 g water"
+      }
+    },
+    {
+      "id": "Na2SO4(s)",
+      "name": "sodium sulfate",
+      "formula": "Na2SO4",
+      "display": "Na₂SO₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Na": 2, "S": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -1387.08, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 149.58, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 128.2, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.663,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 53.33 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white powder", "source": "haz_map", "note": "CID 24436"}
+    },
+    {
+      "id": "Na2SO4:10H2O(s)",
+      "name": "sodium sulfate decahydrate",
+      "formula": "Na2SO4:10H2O",
+      "display": "Na₂SO₄·10H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Na": 2, "S": 1, "O": 14, "H": 20},
+      "enthalpy_of_formation": {"value": -4327.26, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 592.04, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 1.466,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 219.80 cm3/mol"
+      },
+      "solubility": {
+        "value": 1.971,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "28.0 g Na2SO4 per 100 g water"
+      }
+    },
+    {
+      "id": "K2SO4(s)",
+      "name": "potassium sulfate",
+      "formula": "K2SO4",
+      "display": "K₂SO₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"K": 2, "S": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -1437.79, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 175.56, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 131.46, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 2.66, "unit": "g/cm3", "source": "usgs_b2131", "note": "Molar volume 65.50 cm3/mol"},
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white crystals", "source": "haz_map", "note": "CID 24507"},
+      "solubility": {
+        "value": 0.691,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "12.04 g K2SO4 per 100 g water"
+      }
+    },
+    {
+      "id": "(NH4)2SO4(s)",
+      "name": "ammonium sulfate",
+      "formula": "(NH4)2SO4",
+      "display": "(NH₄)₂SO₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"N": 2, "H": 8, "S": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -1180.85, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 220.08, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 187.49, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 1.769,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 74.68 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white crystals", "source": "noaa_cameo", "note": "CID 6097028"},
+      "solubility": {
+        "value": 5.805,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "76.7 g (NH4)2SO4 per 100 g water"
+      }
+    },
+    {
+      "id": "MgSO4:7H2O(s)",
+      "name": "magnesium sulfate heptahydrate",
+      "formula": "MgSO4:7H2O",
+      "display": "MgSO₄·7H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Mg": 1, "S": 1, "O": 11, "H": 14},
+      "enthalpy_of_formation": {"value": -3388.705, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 372.38, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {
+        "value": 386.4,
+        "unit": "J/(mol K)",
+        "source": "grevel_2012",
+        "note": "Epsomite, 218.7748 + 0.7465 T - 4883464 / T^2"
+      },
+      "density": {
+        "value": 1.679,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 146.80 cm3/mol"
+      },
+      "solubility": {
+        "value": 3.042,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "26.8 g MgSO4 per 100 g of saturated solution"
+      }
+    },
+    {
+      "id": "CaSO4:2H2O(s)",
+      "name": "calcium sulfate dihydrate",
+      "formula": "CaSO4:2H2O",
+      "display": "CaSO₄·2H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ca": 1, "S": 1, "O": 6, "H": 4},
+      "enthalpy_of_formation": {"value": -2022.629, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 194.14, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 186.02, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.305,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 74.69 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.93],
+      "appearance": {"text": "white solid", "source": "haz_map", "note": "CID 24928"}
+    },
+    {
+      "id": "BaSO4(s)",
+      "name": "barium sulfate",
+      "formula": "BaSO4",
+      "display": "BaSO₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ba": 1, "S": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -1473.186, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 132.21, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 101.75, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 4.48, "unit": "g/cm3", "source": "usgs_b2131", "note": "Molar volume 52.10 cm3/mol"},
+      "color": [0.96, 0.96, 0.95],
+      "appearance": {"text": "white powder", "source": "noaa_cameo", "note": "CID 24414"}
+    },
+    {
+      "id": "ZnSO4:7H2O(s)",
+      "name": "zinc sulfate heptahydrate",
+      "formula": "ZnSO4:7H2O",
+      "display": "ZnSO₄·7H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Zn": 1, "S": 1, "O": 11, "H": 14},
+      "enthalpy_of_formation": {"value": -3077.75, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 388.69, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 383.42, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 1.972,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 145.80 cm3/mol"
+      },
+      "solubility": {
+        "value": 3.587,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "57.90 g ZnSO4 per 100 g water"
+      }
+    },
+    {
+      "id": "FeSO4:7H2O(s)",
+      "name": "iron(II) sulfate heptahydrate",
+      "formula": "FeSO4:7H2O",
+      "display": "FeSO₄·7H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Fe": 1, "S": 1, "O": 11, "H": 14},
+      "enthalpy_of_formation": {"value": -3014.572, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 409.2, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 394.47, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 1.898,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 146.50 cm3/mol"
+      },
+      "color": [0.56, 0.78, 0.7],
+      "appearance": {"text": "blue-green crystals", "source": "haz_map", "note": "CID 62662"},
+      "solubility": {
+        "value": 1.949,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "29.60 g FeSO4 per 100 g water"
+      }
+    },
+    {
+      "id": "CuSO4:5H2O(s)",
+      "name": "copper(II) sulfate pentahydrate",
+      "formula": "CuSO4:5H2O",
+      "display": "CuSO₄·5H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Cu": 1, "S": 1, "O": 9, "H": 10},
+      "enthalpy_of_formation": {"value": -2279.652, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 300.41, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 280.33, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.291,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 108.97 cm3/mol"
+      },
+      "color": [0.1, 0.38, 0.78],
+      "appearance": {"text": "blue crystals", "source": "noaa_cameo", "note": "CID 24463"},
+      "solubility": {
+        "value": 1.422,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "22.7 g CuSO4 per 100 g water"
+      }
+    },
+    {
+      "id": "Ag2SO4(s)",
+      "name": "silver sulfate",
+      "formula": "Ag2SO4",
+      "display": "Ag₂SO₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ag": 2, "S": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -715.882, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 200.41, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 131.38, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 5.45, "unit": "g/cm3", "source": "noaa_cameo", "note": "CID 159865"},
+      "color": [0.92, 0.92, 0.92],
+      "appearance": {"text": "white to gray crystals", "source": "noaa_cameo", "note": "CID 159865"}
+    },
+    {
+      "id": "PbSO4(s)",
+      "name": "lead(II) sulfate",
+      "formula": "PbSO4",
+      "display": "PbSO₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Pb": 1, "S": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -919.936, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 148.57, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 103.21, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 6.324,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 47.95 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white crystals", "source": "noaa_cameo", "note": "CID 24008"}
+    },
+    {
+      "id": "KAl(SO4)2:12H2O(s)",
+      "name": "potassium alum",
+      "formula": "KAl(SO4)2:12H2O",
+      "display": "KAl(SO₄)₂·12H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"K": 1, "Al": 1, "S": 2, "O": 20, "H": 24},
+      "enthalpy_of_formation": {"value": -6061.779, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 687.43, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 651.03, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 1.757, "unit": "g/cm3", "source": "doe_pac", "note": "CID 62667"},
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "colorless or white crystals", "source": "haz_map", "note": "CID 62667"},
+      "solubility": {
+        "value": 0.28,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "7.23 g KAl(SO4)2 per 100 g water"
+      }
+    },
+    {
+      "id": "Cu4(OH)6SO4(s)",
+      "name": "basic copper(II) sulfate",
+      "formula": "Cu4(OH)6SO4",
+      "display": "Cu₄(OH)₆SO₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Cu": 4, "O": 10, "H": 6, "S": 1},
+      "density": {
+        "value": 3.981,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 113.60 cm3/mol"
+      },
+      "color": [0.27, 0.65, 0.42],
+      "appearance": {"text": "green solid", "source": "handbook_mineralogy", "note": "brochantite.pdf"}
+    },
+    {
+      "id": "Zn4(OH)6SO4(s)",
+      "name": "basic zinc sulfate",
+      "formula": "Zn4(OH)6SO4",
+      "display": "Zn₄(OH)₆SO₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Zn": 4, "O": 10, "H": 6, "S": 1},
+      "density": {
+        "value": 2.77,
+        "unit": "g/cm3",
+        "source": "handbook_mineralogy",
+        "note": "Measured, namuwite.pdf. Of the mineral namuwite, which has some copper in place of zinc and four more waters"
+      }
+    },
+    {
+      "id": "Na2CO3(s)",
+      "name": "sodium carbonate",
+      "formula": "Na2CO3",
+      "display": "Na₂CO₃(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Na": 2, "C": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -1130.684, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 134.98, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 112.3, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.548,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 41.60 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white powder", "source": "ilo_icsc", "note": "CID 10340"}
+    },
+    {
+      "id": "Na2CO3:10H2O(s)",
+      "name": "sodium carbonate decahydrate",
+      "formula": "Na2CO3:10H2O",
+      "display": "Na₂CO₃·10H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Na": 2, "C": 1, "O": 13, "H": 20},
+      "enthalpy_of_formation": {"value": -4081.325, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 564, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 550.32, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 1.46,
+        "unit": "g/cm3",
+        "source": "phreeqc_core10",
+        "note": "Molar volume 195.99 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.96],
+      "appearance": {"text": "colorless crystals", "source": "haz_map", "note": "CID 151402"},
+      "solubility": {
+        "value": 2.67,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "28.3 g Na2CO3 per 100 g water. De Paepe 1911"
+      }
+    },
+    {
+      "id": "NaHCO3(s)",
+      "name": "sodium hydrogen carbonate",
+      "formula": "NaHCO3",
+      "display": "NaHCO₃(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Na": 1, "H": 1, "C": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -950.814, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 101.67, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 87.61, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.206,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 38.08 cm3/mol"
+      },
+      "color": [0.96, 0.96, 0.96],
+      "appearance": {"text": "white powder", "source": "noaa_cameo", "note": "CID 516892"},
+      "solubility": {
+        "value": 1.202,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "10.1 g NaHCO3 per 100 g water. De Paepe 1911"
+      }
+    },
+    {
+      "id": "MgCO3:3H2O(s)",
+      "name": "magnesium carbonate trihydrate",
+      "formula": "MgCO3:3H2O",
+      "display": "MgCO₃·3H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Mg": 1, "C": 1, "O": 6, "H": 6},
+      "enthalpy_of_formation": {"value": -1977.3, "unit": "kJ/mol", "source": "usgs_b2131", "note": "Page 25"},
+      "entropy": {"value": 195.6, "unit": "J/(mol K)", "source": "usgs_b2131", "note": "Page 25"},
+      "density": {
+        "value": 1.833,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 75.47 cm3/mol"
+      }
+    },
+    {
+      "id": "CaCO3(s)",
+      "name": "calcium carbonate",
+      "formula": "CaCO3",
+      "display": "CaCO₃(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ca": 1, "C": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -1206.917, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 92.88, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 81.88, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 2.71, "unit": "g/cm3", "source": "usgs_b2131", "note": "Molar volume 36.93 cm3/mol"},
+      "color": [0.96, 0.96, 0.95],
+      "appearance": {"text": "white powder", "source": "noaa_cameo", "note": "CID 10112"}
+    },
+    {
+      "id": "BaCO3(s)",
+      "name": "barium carbonate",
+      "formula": "BaCO3",
+      "display": "BaCO₃(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ba": 1, "C": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -1216.289, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 112.13, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 85.35, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 4.308,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 45.81 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white powder", "source": "noaa_cameo", "note": "CID 10563"}
+    },
+    {
+      "id": "ZnCO3(s)",
+      "name": "zinc carbonate",
+      "formula": "ZnCO3",
+      "display": "ZnCO₃(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Zn": 1, "C": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -812.784, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 82.42, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 79.71, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 4.435,
+        "unit": "g/cm3",
+        "source": "phreeqc_core10",
+        "note": "Molar volume 28.275 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white powder", "source": "noaa_cameo", "note": "CID 19005"}
+    },
+    {
+      "id": "FeCO3(s)",
+      "name": "iron(II) carbonate",
+      "formula": "FeCO3",
+      "display": "FeCO₃(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Fe": 1, "C": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -755.9, "unit": "kJ/mol", "source": "usgs_b2131", "note": "Page 25"},
+      "entropy": {"value": 95.5, "unit": "J/(mol K)", "source": "usgs_b2131", "note": "Page 25"},
+      "heat_capacity": {
+        "value": 82.3,
+        "unit": "J/(mol K)",
+        "source": "usgs_b2131",
+        "note": "Siderite, page 55, 257.4 - 0.0462 T + 1523000 / T^2 - 3082 / T^0.5"
+      },
+      "density": {
+        "value": 3.943,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 29.38 cm3/mol"
+      },
+      "color": [0.88, 0.87, 0.83],
+      "appearance": {"text": "white to gray solid", "source": "haz_map", "note": "CID 11248"}
+    },
+    {
+      "id": "Ag2CO3(s)",
+      "name": "silver carbonate",
+      "formula": "Ag2CO3",
+      "display": "Ag₂CO₃(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ag": 2, "C": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -505.846, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 167.36, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 112.26, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 6.077, "unit": "g/cm3", "source": "doe_pac", "note": "CID 92796"},
+      "color": [0.87, 0.83, 0.56],
+      "appearance": {"text": "light yellow solid that darkens in light", "source": "haz_map", "note": "CID 92796"}
+    },
+    {
+      "id": "PbCO3(s)",
+      "name": "lead(II) carbonate",
+      "formula": "PbCO3",
+      "display": "PbCO₃(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Pb": 1, "C": 1, "O": 3},
+      "enthalpy_of_formation": {"value": -699.146, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 130.96, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 87.4, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 6.583,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 40.59 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "colorless crystals, white as a powder", "source": "ilo_icsc", "note": "CID 11727"}
+    },
+    {
+      "id": "Pb3(CO3)2(OH)2(s)",
+      "name": "basic lead(II) carbonate",
+      "formula": "Pb3(CO3)2(OH)2",
+      "display": "Pb₃(CO₃)₂(OH)₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Pb": 3, "C": 2, "O": 8, "H": 2},
+      "density": {
+        "value": 6.839,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 2012740: 3 formula units in 565.01 cubic ångström"
+      },
+      "color": [0.96, 0.96, 0.95],
+      "appearance": {"text": "white solid", "source": "haz_map", "note": "CID 14834"}
+    },
+    {
+      "id": "Cu2CO3(OH)2(s)",
+      "name": "basic copper(II) carbonate",
+      "formula": "Cu2CO3(OH)2",
+      "display": "Cu₂CO₃(OH)₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Cu": 2, "C": 1, "O": 5, "H": 2},
+      "entropy": {"value": 166.3, "unit": "J/(mol K)", "source": "usgs_b2131", "note": "Page 25"},
+      "density": {
+        "value": 4.031,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 54.86 cm3/mol"
+      },
+      "color": [0.24, 0.6, 0.47],
+      "appearance": {"text": "green to blue-green solid", "source": "haz_map", "note": "CID 25503"}
+    },
+    {
+      "id": "KH2PO4(s)",
+      "name": "potassium dihydrogen phosphate",
+      "formula": "KH2PO4",
+      "display": "KH₂PO₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"K": 1, "H": 2, "P": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -1568.331, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 134.85, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 116.57, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 2.34, "unit": "g/cm3", "source": "ilo_icsc", "note": "CID 516951"},
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "colorless crystals or white powder", "source": "ilo_icsc", "note": "CID 516951"},
+      "solubility": {
+        "value": 1.78,
+        "unit": "mol/kg",
+        "source": "nbs_tn270",
+        "note": "Saturated at 31.18 mol of water per mol, page 8-65"
+      }
+    },
+    {
+      "id": "Na2HPO4(s)",
+      "name": "disodium hydrogen phosphate",
+      "formula": "Na2HPO4",
+      "display": "Na₂HPO₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Na": 2, "H": 1, "P": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -1748.075, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 150.5, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 135.31, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.575,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 9012339: 2 formula units in 183.061 cubic ångström"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white powder", "source": "noaa_cameo", "note": "CID 24203"}
+    },
+    {
+      "id": "Na2HPO4:12H2O(s)",
+      "name": "disodium hydrogen phosphate dodecahydrate",
+      "formula": "Na2HPO4:12H2O",
+      "display": "Na₂HPO₄·12H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Na": 2, "H": 25, "P": 1, "O": 16},
+      "enthalpy_of_formation": {"value": -5297.781, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 633.83, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {
+        "value": 605.4,
+        "unit": "J/(mol K)",
+        "source": "nasa_cr_61363",
+        "note": "0.404 cal/(g K) at 0 °C, page 5-69"
+      },
+      "density": {
+        "value": 1.54,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 2106273: 4 formula units in 1545.04 cubic ångström"
+      },
+      "solubility": {
+        "value": 0.8453,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "12 g Na2HPO4 per 100 g water"
+      }
+    },
+    {
+      "id": "MgHPO4:3H2O(s)",
+      "name": "magnesium hydrogen phosphate trihydrate",
+      "formula": "MgHPO4:3H2O",
+      "display": "MgHPO₄·3H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Mg": 1, "H": 7, "P": 1, "O": 7},
+      "density": {
+        "value": 2.122,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 9007632: 8 formula units in 1091.11 cubic ångström"
+      }
+    },
+    {
+      "id": "Mg3(PO4)2:8H2O(s)",
+      "name": "magnesium phosphate octahydrate",
+      "formula": "Mg3(PO4)2:8H2O",
+      "display": "Mg₃(PO₄)₂·8H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Mg": 3, "P": 2, "O": 16, "H": 16},
+      "density": {
+        "value": 2.195,
+        "unit": "g/cm3",
+        "source": "handbook_mineralogy",
+        "note": "Measured, bobierrite.pdf"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white solid", "source": "handbook_mineralogy", "note": "bobierrite.pdf"}
+    },
+    {
+      "id": "MgNH4PO4:6H2O(s)",
+      "name": "magnesium ammonium phosphate hexahydrate",
+      "formula": "MgNH4PO4:6H2O",
+      "display": "MgNH₄PO₄·6H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Mg": 1, "N": 1, "H": 16, "P": 1, "O": 10},
+      "enthalpy_of_formation": {"value": -3681.92, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "density": {
+        "value": 1.701,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 9007674: 2 formula units in 479.206 cubic ångström"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white solid", "source": "haz_map", "note": "CID 178727"}
+    },
+    {
+      "id": "CaHPO4:2H2O(s)",
+      "name": "calcium hydrogen phosphate dihydrate",
+      "formula": "CaHPO4:2H2O",
+      "display": "CaHPO₄·2H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ca": 1, "H": 5, "P": 1, "O": 6},
+      "enthalpy_of_formation": {"value": -2403.582, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 189.45, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 197.07, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.296,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 1533075: 4 formula units in 497.74 cubic ångström"
+      }
+    },
+    {
+      "id": "Ca3(PO4)2(s)",
+      "name": "calcium phosphate",
+      "formula": "Ca3(PO4)2",
+      "display": "Ca₃(PO₄)₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ca": 3, "P": 2, "O": 8},
+      "enthalpy_of_formation": {"value": -4120.822, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 235.98, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 227.82, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 3.177,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 97.62 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.94],
+      "appearance": {"text": "white solid", "source": "noaa_cameo", "note": "CID 24456"}
+    },
+    {
+      "id": "Ca5(PO4)3OH(s)",
+      "name": "hydroxyapatite",
+      "formula": "Ca5(PO4)3OH",
+      "display": "Ca₅(PO₄)₃OH(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ca": 5, "P": 3, "O": 13, "H": 1},
+      "enthalpy_of_formation": {"value": -6738.332, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 390.365, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 384.93, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 3.147,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 159.60 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.94],
+      "appearance": {"text": "white solid", "source": "haz_map", "note": "CID 14781"}
+    },
+    {
+      "id": "BaHPO4(s)",
+      "name": "barium hydrogen phosphate",
+      "formula": "BaHPO4",
+      "display": "BaHPO₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ba": 1, "H": 1, "P": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -1814.601, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "density": {"value": 4.16, "unit": "g/cm3", "source": "doe_pac", "note": "CID 6096957"}
+    },
+    {
+      "id": "AlPO4:2H2O(s)",
+      "name": "aluminum phosphate dihydrate",
+      "formula": "AlPO4:2H2O",
+      "display": "AlPO₄·2H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Al": 1, "P": 1, "O": 6, "H": 4},
+      "density": {
+        "value": 2.55,
+        "unit": "g/cm3",
+        "source": "phreeqc_kinec",
+        "note": "Molar volume 61.953 cm3/mol"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white solid", "source": "haz_map", "note": "CID 64655"}
+    },
+    {
+      "id": "FePO4:2H2O(s)",
+      "name": "iron(III) phosphate dihydrate",
+      "formula": "FePO4:2H2O",
+      "display": "FePO₄·2H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Fe": 1, "P": 1, "O": 6, "H": 4},
+      "enthalpy_of_formation": {"value": -1888.239, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 171.25, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 180.54, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 2.897,
+        "unit": "g/cm3",
+        "source": "usgs_b2131",
+        "note": "Molar volume 64.50 cm3/mol"
+      },
+      "color": [0.92, 0.89, 0.84],
+      "appearance": {"text": "white to light pink solid", "source": "haz_map", "note": "CID 24861"}
+    },
+    {
+      "id": "Fe3(PO4)2:8H2O(s)",
+      "name": "iron(II) phosphate octahydrate",
+      "formula": "Fe3(PO4)2:8H2O",
+      "display": "Fe₃(PO₄)₂·8H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Fe": 3, "P": 2, "O": 16, "H": 16},
+      "density": {
+        "value": 2.687,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 9012898: 2 formula units in 619.982 cubic ångström"
+      },
+      "color": [0.62, 0.69, 0.76],
+      "appearance": {"text": "grayish blue solid", "source": "haz_map", "note": "CID 9863567"}
+    },
+    {
+      "id": "Zn3(PO4)2:4H2O(s)",
+      "name": "zinc phosphate tetrahydrate",
+      "formula": "Zn3(PO4)2:4H2O",
+      "display": "Zn₃(PO₄)₂·4H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Zn": 3, "P": 2, "O": 12, "H": 8},
+      "density": {
+        "value": 3.097,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 9011154: 4 formula units in 982.423 cubic ångström"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white solid", "source": "haz_map", "note": "CID 24519"}
+    },
+    {
+      "id": "Cu3(PO4)2(s)",
+      "name": "copper(II) phosphate",
+      "formula": "Cu3(PO4)2",
+      "display": "Cu₃(PO₄)₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Cu": 3, "P": 2, "O": 8},
+      "density": {
+        "value": 4.492,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 1200002: 1 formula units in 140.7 cubic ångström"
+      },
+      "color": [0.42, 0.74, 0.76],
+      "appearance": {"text": "light blue to bluish green solid", "source": "haz_map", "note": "CID 86469"}
+    },
+    {
+      "id": "Ag3PO4(s)",
+      "name": "silver phosphate",
+      "formula": "Ag3PO4",
+      "display": "Ag₃PO₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Ag": 3, "P": 1, "O": 4},
+      "density": {
+        "value": 6.423,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 2106404: 2 formula units in 216.432 cubic ångström"
+      },
+      "color": [0.92, 0.82, 0.25],
+      "appearance": {"text": "yellow solid", "source": "haz_map", "note": "CID 159913"}
+    },
+    {
+      "id": "Pb3(PO4)2(s)",
+      "name": "lead(II) phosphate",
+      "formula": "Pb3(PO4)2",
+      "display": "Pb₃(PO₄)₂(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Pb": 3, "P": 2, "O": 8},
+      "entropy": {"value": 353.13, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 256.27, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 7.459,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 2102242: 4 formula units in 722.66 cubic ångström"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white powder", "source": "noaa_cameo", "note": "CID 24009"}
+    },
+    {
+      "id": "PbHPO4(s)",
+      "name": "lead(II) hydrogen phosphate",
+      "formula": "PbHPO4",
+      "display": "PbHPO₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Pb": 1, "H": 1, "P": 1, "O": 4},
+      "density": {
+        "value": 5.643,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 1539964: 2 formula units in 178.443 cubic ångström"
+      }
+    },
+    {
+      "id": "Pb5(PO4)3Cl(s)",
+      "name": "lead(II) chloride phosphate",
+      "formula": "Pb5(PO4)3Cl",
+      "display": "Pb₅(PO₄)₃Cl(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Pb": 5, "P": 3, "O": 12, "Cl": 1},
+      "density": {
+        "value": 7.109,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 9004201: 2 formula units in 633.623 cubic ångström"
+      }
+    },
+    {
+      "id": "Pb5(PO4)3OH(s)",
+      "name": "lead(II) hydroxide phosphate",
+      "formula": "Pb5(PO4)3OH",
+      "display": "Pb₅(PO₄)₃OH(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"Pb": 5, "P": 3, "O": 13, "H": 1},
+      "density": {
+        "value": 7.101,
+        "unit": "g/cm3",
+        "source": "phreeqc_kinec",
+        "note": "Molar volume 188.4 cm3/mol"
+      }
+    },
+    {
+      "id": "KC8H5O4(s)",
+      "name": "potassium hydrogen phthalate",
+      "formula": "KC8H5O4",
+      "display": "KC₈H₅O₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"K": 1, "C": 8, "H": 5, "O": 4},
+      "heat_capacity": {"value": 211.5, "unit": "J/(mol K)", "source": "thermoml", "note": "DOI 10.1021/je900759f"},
+      "density": {
+        "value": 1.631,
+        "unit": "g/cm3",
+        "source": "cod",
+        "note": "Entry 1511783: 4 formula units in 831.47 cubic ångström"
+      },
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "colorless or white crystals", "source": "haz_map", "note": "CID 23676735"},
+      "solubility": {
+        "value": 0.3917,
+        "unit": "mol/kg",
+        "source": "wikipedia_khp",
+        "note": "80 g per litre, taken as per kg of water. At 20 °C. No open measurement at 25 °C was found"
+      }
+    },
+    {
+      "id": "C8H6O4(s)",
+      "name": "phthalic acid",
+      "formula": "C8H6O4",
+      "display": "C₈H₆O₄(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"C": 8, "H": 6, "O": 4},
+      "density": {"value": 1.593, "unit": "g/cm3", "source": "noaa_cameo", "note": "CID 1017"},
+      "color": [0.95, 0.95, 0.95],
+      "appearance": {"text": "white crystals", "source": "noaa_cameo", "note": "CID 1017"},
+      "solubility": {
+        "value": 0.04192,
+        "unit": "mol/kg",
+        "source": "pubchem_hsdb",
+        "note": "6.965 g per litre, taken as per kg of water. CID 1017"
+      }
+    },
+    {
+      "id": "CH3COONa:3H2O(s)",
+      "name": "sodium acetate trihydrate",
+      "formula": "CH3COONa:3H2O",
+      "display": "CH₃COONa·3H₂O(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"C": 2, "H": 9, "O": 5, "Na": 1},
+      "enthalpy_of_formation": {"value": -1603.309, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 242.67, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 1.528, "unit": "g/cm3", "source": "doe_pac", "note": "CID 23665404"},
+      "color": [0.95, 0.95, 0.96],
+      "appearance": {"text": "clear, colorless crystals", "source": "haz_map", "note": "CID 23665404"},
+      "solubility": {
+        "value": 6.156,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "Between 46.5 g CH3COONa per 100 g water at 20 °C and 54.5 g at 30 °C"
+      }
+    },
+    {
+      "id": "CH3COOAg(s)",
+      "name": "silver acetate",
+      "formula": "CH3COOAg",
+      "display": "CH₃COOAg(s)",
+      "form": "solid",
+      "charge": 0,
+      "composition": {"C": 2, "H": 3, "O": 2, "Ag": 1},
+      "enthalpy_of_formation": {"value": -398.735, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 149.79, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 3.26, "unit": "g/cm3", "source": "noaa_cameo", "note": "CID 11246"},
+      "color": [0.94, 0.94, 0.94],
+      "appearance": {"text": "white crystals", "source": "noaa_cameo", "note": "CID 11246"},
+      "solubility": {
+        "value": 0.0671,
+        "unit": "mol/kg",
+        "source": "seidell_1919",
+        "note": "11.2 g per litre, taken as per kg of water"
+      }
+    },
+    {
+      "id": "C2H5OH(l)",
+      "name": "ethanol",
+      "formula": "C2H5OH",
+      "display": "C₂H₅OH(l)",
+      "form": "liquid",
+      "charge": 0,
+      "composition": {"C": 2, "H": 6, "O": 1},
+      "enthalpy_of_formation": {"value": -277.692, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 160.67, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 111.46, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {
+        "value": 0.7846,
+        "unit": "g/cm3",
+        "source": "uscg_chris",
+        "note": "At 25 °C, from the values at 75 and 80 °F, EAL.pdf"
+      },
+      "vapor_pressure": {
+        "A": 8.247,
+        "B": 1670.4,
+        "C": -40.19,
+        "min_K": 273.15,
+        "max_K": 351.48,
+        "unit": "mmHg",
+        "source": "epa_ap42",
+        "note": "log10(p) = A - B / (T + C), with T in kelvin"
+      },
+      "flash_point": {"value": 12.8, "unit": "°C", "source": "uscg_chris", "note": "55 °F, closed cup, EAL.pdf"},
+      "flammable_range": {
+        "lower": 3.3,
+        "upper": 19,
+        "unit": "%",
+        "source": "uscg_chris",
+        "note": "Volume in air, EAL.pdf"
+      },
+      "miscible_with_water": true
+    },
+    {
+      "id": "C6H14(l)",
+      "name": "hexane",
+      "formula": "C6H14",
+      "display": "C₆H₁₄(l)",
+      "form": "liquid",
+      "charge": 0,
+      "composition": {"C": 6, "H": 14},
+      "enthalpy_of_formation": {"value": -198.66, "unit": "kJ/mol", "source": "nasa_cea"},
+      "entropy": {"value": 296.09, "unit": "J/(mol K)", "source": "nasa_cea"},
+      "heat_capacity": {"value": 195.48, "unit": "J/(mol K)", "source": "nasa_cea"},
+      "density": {
+        "value": 0.6542,
+        "unit": "g/cm3",
+        "source": "uscg_chris",
+        "note": "At 25 °C, from the values at 75 and 80 °F, HXA.pdf"
+      },
+      "vapor_pressure": {
+        "A": 6.878,
+        "B": 1171.5,
+        "C": -48.78,
+        "min_K": 285.93,
+        "max_K": 342.59,
+        "unit": "mmHg",
+        "source": "epa_ap42",
+        "note": "log10(p) = A - B / (T + C), with T in kelvin"
+      },
+      "flash_point": {"value": -21.7, "unit": "°C", "source": "uscg_chris", "note": "-7 °F, closed cup, HXA.pdf"},
+      "flammable_range": {
+        "lower": 1.2,
+        "upper": 7.7,
+        "unit": "%",
+        "source": "uscg_chris",
+        "note": "Volume in air, HXA.pdf"
+      },
+      "miscible_with_water": false
+    },
+    {
+      "id": "H2SO4(l)",
+      "name": "sulfuric acid",
+      "formula": "H2SO4",
+      "display": "H₂SO₄(l)",
+      "form": "liquid",
+      "charge": 0,
+      "composition": {"H": 2, "S": 1, "O": 4},
+      "enthalpy_of_formation": {"value": -813.989, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 156.9, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 138.91, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "density": {"value": 1.8302, "unit": "g/cm3", "source": "doe_pac", "note": "CID 1118, at 25 °C"},
+      "miscible_with_water": true
+    },
+    {
+      "id": "H2(g)",
+      "name": "hydrogen",
+      "formula": "H2",
+      "display": "H₂(g)",
+      "form": "gas",
+      "charge": 0,
+      "composition": {"H": 2},
+      "enthalpy_of_formation": {"value": 0, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 130.68, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 28.82, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "flammable_range": {
+        "lower": 4.0,
+        "upper": 75.0,
+        "unit": "%",
+        "source": "uscg_chris",
+        "note": "Volume in air, HXX.pdf"
+      }
+    },
+    {
+      "id": "O2(g)",
+      "name": "oxygen",
+      "formula": "O2",
+      "display": "O₂(g)",
+      "form": "gas",
+      "charge": 0,
+      "composition": {"O": 2},
+      "enthalpy_of_formation": {"value": 0, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 205.14, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 29.35, "unit": "J/(mol K)", "source": "nbs_tn270"}
+    },
+    {
+      "id": "N2(g)",
+      "name": "nitrogen",
+      "formula": "N2",
+      "display": "N₂(g)",
+      "form": "gas",
+      "charge": 0,
+      "composition": {"N": 2},
+      "enthalpy_of_formation": {"value": 0, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 191.61, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 29.12, "unit": "J/(mol K)", "source": "nbs_tn270"}
+    },
+    {
+      "id": "CO2(g)",
+      "name": "carbon dioxide",
+      "formula": "CO2",
+      "display": "CO₂(g)",
+      "form": "gas",
+      "charge": 0,
+      "composition": {"C": 1, "O": 2},
+      "enthalpy_of_formation": {"value": -393.509, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 213.74, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 37.11, "unit": "J/(mol K)", "source": "nbs_tn270"}
+    },
+    {
+      "id": "NH3(g)",
+      "name": "ammonia",
+      "formula": "NH3",
+      "display": "NH₃(g)",
+      "form": "gas",
+      "charge": 0,
+      "composition": {"N": 1, "H": 3},
+      "enthalpy_of_formation": {"value": -46.108, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 192.45, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 35.06, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "flammable_range": {
+        "lower": 15.5,
+        "upper": 27.0,
+        "unit": "%",
+        "source": "uscg_chris",
+        "note": "Volume in air, AMA.pdf"
+      }
+    },
+    {
+      "id": "HCl(g)",
+      "name": "hydrogen chloride",
+      "formula": "HCl",
+      "display": "HCl(g)",
+      "form": "gas",
+      "charge": 0,
+      "composition": {"H": 1, "Cl": 1},
+      "enthalpy_of_formation": {"value": -92.307, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 186.91, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 29.12, "unit": "J/(mol K)", "source": "nbs_tn270"}
+    },
+    {
+      "id": "SO2(g)",
+      "name": "sulfur dioxide",
+      "formula": "SO2",
+      "display": "SO₂(g)",
+      "form": "gas",
+      "charge": 0,
+      "composition": {"S": 1, "O": 2},
+      "enthalpy_of_formation": {"value": -296.83, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 248.22, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 39.87, "unit": "J/(mol K)", "source": "nbs_tn270"}
+    },
+    {
+      "id": "H2O(g)",
+      "name": "water vapor",
+      "formula": "H2O",
+      "display": "H₂O(g)",
+      "form": "gas",
+      "charge": 0,
+      "composition": {"H": 2, "O": 1},
+      "enthalpy_of_formation": {"value": -241.818, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 188.82, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 33.58, "unit": "J/(mol K)", "source": "nbs_tn270"}
+    },
+    {
+      "id": "C2H5OH(g)",
+      "name": "ethanol vapor",
+      "formula": "C2H5OH",
+      "display": "C₂H₅OH(g)",
+      "form": "gas",
+      "charge": 0,
+      "composition": {"C": 2, "H": 6, "O": 1},
+      "enthalpy_of_formation": {"value": -235.099, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "entropy": {"value": 282.7, "unit": "J/(mol K)", "source": "nbs_tn270"},
+      "heat_capacity": {"value": 65.44, "unit": "J/(mol K)", "source": "nbs_tn270"}
+    },
+    {
+      "id": "C6H14(g)",
+      "name": "hexane vapor",
+      "formula": "C6H14",
+      "display": "C₆H₁₄(g)",
+      "form": "gas",
+      "charge": 0,
+      "composition": {"C": 6, "H": 14},
+      "enthalpy_of_formation": {"value": -166.92, "unit": "kJ/mol", "source": "nasa_cea"},
+      "entropy": {"value": 388.85, "unit": "J/(mol K)", "source": "nasa_cea"},
+      "heat_capacity": {"value": 142.59, "unit": "J/(mol K)", "source": "nasa_cea"}
+    }
+  ]
+}

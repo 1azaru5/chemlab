@@ -1,0 +1,273 @@
+{
+ "id": "gravimetric",
+ "title": "Sulfate by weighing",
+ "objective": "Find the concentration of sulfate in an unknown sample by turning all of it into barium sulfate and weighing that.",
+ "background": "Barium sulfate hardly dissolves in water. If you add enough barium chloride to a sulfate solution, practically all the sulfate falls out as a fine white solid:\nBa²⁺ + SO₄²⁻ → BaSO₄\n\nFilter it off, wash it, dry it and weigh it. The molar mass of barium sulfate is 233.38 g/mol. Each mole of it held one mole of sulfate.\n\nTwo things matter most. There must be more barium than sulfate, or some sulfate stays behind. And the solid must be clean and dry, or you weigh salt and water too. The sample holds less than 0.1 mol/L of sulfate.",
+ "needs": [
+  {
+   "apparatus": "pipette_25",
+   "count": 1,
+   "use": "to measure the sample"
+  },
+  {
+   "apparatus": "cylinder_100",
+   "count": 1,
+   "use": "for barium chloride and water"
+  },
+  {
+   "apparatus": "beaker_250",
+   "count": 1,
+   "use": "to precipitate in"
+  },
+  {
+   "apparatus": "filter_funnel",
+   "count": 1,
+   "use": "holds the paper"
+  },
+  {
+   "apparatus": "filter_paper",
+   "count": 1,
+   "use": "weigh it first"
+  },
+  {
+   "apparatus": "beaker_600",
+   "count": 1,
+   "use": "catches the filtrate"
+  },
+  {
+   "apparatus": "drying_oven",
+   "count": 1,
+   "use": "at 110 °C"
+  },
+  {
+   "apparatus": "balance",
+   "count": 1,
+   "use": "for the paper, empty and full"
+  },
+  {
+   "reagent": "sulfate_unknown",
+   "use": "25 mL"
+  },
+  {
+   "reagent": "bacl2_0_1m",
+   "use": "30 mL"
+  },
+  {
+   "reagent": "water",
+   "use": "for washing"
+  }
+ ],
+ "subjects": {
+  "paper": {
+   "kinds": [
+    "filter_paper"
+   ],
+   "receives": [
+    "sulfate_unknown",
+    "bacl2_0_1m"
+   ]
+  },
+  "beaker": {
+   "kinds": [
+    "flask_250",
+    "flask_125",
+    "beaker_100",
+    "beaker_250",
+    "beaker_600",
+    "test_tube"
+   ],
+   "receives": [
+    "sulfate_unknown",
+    "bacl2_0_1m"
+   ]
+  }
+ },
+ "values": {
+  "solid_g": "balance_mass(paper) - choose(weighed_empty(paper) > 0, weighed_empty(paper), empty_mass(paper))",
+  "sample_litres": "received(beaker, sulfate_unknown) / 1000",
+  "sulfate_mol": "sample_litres * dissolved(sulfate_unknown, 'SO4-2(aq)') * strength(sulfate_unknown)",
+  "barium_mol": "received(beaker, bacl2_0_1m) / 1000 * dissolved(bacl2_0_1m, 'Ba+2(aq)')",
+  "excess": "barium_mol / sulfate_mol",
+  "caught_g": "holds(paper, 'BaSO4(s)') * molar_mass('BaSO4(s)')",
+  "wet": "holds(paper, 'H2O(l)') * molar_mass('H2O(l)') / caught_g",
+  "caught": "holds(paper, 'BaSO4(s)') / min(sulfate_mol, barium_mol)"
+ },
+ "steps": [
+  {
+   "id": "protect",
+   "text": "Put on goggles, gloves and a lab coat.",
+   "hint": "They hang on the wall hooks behind the place where you start, next to the Reagent shelves. Goggles stay on until everything is put away.",
+   "done": "wearing(goggles) and wearing(lab_coat)"
+  },
+  {
+   "id": "paper",
+   "text": "Weigh a dry filter paper and write down its mass.",
+   "hint": "You will weigh it again with the solid on it. The difference is what you want.",
+   "done": "weighed_clean(filter_paper) and readings('g') >= 1"
+  },
+  {
+   "id": "sample",
+   "text": "Pipette 25 mL of the sulfate sample into a beaker.",
+   "hint": "A pipette is more exact than a cylinder, and the volume goes straight into your result.",
+   "done": "received(beaker, sulfate_unknown) > 5"
+  },
+  {
+   "id": "precipitate",
+   "text": "Add about 30 mL of barium chloride while you stir.",
+   "hint": "Use more than you need. 25 mL would only just be enough for the strongest sample.",
+   "done": "received(beaker, bacl2_0_1m) > 5 and received(beaker, sulfate_unknown) > 5"
+  },
+  {
+   "id": "filter",
+   "text": "Filter the solid through the weighed paper.",
+   "hint": "Put a beaker under the funnel. Stir up the solid and pour it over in portions, so that the paper does not run over.",
+   "done": "holds(paper, 'BaSO4(s)') > 0.0001"
+  },
+  {
+   "id": "wash",
+   "text": "Rinse the beaker into the paper and wash the solid with water, two or three times.",
+   "hint": "The rinsing brings the last of the solid over and washes away sodium chloride and barium chloride. Use about 15 mL each time.",
+   "done": "received(paper, water) >= 20"
+  },
+  {
+   "id": "dry",
+   "text": "Dry the paper with the solid in the oven at 110 °C until its mass stays the same.",
+   "hint": "This takes an hour or more. You can make time run faster.",
+   "done": "holds(paper, 'BaSO4(s)') > 0.0001 and wet < 0.01"
+  },
+  {
+   "id": "weigh",
+   "text": "Let it cool and weigh it. Write down the mass.",
+   "hint": "Warm things make the air rise, and that disturbs the balance.",
+   "done": "balance_mass(paper) > weighed_empty(paper) and holds(paper, 'BaSO4(s)') > 0.0001 and wet < 0.01 and readings('g') >= 2"
+  },
+  {
+   "id": "calculate",
+   "text": "Calculate the concentration of sulfate and give your answers.",
+   "hint": "Moles of sulfate = mass of barium sulfate / 233.38 g/mol. Divide by the volume of the sample in liters.",
+   "done": "answered(solid) and answered(concentration)"
+  }
+ ],
+ "answers": [
+  {
+   "id": "solid",
+   "name": "Mass of barium sulfate",
+   "prompt": "Mass of the dry solid, without the paper",
+   "unit": "g",
+   "points": 25,
+   "expected": "solid_g",
+   "within": 0.015,
+   "nothing_beyond": 0.1,
+   "right": "This is what the balance showed.",
+   "close": "Close to what the balance showed.",
+   "wrong": "This is not what the balance showed. It is the mass of the paper with the solid minus the mass of the paper.",
+   "mistakes": [
+    {
+     "answer_is": "balance_mass(paper)",
+     "share": 0.4,
+     "comment": "You forgot to take off the mass of the paper."
+    }
+   ]
+  },
+  {
+   "id": "concentration",
+   "name": "Concentration of sulfate",
+   "prompt": "Concentration of sulfate in the sample",
+   "unit": "mol/L",
+   "points": 35,
+   "expected": "solid_g / molar_mass('BaSO4(s)') / sample_litres",
+   "within": 0.02,
+   "nothing_beyond": 0.12,
+   "right": "This is what your measurements give. Well done.",
+   "close": "Close to what your measurements give. Keep four digits until the end.",
+   "wrong": "This is not what your measurements give. Divide the mass by 233.38 g/mol, then by the volume of the sample in liters.",
+   "mistakes": [
+    {
+     "answer_is": "solid_g / molar_mass('BaSO4(s)') / sample_litres / 1000",
+     "share": 0.5,
+     "comment": "The method is right, but the volume has to be in liters, not in milliliters."
+    },
+    {
+     "answer_is": "solid_g / sample_litres",
+     "share": 0.3,
+     "comment": "You divided the mass by the volume. Turn the mass into moles first."
+    }
+   ]
+  }
+ ],
+ "grading": {
+  "technique": [
+   {
+    "name": "Enough barium chloride",
+    "points": 6,
+    "score": "choose(sulfate_mol > 0, ramp(-excess, -1.02, -0.6), 0)",
+    "comments": [
+     {
+      "when": "sulfate_mol > 0 and excess >= 1.02",
+      "text": "There was more barium than sulfate, so no sulfate stayed behind."
+     },
+     {
+      "text": "There was not enough barium chloride, so some of the sulfate stayed in solution. Always use more than you need."
+     }
+    ]
+   },
+   {
+    "name": "Bringing all of the solid over",
+    "points": 5,
+    "score": "ramp(-caught, -0.97, -0.7)",
+    "comments": [
+     {
+      "when": "caught >= 0.97",
+      "text": "Nearly all of the solid got onto the paper."
+     },
+     {
+      "text": "Some of the solid stayed behind. Stir it up, rinse the beaker with water, and pour that through the paper too."
+     }
+    ]
+   },
+   {
+    "name": "Washing",
+    "points": 5,
+    "score": "ramp(-received(paper, water), -20, 0)",
+    "comments": [
+     {
+      "when": "received(paper, water) >= 20",
+      "text": "You washed the solid."
+     },
+     {
+      "text": "Wash the solid with water, or salt dries on it and gets weighed too."
+     }
+    ]
+   },
+   {
+    "name": "Drying",
+    "points": 5,
+    "score": "choose(caught_g > 0, ramp(wet, 0.01, 0.2), 0)",
+    "comments": [
+     {
+      "when": "caught_g > 0 and wet <= 0.01",
+      "text": "The solid was dry."
+     },
+     {
+      "text": "The solid was still wet, so you weighed water too. Dry it at 110 °C until the mass stays the same."
+     }
+    ]
+   },
+   {
+    "name": "Weighing the empty paper",
+    "points": 4,
+    "score": "weighed_empty(paper) > 0",
+    "comments": [
+     {
+      "when": "weighed_empty(paper) > 0",
+      "text": "You weighed the paper first."
+     },
+     {
+      "text": "Weigh the paper before you filter. No two papers have exactly the same mass."
+     }
+    ]
+   }
+  ],
+  "safety_points": 15
+ }
+}

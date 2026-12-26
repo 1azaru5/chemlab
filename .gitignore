@@ -1,0 +1,10 @@
+# Local toolchain (Godot, Blender, build tools): fetched, never committed
+/.tools/
+# Build output
+/build/
+/game/bin/
+/game/.godot/
+# Copied from /data by the build
+/game/data/
+__pycache__/
+*.blend1

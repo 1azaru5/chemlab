@@ -1,0 +1,12 @@
+[configuration]
+entry_symbol = "chemlab_library_init"
+compatibility_minimum = "4.8"
+reloadable = false
+
+[libraries]
+linux.debug.x86_64 = "res://bin/libchemlab.so"
+linux.release.x86_64 = "res://bin/libchemlab.so"
+windows.debug.x86_64 = "res://bin/chemlab.dll"
+windows.release.x86_64 = "res://bin/chemlab.dll"
+macos.debug = "res://bin/libchemlab.dylib"
+macos.release = "res://bin/libchemlab.dylib"

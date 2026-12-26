@@ -1,0 +1,1135 @@
+{
+ "curated_reactions": [
+  {
+   "id": "magnesium_acid",
+   "reaction": {
+    "Mg(s)": -1,
+    "H+(aq)": -2,
+    "Mg+2(aq)": 1,
+    "H2(g)": 1
+   },
+   "rate": {
+    "law": "surface",
+    "rate_constant": {
+     "value": 9.3e-05,
+     "unit": "m/s",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. Taken as limited by how fast H+ reaches the metal: half its diffusion coefficient (9.31e-9 m2/s, phreeqc) over a film of 50 um, itself an estimate for a surface stirred by bubbles. In 1 M acid a ribbon 0.15 mm thick then lasts about a minute. First order in H+ follows from the same picture."
+    },
+    "orders": {
+     "H+(aq)": 1
+    },
+    "activation_energy": {
+     "value": 18.2,
+     "unit": "kJ/mol",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. From the same picture: diffusion follows T/viscosity, and water goes from 0.890 to 0.547 mPa s between 25 and 50 °C"
+    }
+   },
+   "requires": []
+  },
+  {
+   "id": "zinc_acid",
+   "reaction": {
+    "Zn(s)": -1,
+    "H+(aq)": -2,
+    "Zn+2(aq)": 1,
+    "H2(g)": 1
+   },
+   "rate": {
+    "law": "surface",
+    "rate_constant": {
+     "value": 5e-06,
+     "unit": "m/s",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. No open rate was found. Hydrogen forms slowly on this metal, so the constant is set below the diffusion limit of magnesium, so that 5 g of 3 mm granules in 1 M acid give some 10 mL of hydrogen a minute. How it changes with temperature is not known."
+    },
+    "orders": {
+     "H+(aq)": 1
+    }
+   },
+   "requires": []
+  },
+  {
+   "id": "iron_acid",
+   "reaction": {
+    "Fe(s)": -1,
+    "H+(aq)": -2,
+    "Fe+2(aq)": 1,
+    "H2(g)": 1
+   },
+   "rate": {
+    "law": "surface",
+    "rate_constant": {
+     "value": 1e-06,
+     "unit": "m/s",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. No open rate was found. Hydrogen forms slowly on this metal, so the constant is set below the diffusion limit of magnesium, so that 1 g of 0.2 mm filings in 1 M acid gives some 5 mL of hydrogen a minute. How it changes with temperature is not known."
+    },
+    "orders": {
+     "H+(aq)": 1
+    }
+   },
+   "requires": []
+  },
+  {
+   "id": "aluminum_acid",
+   "reaction": {
+    "Al(s)": -2,
+    "H+(aq)": -6,
+    "Al+3(aq)": 2,
+    "H2(g)": 3
+   },
+   "rate": {
+    "law": "surface",
+    "rate_constant": {
+     "value": 1e-06,
+     "unit": "m/s",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. No open rate was found. Hydrogen forms slowly on this metal, so the constant is set below the diffusion limit of magnesium, so that foil 16 um thick lasts some 10 to 20 minutes in 1 M acid. The delay of induction_s, while the acid removes the oxide skin, is an estimate too."
+    },
+    "orders": {
+     "H+(aq)": 1
+    },
+    "induction_s": {
+     "value": 120,
+     "unit": "s",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. In 1 M acid; shorter in stronger acid, in proportion to H+"
+    }
+   },
+   "requires": []
+  },
+  {
+   "id": "aluminum_base",
+   "reaction": {
+    "Al(s)": -2,
+    "H2O(l)": -6,
+    "Al+3(aq)": 2,
+    "OH-(aq)": 6,
+    "H2(g)": 3
+   },
+   "rate": {
+    "law": "surface",
+    "rate_constant": {
+     "value": 2.25e-05,
+     "unit": "mol0.5/(m0.5 s)",
+     "source": "saluena_2021",
+     "note": "Sheet lost 0.00117 mm per face and minute in 7.5 M NaOH at 25 °C (table 1). With 2.698 g/cm3 that is 1.95e-3 mol/(m2 s), divided by the square root of 7500 mol/m3"
+    },
+    "orders": {
+     "OH-(aq)": 0.5
+    },
+    "activation_energy": {
+     "value": 56.99,
+     "unit": "kJ/mol",
+     "source": "saluena_2021",
+     "note": "In 7.5 M NaOH. The order of a half follows from it and the 0.00516 mm/min in 4 M NaOH at 50 °C (table 2)"
+    },
+    "induction_s": {
+     "value": 60,
+     "unit": "s",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. In 1 M base; shorter in stronger base, in proportion to OH-"
+    }
+   },
+   "requires": [],
+   "note": "The solver then turns Al+3 into Al(OH)4-, which takes up 8 OH-. Together that is 2 Al + 2 OH- + 6 H2O = 2 Al(OH)4- + 3 H2"
+  },
+  {
+   "id": "magnesium_burning",
+   "reaction": {
+    "Mg(s)": -2,
+    "O2(g)": -1,
+    "MgO(s)": 2
+   },
+   "rate": {
+    "law": "ribbon",
+    "rate_constant": {
+     "value": 1.0,
+     "unit": "cm/s",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE of how fast the flame runs along a ribbon in air. naca_tn3332 describes tests of 4.6 cm of ribbon lasting about 3 seconds, but not in air"
+    }
+   },
+   "requires": [
+    "flame",
+    "oxygen"
+   ],
+   "products_lost_as_smoke": {
+    "value": 0.82,
+    "source": "naca_tn3332",
+    "note": "In ordinary air about 18 % of the magnesium stayed in the ash as oxide"
+   },
+   "flame_color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "hydrogen_burning",
+   "reaction": {
+    "H2(g)": -2,
+    "O2(g)": -1,
+    "H2O(g)": 2
+   },
+   "rate": {
+    "law": "premixed",
+    "rate_constant": {
+     "value": 2.65,
+     "unit": "m/s",
+     "source": "nbs_tn690",
+     "note": "Burning velocity in air, 2.65 to 3.25 m/s"
+    }
+   },
+   "requires": [
+    "flame",
+    "oxygen"
+   ],
+   "ignition_energy": {
+    "value": 0.02,
+    "unit": "mJ",
+    "source": "nbs_tn690"
+   },
+   "autoignition": {
+    "value": 858,
+    "unit": "K",
+    "source": "nbs_tn690"
+   },
+   "detonable_range": {
+    "lower": 18.3,
+    "upper": 59.0,
+    "unit": "%",
+    "source": "nbs_tn690"
+   },
+   "flame_color": [
+    0.75,
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "id": "ethanol_burning",
+   "reaction": {
+    "C2H5OH(l)": -1,
+    "O2(g)": -3,
+    "CO2(g)": 2,
+    "H2O(g)": 3
+   },
+   "rate": {
+    "law": "pool",
+    "rate_constant": {
+     "value": 0.2,
+     "unit": "cm/min",
+     "source": "bom_b627",
+     "note": "v = 0.0076 cm/min x heat of combustion / heat of vaporization (equation 53), with a ratio of 27 from the enthalpies in substances.json. For large pools; small ones burn more slowly"
+    }
+   },
+   "requires": [
+    "flame",
+    "oxygen"
+   ],
+   "flame_color": [
+    0.35,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "id": "hexane_burning",
+   "reaction": {
+    "C6H14(l)": -2,
+    "O2(g)": -19,
+    "CO2(g)": 12,
+    "H2O(g)": 14
+   },
+   "rate": {
+    "law": "pool",
+    "rate_constant": {
+     "value": 0.76,
+     "unit": "cm/min",
+     "source": "bom_b627",
+     "note": "v = 0.0076 cm/min x heat of combustion / heat of vaporization (equation 53), with the ratio of about 100 that it gives for paraffins. For large pools; small ones burn more slowly"
+    }
+   },
+   "requires": [
+    "flame",
+    "oxygen"
+   ],
+   "flame_color": [
+    1.0,
+    0.7,
+    0.25
+   ]
+  },
+  {
+   "id": "iodide_sulfuric_acid",
+   "reaction": {
+    "KI(s)": -2,
+    "H2SO4(l)": -3,
+    "K+(aq)": 2,
+    "HSO4-(aq)": 2,
+    "I2(s)": 1,
+    "SO2(g)": 1,
+    "H2O(l)": 2
+   },
+   "rate": {
+    "law": "salt_in_acid",
+    "rate_constant": {
+     "value": 2e-07,
+     "unit": "m/s",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE. No open rate was found; the same as for other salts, see salt_in_acid in rates"
+    }
+   },
+   "requires": [],
+   "source": "prescott_1917",
+   "note": "Article 280, hydriodic acid: with concentrated acid in excess, SO2 and iodine form. Hydrogen sulfide forms as well where the iodide is added in excess to boiling acid (Jackson 1883), and is left out"
+  }
+ ],
+ "rates": {
+  "laws": {
+   "text": "surface: mol/s of the reaction as written for one mole of metal = k x area in m2 x product of concentrations in mol/m3 raised to orders. ribbon: length burnt per second. premixed: speed of the flame through the gas. pool: fall of the liquid level. All constants are for 25 °C; with an activation energy E they change as exp(-E/R x (1/T - 1/298.15)). salt_in_acid: as in the entry salt_in_acid below. Where the salt has dissolved, its ions react as fast as a solid precipitates.",
+   "source": "chemlab_design"
+  },
+  "transport": {
+   "text": "What dissolves cannot leave a surface faster than it diffuses away: rate = D / film x area x (saturated - actual concentration). Where a mineral rate is given below, the slower of the two counts. The same law, with the metal ion as the limiting one, holds for one metal displacing another.",
+   "diffusion_coefficient": {
+    "value": 1e-09,
+    "unit": "m2/s",
+    "source": "phreeqc",
+    "note": "Rounded from the tracer values of common ions, 0.7e-9 to 2.0e-9; H+ has 9.31e-9"
+   },
+   "film_still": {
+    "value": 0.0002,
+    "unit": "m",
+    "source": "chemlab_estimate",
+    "note": "ESTIMATE for a solid at rest in an unstirred beaker"
+   },
+   "film_stirred": {
+    "value": 3e-05,
+    "unit": "m",
+    "source": "chemlab_estimate",
+    "note": "ESTIMATE for vigorous stirring; go between the two with the stirring intensity"
+   }
+  },
+  "mineral_dissolution": {
+   "CaCO3(s)": {
+    "neutral": {
+     "log10_k": {
+      "value": -5.81,
+      "unit": "log10 mol/(m2 s)",
+      "source": "usgs_ofr_2004_1068",
+      "note": "Table 33, calcite"
+     },
+     "activation_energy": {
+      "value": 23.5,
+      "unit": "kJ/mol",
+      "source": "usgs_ofr_2004_1068"
+     }
+    },
+    "acid": {
+     "log10_k": {
+      "value": -0.3,
+      "unit": "log10 mol/(m2 s)",
+      "source": "usgs_ofr_2004_1068",
+      "note": "Table 33, calcite"
+     },
+     "activation_energy": {
+      "value": 14.4,
+      "unit": "kJ/mol",
+      "source": "usgs_ofr_2004_1068"
+     },
+     "order_in_H+": 1.0
+    }
+   },
+   "BaSO4(s)": {
+    "neutral": {
+     "log10_k": {
+      "value": -7.9,
+      "unit": "log10 mol/(m2 s)",
+      "source": "usgs_ofr_2004_1068",
+      "note": "Table 34, barite"
+     },
+     "activation_energy": {
+      "value": 30.8,
+      "unit": "kJ/mol",
+      "source": "usgs_ofr_2004_1068"
+     }
+    },
+    "acid": {
+     "log10_k": {
+      "value": -6.9,
+      "unit": "log10 mol/(m2 s)",
+      "source": "usgs_ofr_2004_1068",
+      "note": "Table 34, barite"
+     },
+     "activation_energy": {
+      "value": 30.8,
+      "unit": "kJ/mol",
+      "source": "usgs_ofr_2004_1068"
+     },
+     "order_in_H+": 0.22
+    }
+   },
+   "CaSO4:2H2O(s)": {
+    "neutral": {
+     "log10_k": {
+      "value": -2.79,
+      "unit": "log10 mol/(m2 s)",
+      "source": "usgs_ofr_2004_1068",
+      "note": "Table 34, gypsum"
+     },
+     "activation_energy": {
+      "value": 0,
+      "unit": "kJ/mol",
+      "source": "usgs_ofr_2004_1068"
+     }
+    }
+   },
+   "NaCl(s)": {
+    "neutral": {
+     "log10_k": {
+      "value": -0.21,
+      "unit": "log10 mol/(m2 s)",
+      "source": "usgs_ofr_2004_1068",
+      "note": "Table 37, halite"
+     },
+     "activation_energy": {
+      "value": 7.4,
+      "unit": "kJ/mol",
+      "source": "usgs_ofr_2004_1068"
+     }
+    }
+   }
+  },
+  "precipitation": {
+   "relaxation_time": {
+    "value": 2,
+    "unit": "s",
+    "source": "chemlab_estimate",
+    "note": "ESTIMATE. Time constant for a solid to form once the solution is above saturation, when the equilibrium gives none"
+   },
+   "settling_grain_size": {
+    "value": 5,
+    "unit": "um",
+    "source": "chemlab_estimate",
+    "note": "ESTIMATE for a fresh precipitate; it must exceed the 2.5 um that the filter paper holds back"
+   },
+   "digested_grain_size": {
+    "value": 20,
+    "unit": "um",
+    "source": "chemlab_estimate",
+    "note": "ESTIMATE after standing warm for some 30 minutes"
+   }
+  },
+  "gas_exchange": {
+   "transfer_still": {
+    "value": 1e-05,
+    "unit": "m/s",
+    "source": "chemlab_estimate",
+    "note": "ESTIMATE: diffusion of 2e-9 m2/s over a film of 200 um, through the open surface"
+   },
+   "transfer_stirred": {
+    "value": 0.0001,
+    "unit": "m/s",
+    "source": "chemlab_estimate",
+    "note": "ESTIMATE for vigorous stirring"
+   },
+   "bubble_relaxation_time": {
+    "value": 1,
+    "unit": "s",
+    "source": "chemlab_estimate",
+    "note": "ESTIMATE for gas above saturation at 1 atm to leave as bubbles"
+   }
+  },
+  "reagent_pieces": [
+   {
+    "reagent": "mg_ribbon",
+    "shape": "ribbon",
+    "size": {
+     "value": 0.15,
+     "unit": "mm",
+     "source": "naca_tn3332",
+     "note": "Thickness; 3.1 mm wide, 0.0074 g per cm"
+    }
+   },
+   {
+    "reagent": "zn_granules",
+    "shape": "sphere",
+    "size": {
+     "value": 3,
+     "unit": "mm",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE"
+    }
+   },
+   {
+    "reagent": "cu_wire",
+    "shape": "wire",
+    "size": {
+     "value": 1,
+     "unit": "mm",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE"
+    }
+   },
+   {
+    "reagent": "fe_filings",
+    "shape": "sphere",
+    "size": {
+     "value": 0.2,
+     "unit": "mm",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE"
+    }
+   },
+   {
+    "reagent": "al_foil",
+    "shape": "sheet",
+    "size": {
+     "value": 0.016,
+     "unit": "mm",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE, household foil"
+    }
+   },
+   {
+    "reagent": "naoh_solid",
+    "shape": "sphere",
+    "size": {
+     "value": 5,
+     "unit": "mm",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE, pellets"
+    }
+   },
+   {
+    "reagent": "caco3",
+    "shape": "sphere",
+    "size": {
+     "value": 0.02,
+     "unit": "mm",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE, powder"
+    }
+   },
+   {
+    "reagent": "default",
+    "shape": "sphere",
+    "size": {
+     "value": 0.4,
+     "unit": "mm",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE, crystals like table salt, for every other solid"
+    }
+   }
+  ],
+  "salt_in_acid": {
+   "text": "Concentrated sulfuric acid on a salt of a weaker or volatile acid: mol/s of the solid = k x area in m2 x concentration of H2SO4 in mol/m3. Stirring makes it faster as it makes the film of transport thinner, and warmth as in water.",
+   "rate_constant": {
+    "value": 2e-07,
+    "unit": "m/s",
+    "source": "chemlab_estimate",
+    "note": "ESTIMATE. No open rate was found. Taken as limited by diffusion: the coefficient of transport, 27 times smaller because the acid is about as many times as viscous as water, over the film of a solid at rest"
+   }
+  }
+ },
+ "solutions": {
+  "text": "Measurements of strong solutions and away from 25 °C, which the constants in equilibria.json do not cover. constants: log10 K = a + b T + c / T + d log10 T + e / T^2 + f T^2 for the reaction in equilibria.json, T in kelvin; only its change since 25 °C is used, within range_C. solubilities: in pure water; the value at 25 °C is in substances.json. interactions: above an ionic strength I of 1 mol/kg, log10 of the activity coefficient of each of the two rises by (1 - 1/I) x coefficient x molality of the other; the coefficient changes with temperature by change_with_inverse_temperature x (1/T - 1/298.15). other_anions: every anion without an interaction with this cation gets that of the anion it is like, times its own charge over the charge of that one. activities: a (in angstrom) and b of the extended Debye-Hückel equation for ions without values in substances.json. strong_solution_shifts: log10 of the activity coefficient rises by (1 - 1/I) x this, whatever is in the solution. heats_of_dilution: enthalpy of formation of the acid, and heat capacity of the whole solution, with so many mol of water for each mol of acid; the library adds what is missing in the values of the ions, which hold for infinitely much water. The same heat makes the activity of these ions change with the temperature, by van 't Hoff. atomic_heats: what a dissolved Substance adds to the heat capacity for each of its atoms when hardly any water is left; others is for all other elements. water_over_acids: log10 (pressure of water / mm Hg) = a - b / T over the acid at so many percent by weight; the library adds to its own activity of water what is missing, for as much free acid as there is. salting_out_of_gases: log10 of the pressure of the gas over the solution rises by log10_pressure at a molality of the solute; straight lines between the points, constant beyond them. The interactions and shifts stop growing at I = 16 mol/kg. They are fitted to the measurements in their notes, together with the activity coefficients in substances.json, so values from the literature for other models do not fit in.",
+  "source": "chemlab_design",
+  "constants": [
+   {
+    "defines": "OH-(aq)",
+    "log10_k_terms": [
+     293.29227,
+     0.1360833,
+     -10576.913,
+     -123.73158,
+     0,
+     -6.996455e-05
+    ],
+    "range_C": [
+     0,
+     100
+    ],
+    "source": "phreeqc"
+   },
+   {
+    "defines": "C8H5O4-(aq)",
+    "log10_k_terms": [
+     -9.55095,
+     0.025694,
+     2175.83,
+     0,
+     0,
+     0
+    ],
+    "range_C": [
+     0,
+     60
+    ],
+    "source": "nbs_rp1678",
+    "note": "Abstract: log K2 = -2175.83/T + 9.55095 - 0.025694 T, here for the reverse reaction"
+   },
+   {
+    "defines": "C8H6O4(aq)",
+    "log10_k_terms": [
+     -10.83525,
+     0.0335773,
+     2737.4,
+     0,
+     0,
+     0
+    ],
+    "range_C": [
+     0,
+     60
+    ],
+    "source": "nbs_rp1687",
+    "note": "Abstract: log K1 = -561.57/T + 1.2843 - 0.0078833 T, added to log K2 from nbs_rp1678, both for the reverse reaction"
+   }
+  ],
+  "solubilities": [
+   {
+    "solid": "NaCl(s)",
+    "at_C": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100
+    ],
+    "g_per_100_g_water": [
+     35.63,
+     35.69,
+     35.82,
+     36.03,
+     36.32,
+     36.67,
+     37.06,
+     37.51,
+     38.0,
+     38.52,
+     39.12
+    ],
+    "source": "seidell_1919",
+    "note": "Page 640, second column"
+   },
+   {
+    "solid": "KCl(s)",
+    "at_C": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100
+    ],
+    "g_per_100_g_water": [
+     27.6,
+     31.0,
+     34.0,
+     37.0,
+     40.0,
+     42.6,
+     45.5,
+     48.3,
+     51.1,
+     54.0,
+     56.7
+    ],
+    "source": "seidell_1919",
+    "note": "Page 516, average curve"
+   },
+   {
+    "solid": "NH4Cl(s)",
+    "at_C": [
+     0,
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100
+    ],
+    "g_per_100_g_water": [
+     29.4,
+     33.3,
+     37.2,
+     41.4,
+     45.8,
+     50.4,
+     55.2,
+     60.2,
+     65.6,
+     71.3,
+     77.3
+    ],
+    "source": "seidell_1919",
+    "note": "Page 44, Mulder"
+   },
+   {
+    "solid": "KNO3(s)",
+    "at_C": [
+     0.4,
+     14.9,
+     30.8,
+     44.75,
+     60.05,
+     76,
+     91.65
+    ],
+    "g_per_100_g_water": [
+     13.43,
+     25.78,
+     47.52,
+     74.5,
+     111.18,
+     156.61,
+     210.2
+    ],
+    "source": "seidell_1919",
+    "note": "Page 542, Berkeley 1904"
+   }
+  ],
+  "interactions": [
+   {
+    "of": "H+(aq)",
+    "with": "Cl-(aq)",
+    "coefficient": {
+     "value": 0.126,
+     "unit": "kg/mol",
+     "source": "ict_vol3_acids",
+     "note": "Fitted to the partial pressure of HCl over 18 to 38 % acid at 25 °C, page 301, by Zeisberg"
+    },
+    "source": "ict_vol3_acids",
+    "change_with_inverse_temperature": {
+     "value": 50,
+     "unit": "kg K/mol",
+     "source": "ict_vol3_acids",
+     "note": "Fitted to the partial pressure of HCl over acid of 18 % and more from 0 to 110 °C, same page"
+    }
+   },
+   {
+    "of": "Na+(aq)",
+    "with": "Cl-(aq)",
+    "coefficient": {
+     "value": 0.035,
+     "unit": "kg/mol",
+     "source": "phreeqc_pitzer",
+     "note": "Gives saturated NaCl, 6.146 mol/kg, the mean activity coefficient of 1.00 that follows from the Pitzer parameters there"
+    },
+    "source": "phreeqc_pitzer"
+   },
+   {
+    "of": "Ca+2(aq)",
+    "with": "Cl-(aq)",
+    "coefficient": {
+     "value": 0.163,
+     "unit": "kg/mol",
+     "source": "phreeqc_pitzer",
+     "note": "Fitted to the mean activity coefficient of CaCl2 from 1.5 to 5 mol/kg that follows from the Pitzer parameters there, 0.80 at 2 mol/kg and 2.86 at 4 mol/kg. Measurements it was not fitted to agree (seidell_1919): gypsum in 1.6 to 5 mol/kg NaCl at 26 °C within 5 %, page 219, and NaCl in up to 3.3 mol/kg CaCl2 at 25 °C within 22 %, page 197. Without it only the acid made Cl- more active, and solid CaCl2 lay in strong acid beside too much sulfate"
+    },
+    "source": "phreeqc_pitzer"
+   },
+   {
+    "of": "K+(aq)",
+    "with": "Cl-(aq)",
+    "coefficient": {
+     "value": -0.003,
+     "unit": "kg/mol",
+     "source": "phreeqc_pitzer",
+     "note": "Gives saturated KCl, 4.762 mol/kg, the mean activity coefficient of 0.585 that follows from the Pitzer parameters there"
+    },
+    "source": "phreeqc_pitzer"
+   },
+   {
+    "of": "H+(aq)",
+    "with": "Na+(aq)",
+    "coefficient": {
+     "value": 0.038,
+     "unit": "kg/mol",
+     "source": "seidell_1919",
+     "note": "Fitted to the solubility of NaCl in hydrochloric acid at 25 °C, page 642, Armstrong and Eyre 1910"
+    },
+    "source": "seidell_1919"
+   },
+   {
+    "of": "H+(aq)",
+    "with": "K+(aq)",
+    "coefficient": {
+     "value": -0.012,
+     "unit": "kg/mol",
+     "source": "seidell_1919",
+     "note": "Fitted to the solubility of KCl in hydrochloric acid at 25 °C, page 516, Armstrong and Eyre 1910"
+    },
+    "source": "seidell_1919"
+   },
+   {
+    "of": "H+(aq)",
+    "with": "NH4+(aq)",
+    "coefficient": {
+     "value": -0.037,
+     "unit": "kg/mol",
+     "source": "seidell_1919",
+     "note": "Fitted to the solubility of NH4Cl in hydrochloric acid at 25 °C, page 46, Armstrong and Eyre 1910"
+    },
+    "source": "seidell_1919"
+   },
+   {
+    "of": "Na+(aq)",
+    "with": "K+(aq)",
+    "coefficient": {
+     "value": 0.01,
+     "unit": "kg/mol",
+     "source": "seidell_1919",
+     "note": "Fitted to water saturated with both NaCl and KCl at 25 °C, page 517, Hicks 1915"
+    },
+    "source": "seidell_1919"
+   },
+   {
+    "of": "K+(aq)",
+    "with": "AgCl3-2(aq)",
+    "coefficient": {
+     "value": -0.126,
+     "unit": "kg/mol",
+     "source": "seidell_1919",
+     "note": "Fitted to the solubility of AgCl in 1.1 to 3.4 N potassium chloride at 25 °C, page 605, Forbes 1911, together with the other values for AgCl3-2 here. The interaction of K+ with Cl- makes Cl- less active than in NaCl or HCl, but AgCl dissolves just as well"
+    },
+    "source": "seidell_1919"
+   },
+   {
+    "of": "NH4+(aq)",
+    "with": "AgCl3-2(aq)",
+    "coefficient": {
+     "value": -0.117,
+     "unit": "kg/mol",
+     "source": "seidell_1919",
+     "note": "As for K+, in 0.5 to 5.8 N ammonium chloride, page 607"
+    },
+    "source": "seidell_1919"
+   },
+   {
+    "of": "Na+(aq)",
+    "with": "AgCl3-2(aq)",
+    "coefficient": {
+     "value": 0.02,
+     "unit": "kg/mol",
+     "source": "seidell_1919",
+     "note": "As for K+, in 0.9 to 5 N sodium chloride, page 610, and in brine of 14 and 26 % at 15 to 90 °C, page 611"
+    },
+    "source": "seidell_1919"
+   },
+   {
+    "of": "Ca+2(aq)",
+    "with": "AgCl3-2(aq)",
+    "coefficient": {
+     "value": 0.27,
+     "unit": "kg/mol",
+     "source": "seidell_1919",
+     "note": "As for K+, in 1.7 to 5 N calcium chloride, page 608. It makes up for the interaction of Ca+2 with Cl-"
+    },
+    "source": "seidell_1919"
+   },
+   {
+    "of": "Ca+2(aq)",
+    "with": "PbCl3-(aq)",
+    "coefficient": {
+     "value": 0.163,
+     "unit": "kg/mol",
+     "source": "chemlab_design",
+     "note": "The same as with Cl-, in proportion to the charge, as for H+ under other_anions. Without it, Cl- made more active by Ca+2 dissolves 3 to 4 times as much PbCl2 as was measured in 2 to 3 mol/kg calcium chloride (hagemann_1999)"
+    },
+    "source": "chemlab_design"
+   },
+   {
+    "of": "Ca+2(aq)",
+    "with": "PbCl4-2(aq)",
+    "coefficient": {
+     "value": 0.326,
+     "unit": "kg/mol",
+     "source": "chemlab_design",
+     "note": "As for PbCl3-, twice the charge"
+    },
+    "source": "chemlab_design"
+   }
+  ],
+  "other_anions": [
+   {
+    "with": "H+(aq)",
+    "like": "Cl-(aq)",
+    "source": "chemlab_design",
+    "note": "In strong acid Cl- alone would become very active. Whatever it forms with a metal, and HSO4-, would then dissolve without limit. Measurements say otherwise: BaSO4, AgCl and PbCl2 hardly dissolve in hydrochloric acid (seidell_1919). With the same interaction for all anions, in proportion to their charge, it cancels in every reaction between anions"
+   }
+  ],
+  "activities": [
+   {
+    "of": "AgCl3-2(aq)",
+    "a": 3.95,
+    "source": "seidell_1919",
+    "note": "Diameter of the ion in angstrom. Fitted, together with its interactions and its shift, to the solubility of AgCl in HCl, NaCl, KCl, NH4Cl, CaCl2 and BaCl2 of 0.5 to 12 N at 25 °C, pages 605 to 610, Forbes 1911 and Pierre 1847. With the Davies equation, the usual one for an ion without a measured diameter, only half as much AgCl dissolved in 1 N chloride as was measured"
+   }
+  ],
+  "strong_solution_shifts": [
+   {
+    "of": "AgCl3-2(aq)",
+    "log10_activity_coefficient": {
+     "value": -0.25,
+     "source": "seidell_1919",
+     "note": "Fitted to the solubility of AgCl in 0.65 to 5.5 N hydrochloric acid at 25 °C, Forbes 1911, and in concentrated acid, Pierre 1847"
+    },
+    "source": "seidell_1919"
+   },
+   {
+    "of": "PbCl4-2(aq)",
+    "log10_activity_coefficient": {
+     "value": -0.3,
+     "source": "seidell_1919",
+     "note": "Fitted to the solubility of PbCl2 in 5 to 12 N hydrochloric acid at 25.2 °C, von Ende 1901"
+    },
+    "source": "seidell_1919"
+   }
+  ],
+  "heats_of_dilution": [
+   {
+    "acid": "H2SO4(l)",
+    "hydrogen": "H+(aq)",
+    "anion": "HSO4-(aq)",
+    "enthalpy_of_formation": {
+     "water_per_mol": [
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      3.5,
+      4,
+      4.5,
+      5,
+      5.5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      75
+     ],
+     "kJ_per_mol": [
+      -841.79,
+      -849.89,
+      -855.44,
+      -859.61,
+      -862.91,
+      -865.61,
+      -867.88,
+      -869.81,
+      -871.48,
+      -872.94,
+      -874.22,
+      -876.37,
+      -878.08,
+      -879.43,
+      -880.53,
+      -882.13,
+      -883.62,
+      -884.92,
+      -885.59,
+      -885.98,
+      -886.46,
+      -886.77,
+      -887.29
+     ],
+     "source": "nbs_tn270",
+     "note": "270-3, pages 49 to 51, from kcal/mol. The table goes on to infinitely much water; from 75 mol on, the ions of the library give the same heat within 1.6 kJ/mol"
+    },
+    "heat_capacity": {
+     "water_per_mol": [
+      0,
+      5,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      100,
+      150,
+      200
+     ],
+     "J_per_g_K": [
+      1.397,
+      2.417,
+      2.999,
+      3.467,
+      3.663,
+      3.78,
+      3.86,
+      3.911,
+      4.002,
+      4.048,
+      4.077
+     ],
+     "source": "ict_vol5",
+     "note": "At 18 °C. The column for 35 °C in the same table is lower than that for 18 °C, which no other solution there shows, and is not used"
+    },
+    "source": "nbs_tn270"
+   }
+  ],
+  "atomic_heats": [
+   {
+    "element": "H",
+    "heat_capacity": {
+     "value": 11.0,
+     "unit": "J/(mol K)",
+     "source": "chemlab_estimate",
+     "note": "ESTIMATE, as are all in this list: least squares over the 55 solid compounds in substances.json that have a heat capacity, which Kopp's rule (each atom counts the same in every solid compound) then gives within 6 % on average"
+    },
+    "source": "chemlab_estimate"
+   },
+   {
+    "element": "O",
+    "heat_capacity": {
+     "value": 15.1,
+     "unit": "J/(mol K)",
+     "source": "chemlab_estimate"
+    },
+    "source": "chemlab_estimate"
+   },
+   {
+    "element": "N",
+    "heat_capacity": {
+     "value": 18.5,
+     "unit": "J/(mol K)",
+     "source": "chemlab_estimate"
+    },
+    "source": "chemlab_estimate"
+   },
+   {
+    "element": "C",
+    "heat_capacity": {
+     "value": 10.3,
+     "unit": "J/(mol K)",
+     "source": "chemlab_estimate"
+    },
+    "source": "chemlab_estimate"
+   },
+   {
+    "element": "S",
+    "heat_capacity": {
+     "value": 18.0,
+     "unit": "J/(mol K)",
+     "source": "chemlab_estimate"
+    },
+    "source": "chemlab_estimate"
+   },
+   {
+    "element": "others",
+    "heat_capacity": {
+     "value": 25.4,
+     "unit": "J/(mol K)",
+     "source": "chemlab_estimate"
+    },
+    "source": "chemlab_estimate"
+   }
+  ],
+  "water_over_acids": [
+   {
+    "acid": "H2SO4(l)",
+    "hydrogen": "H+(aq)",
+    "anion": "HSO4-(aq)",
+    "percent": [
+     30,
+     35,
+     40,
+     50,
+     60,
+     65,
+     70,
+     75,
+     80,
+     85,
+     90,
+     95
+    ],
+    "a": [
+     8.864,
+     8.873,
+     8.844,
+     8.832,
+     8.841,
+     8.853,
+     9.032,
+     9.034,
+     9.293,
+     9.239,
+     9.255,
+     9.79
+    ],
+    "b": [
+     2271,
+     2286,
+     2299,
+     2357,
+     2458,
+     2533,
+     2688,
+     2810,
+     3040,
+     3175,
+     3390,
+     3888
+    ],
+    "source": "ict_vol3_acids",
+    "note": "Pages 302 and 303, Blake and Greenewalt: log10 of the total vapour pressure in mm Hg = a - b / T, for percent by weight of H2SO4. Checked against the table of pressures on the same page, from which they differ by at most 4 %. 45 and 55 % are left out, because their constants there do not agree with the table"
+   }
+  ],
+  "salting_out_of_gases": [
+   {
+    "gas": "HCl(g)",
+    "solute": "HSO4-(aq)",
+    "mol_per_kg": [
+     5,
+     11,
+     18,
+     21.3,
+     29,
+     38
+    ],
+    "log10_pressure": [
+     0,
+     0.35,
+     0.75,
+     1.1,
+     1.8,
+     2.2
+    ],
+    "source": "seidell_1919",
+    "note": "Fitted by eye to the solubility of HCl under 1 atm in 36 to 89 % sulfuric acid at 17, 40 and 70 °C, page 315, Coppadoro 1909. The acid binds the water, which the interactions with Cl- do not cover"
+   }
+  ]
+ }
+}

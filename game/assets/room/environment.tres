@@ -1,0 +1,20 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/room/pano.res" id="1_2qye2"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_catj4"]
+panorama = ExtResource("1_2qye2")
+
+[sub_resource type="Sky" id="Sky_ynjq0"]
+sky_material = SubResource("PanoramaSkyMaterial_catj4")
+process_mode = 1
+radiance_size = 2
+
+[resource]
+background_mode = 1
+background_color = Color(0.75, 0.8, 0.85, 1)
+sky = SubResource("Sky_ynjq0")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.25

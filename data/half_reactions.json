@@ -1,0 +1,89 @@
+{
+  "half_reactions": [
+    {
+      "id": "Ag+/Ag",
+      "reaction": {"Ag+(aq)": -1, "e-": -1, "Ag(s)": 1},
+      "standard_potential": {"value": 0.7996, "unit": "V", "source": "openstax_chemistry"}
+    },
+    {
+      "id": "Al+3/Al",
+      "reaction": {"Al+3(aq)": -1, "e-": -3, "Al(s)": 1},
+      "standard_potential": {
+        "value": -1.662,
+        "unit": "V",
+        "source": "openstax_chemistry",
+        "note": "Gibbs energies of formation give -1.677 V"
+      }
+    },
+    {
+      "id": "Cu+2/Cu+",
+      "reaction": {"Cu+2(aq)": -1, "e-": -1, "Cu+(aq)": 1},
+      "standard_potential": {"value": 0.153, "unit": "V", "source": "openstax_chemistry"}
+    },
+    {
+      "id": "Cu+2/Cu",
+      "reaction": {"Cu+2(aq)": -1, "e-": -2, "Cu(s)": 1},
+      "standard_potential": {"value": 0.337, "unit": "V", "source": "openstax_chemistry"}
+    },
+    {
+      "id": "Cu+/Cu",
+      "reaction": {"Cu+(aq)": -1, "e-": -1, "Cu(s)": 1},
+      "standard_potential": {"value": 0.521, "unit": "V", "source": "openstax_chemistry"}
+    },
+    {
+      "id": "Fe+2/Fe",
+      "reaction": {"Fe+2(aq)": -1, "e-": -2, "Fe(s)": 1},
+      "standard_potential": {
+        "value": -0.447,
+        "unit": "V",
+        "source": "openstax_chemistry",
+        "note": "Gibbs energies of formation give -0.466 V"
+      }
+    },
+    {
+      "id": "Fe+3/Fe+2",
+      "reaction": {"Fe+3(aq)": -1, "e-": -1, "Fe+2(aq)": 1},
+      "standard_potential": {
+        "value": 0.771,
+        "unit": "V",
+        "source": "openstax_chemistry",
+        "note": "Gibbs energies of formation give 0.760 V"
+      }
+    },
+    {
+      "id": "H+/H2",
+      "reaction": {"H+(aq)": -2, "e-": -2, "H2(g)": 1},
+      "standard_potential": {"value": 0.0, "unit": "V", "source": "openstax_chemistry"}
+    },
+    {
+      "id": "I2/I-",
+      "reaction": {"I2(s)": -1, "e-": -2, "I-(aq)": 2},
+      "standard_potential": {"value": 0.5355, "unit": "V", "source": "openstax_chemistry"}
+    },
+    {
+      "id": "Mg+2/Mg",
+      "reaction": {"Mg+2(aq)": -1, "e-": -2, "Mg(s)": 1},
+      "standard_potential": {
+        "value": -2.372,
+        "unit": "V",
+        "source": "openstax_chemistry",
+        "note": "Gibbs energies of formation give -2.357 V"
+      }
+    },
+    {
+      "id": "O2/H2O",
+      "reaction": {"O2(g)": -1, "H+(aq)": -4, "e-": -4, "H2O(l)": 2},
+      "standard_potential": {"value": 1.229, "unit": "V", "source": "openstax_chemistry"}
+    },
+    {
+      "id": "Pb+2/Pb",
+      "reaction": {"Pb+2(aq)": -1, "e-": -2, "Pb(s)": 1},
+      "standard_potential": {"value": -0.1262, "unit": "V", "source": "openstax_chemistry"}
+    },
+    {
+      "id": "Zn+2/Zn",
+      "reaction": {"Zn+2(aq)": -1, "e-": -2, "Zn(s)": 1},
+      "standard_potential": {"value": -0.7618, "unit": "V", "source": "openstax_chemistry"}
+    }
+  ]
+}

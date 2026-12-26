@@ -1,0 +1,313 @@
+{
+ "id": "gas",
+ "title": "The molar volume of hydrogen",
+ "objective": "Let magnesium react with hydrochloric acid, collect the hydrogen over water, and find the volume of one mole of gas.",
+ "background": "Magnesium dissolves in acid and sets hydrogen free:\nMg + 2 H⁺ → Mg²⁺ + H₂\nOne mole of magnesium gives one mole of hydrogen, so its mass tells you the moles of gas. The molar mass of magnesium is 24.305 g/mol.\n\nYou collect the gas in a tube full of water that stands upside down in a trough. The gas pushes the water out, and you read its volume. This gas is damp: some of it is water vapor. At 20 °C the vapor takes up 2.34 kPa of the pressure, and at 25 °C 3.17 kPa.\n\nThe volume of the dry hydrogen at the pressure of the room is\nV(dry) = V · (p(room) − p(vapor)) / p(room)\nDivide it by the moles. For an ideal gas at 25 °C and 101.3 kPa you would get 24.5 L/mol.\n\nHydrogen burns. Keep every flame away.",
+ "needs": [
+  {
+   "apparatus": "balance",
+   "count": 1,
+   "use": "to weigh the ribbon"
+  },
+  {
+   "apparatus": "weighing_boat",
+   "count": 1,
+   "use": "to weigh the ribbon in"
+  },
+  {
+   "apparatus": "flask_125",
+   "count": 1,
+   "use": "for the Reaction"
+  },
+  {
+   "apparatus": "stopper_tube",
+   "count": 1,
+   "use": "leads the gas away"
+  },
+  {
+   "apparatus": "gas_tube_50",
+   "count": 1,
+   "use": "collects the gas"
+  },
+  {
+   "apparatus": "water_trough",
+   "count": 1,
+   "use": "for the tube to stand in"
+  },
+  {
+   "apparatus": "cylinder_100",
+   "count": 1,
+   "use": "to measure the acid"
+  },
+  {
+   "apparatus": "thermometer",
+   "count": 1,
+   "use": "for the temperature"
+  },
+  {
+   "apparatus": "barometer",
+   "count": 1,
+   "use": "for the pressure of the room"
+  },
+  {
+   "reagent": "mg_ribbon",
+   "use": "about 0.04 g"
+  },
+  {
+   "reagent": "hcl_1m",
+   "use": "50 mL"
+  },
+  {
+   "reagent": "water",
+   "use": "for trough and tube"
+  }
+ ],
+ "subjects": {
+  "flask": {
+   "kinds": [
+    "flask_125",
+    "flask_250"
+   ],
+   "receives": [
+    "mg_ribbon"
+   ]
+  },
+  "tube": {
+   "kinds": [
+    "gas_tube_50"
+   ],
+   "receives": [
+    "water"
+   ]
+  },
+  "sample": {
+   "kinds": [
+    "weighing_boat",
+    "flask_125",
+    "flask_250"
+   ],
+   "receives": [
+    "mg_ribbon"
+   ]
+  }
+ },
+ "values": {
+  "gas_mol": "received(flask, mg_ribbon) / molar_mass('Mg(s)')",
+  "volume": "gas_volume(tube)",
+  "dry_share": "(room_pressure() - vapor_pressure('H2O(l)')) / room_pressure()",
+  "molar_volume": "volume * dry_share / 1000 / gas_mol",
+  "real_molar_volume": "gas_constant() * room_temperature() / room_pressure()",
+  "delay": "delay_to_tube(flask, mg_ribbon)",
+  "left": "holds(flask, 'Mg(s)') / gas_mol"
+ },
+ "steps": [
+  {
+   "id": "protect",
+   "text": "Put on goggles, gloves and a lab coat.",
+   "hint": "They hang on the wall hooks behind the place where you start, next to the Reagent shelves. Goggles stay on until everything is put away.",
+   "done": "wearing(goggles) and wearing(lab_coat)"
+  },
+  {
+   "id": "weigh",
+   "text": "Weigh about 0.04 g of magnesium ribbon and write down the mass.",
+   "hint": "More than 0.045 g gives more gas than the tube can hold. With much less, the balance is not exact enough.",
+   "done": "weighed(sample, mg_ribbon) and readings('g') >= 1"
+  },
+  {
+   "id": "tube",
+   "text": "Fill the trough and the gas tube with water, and turn the tube upside down in the trough.",
+   "hint": "Fill the tube right up to the rim, so that no air is trapped.",
+   "done": "received(tube, water) > 40"
+  },
+  {
+   "id": "acid",
+   "text": "Put about 50 mL of hydrochloric acid into the flask.",
+   "hint": "This is far more than the magnesium needs, so all of the magnesium reacts.",
+   "done": "received(flask, hcl_1m) > 5 or received(flask, hcl_6m) > 1"
+  },
+  {
+   "id": "react",
+   "text": "Drop the magnesium into the acid and join the delivery tube at once.",
+   "hint": "The gas starts right away. What escapes before the flask is closed is lost.",
+   "done": "received(flask, mg_ribbon) > 0 and delay < 600"
+  },
+  {
+   "id": "read",
+   "text": "Wait until no more gas comes. Write down the volume of gas, the temperature and the pressure of the room.",
+   "hint": "Read the tube at the bottom of the meniscus. The barometer gives the pressure in kPa. For the temperature, put the thermometer into the water of the trough.",
+   "done": "volume > 5 and left < 0.01 and readings('mL') >= 1"
+  },
+  {
+   "id": "calculate",
+   "text": "Calculate the molar volume and give your answers.",
+   "hint": "Moles = mass / 24.305 g/mol. Take the water vapor off, turn mL into L, then divide by the moles.",
+   "done": "answered(moles) and answered(volume) and answered(molar_volume)"
+  }
+ ],
+ "answers": [
+  {
+   "id": "moles",
+   "name": "Moles of hydrogen",
+   "prompt": "Moles of hydrogen set free",
+   "unit": "mol",
+   "points": 15,
+   "expected": "gas_mol",
+   "within": 0.05,
+   "nothing_beyond": 0.2,
+   "right": "This is the hydrogen that your magnesium gives.",
+   "close": "Close. Check the mass of the ribbon.",
+   "wrong": "This is not what your magnesium gives. Divide its mass by 24.305 g/mol. One mole of magnesium gives one mole of hydrogen.",
+   "mistakes": [
+    {
+     "answer_is": "gas_mol * 1000",
+     "share": 0.5,
+     "comment": "This is in millimoles. The answer was asked for in moles."
+    }
+   ]
+  },
+  {
+   "id": "volume",
+   "name": "Volume of gas",
+   "prompt": "Volume of gas in the tube",
+   "unit": "mL",
+   "points": 15,
+   "expected": "volume",
+   "within": 0.02,
+   "nothing_beyond": 0.1,
+   "right": "You read the tube well.",
+   "caveats": [
+    {
+     "when": "volume > 50",
+     "share": 0,
+     "comment": "The gas went past the last mark of the tube, so nobody can read its volume. Take less magnesium: 0.04 g fits."
+    }
+   ],
+   "close": "Close. Read the bottom of the meniscus at eye level.",
+   "wrong": "This is not the volume of gas in the tube.",
+   "mistakes": []
+  },
+  {
+   "id": "molar_volume",
+   "name": "Molar volume",
+   "prompt": "Volume of one mole of dry hydrogen, at the temperature and pressure of the room",
+   "unit": "L/mol",
+   "points": 30,
+   "expected": "molar_volume",
+   "within": 0.06,
+   "nothing_beyond": 0.2,
+   "right": "This is what your measurements give. Well done.",
+   "caveats": [
+    {
+     "when": "escaped_gas(tube) > 1",
+     "share": 0.5,
+     "comment": "You calculated correctly, but look at the result: one mole of any gas takes up about 24.5 L at 25 °C. Yours is too small because the tube was full and hydrogen bubbled out of it. Take less magnesium."
+    },
+    {
+     "when": "molar_volume > 1.1 * real_molar_volume",
+     "share": 0.5,
+     "comment": "You calculated correctly, but look at the result: one mole of any gas takes up about 24.5 L at 25 °C. Yours is too large because air was counted as hydrogen. Fill the tube right up to the rim."
+    },
+    {
+     "when": "molar_volume < 0.9 * real_molar_volume and left > 0.05",
+     "share": 0.5,
+     "comment": "You calculated correctly, but look at the result: one mole of any gas takes up about 24.5 L at 25 °C. Yours is too small because some of the magnesium had not reacted yet."
+    },
+    {
+     "when": "molar_volume < 0.9 * real_molar_volume",
+     "share": 0.5,
+     "comment": "You calculated correctly, but look at the result: one mole of any gas takes up about 24.5 L at 25 °C. Yours is too small because hydrogen escaped before it reached the tube."
+    }
+   ],
+   "close": "Close to what your measurements give. Check the water vapor and the moles.",
+   "wrong": "This is not what your measurements give. Take the water vapor off, turn mL into L, and divide by the moles.",
+   "mistakes": [
+    {
+     "answer_is": "molar_volume * 1000",
+     "share": 0.5,
+     "comment": "This is in milliliters for each mole. The answer was asked for in liters."
+    }
+   ]
+  }
+ ],
+ "grading": {
+  "technique": [
+   {
+    "name": "Weighing the magnesium",
+    "points": 5,
+    "score": "weighed(flask, mg_ribbon)",
+    "comments": [
+     {
+      "when": "weighed(flask, mg_ribbon)",
+      "text": "You weighed the ribbon."
+     },
+     {
+      "text": "Weigh the ribbon on the balance. Everything else depends on that mass."
+     }
+    ]
+   },
+   {
+    "name": "No air in the tube",
+    "points": 7,
+    "score": "choose(volume > 0, ramp(trapped_air(tube), 0.5, 5), 0)",
+    "comments": [
+     {
+      "when": "volume <= 0",
+      "text": "No gas was collected."
+     },
+     {
+      "when": "trapped_air(tube) <= 0.5",
+      "text": "The tube was full of water at the start."
+     },
+     {
+      "text": "There was air in the tube at the start, and you counted it as hydrogen. Fill the tube right up to the rim."
+     }
+    ]
+   },
+   {
+    "name": "Losing no gas",
+    "points": 7,
+    "score": "choose(escaped_gas(tube) > 1, 0, ramp(delay, 15, 60))",
+    "comments": [
+     {
+      "when": "escaped_gas(tube) > 1",
+      "text": "The tube was full, and more hydrogen bubbled out of its mouth."
+     },
+     {
+      "when": "delay <= 15",
+      "text": "You closed the flask quickly."
+     },
+     {
+      "when": "delay < 1000000",
+      "text": "You took too long to join the delivery tube, so hydrogen escaped. Have the stopper ready before the magnesium goes in."
+     },
+     {
+      "text": "The delivery tube was never joined to the flask."
+     }
+    ]
+   },
+   {
+    "name": "The right amount",
+    "points": 6,
+    "score": "choose(volume >= 49.5, 0, ramp(-volume, -15, 0)) * choose(gas_mol > 0, ramp(left, 0.01, 0.3), 0)",
+    "comments": [
+     {
+      "when": "volume >= 49.5",
+      "text": "There was more gas than the tube can measure. Take less magnesium."
+     },
+     {
+      "when": "volume < 15",
+      "text": "There was very little gas, so small errors count for much. Take about 0.04 g of magnesium."
+     },
+     {
+      "when": "left > 0.01",
+      "text": "Some of the magnesium was still there. Wait until it is all gone."
+     },
+     {
+      "text": "The amount fitted the tube, and all the magnesium reacted."
+     }
+    ]
+   }
+  ],
+  "safety_points": 15
+ }
+}

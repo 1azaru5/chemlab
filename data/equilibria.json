@@ -1,0 +1,1814 @@
+{
+  "equilibria": [
+    {
+      "id": "OH-",
+      "defines": "OH-(aq)",
+      "reaction": {"H2O(l)": -1, "H+(aq)": 1, "OH-(aq)": 1},
+      "log10_k": {"value": -13.997, "source": "minteq_v4"},
+      "enthalpy": {"value": 55.81, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "HSO4-",
+      "defines": "HSO4-(aq)",
+      "reaction": {"H+(aq)": -1, "SO4-2(aq)": -1, "HSO4-(aq)": 1},
+      "log10_k": {"value": 1.99, "source": "minteq_v4"},
+      "enthalpy": {"value": 22, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "NH3",
+      "defines": "NH3(aq)",
+      "reaction": {"NH4+(aq)": -1, "H+(aq)": 1, "NH3(aq)": 1},
+      "log10_k": {"value": -9.244, "source": "minteq_v4"},
+      "enthalpy": {"value": 52, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "HCO3-",
+      "defines": "HCO3-(aq)",
+      "reaction": {"CO3-2(aq)": -1, "H+(aq)": -1, "HCO3-(aq)": 1},
+      "log10_k": {"value": 10.329, "source": "minteq_v4"},
+      "enthalpy": {"value": -14.6, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "CO2",
+      "defines": "CO2(aq)",
+      "reaction": {"CO3-2(aq)": -1, "H+(aq)": -2, "CO2(aq)": 1, "H2O(l)": 1},
+      "log10_k": {"value": 16.681, "source": "phreeqc"},
+      "enthalpy": {"value": -24.01, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "HPO4-2",
+      "defines": "HPO4-2(aq)",
+      "reaction": {"H+(aq)": -1, "PO4-3(aq)": -1, "HPO4-2(aq)": 1},
+      "log10_k": {"value": 12.375, "source": "minteq_v4"},
+      "enthalpy": {"value": -14.77, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "H2PO4-",
+      "defines": "H2PO4-(aq)",
+      "reaction": {"H+(aq)": -2, "PO4-3(aq)": -1, "H2PO4-(aq)": 1},
+      "log10_k": {"value": 19.573, "source": "minteq_v4"},
+      "enthalpy": {"value": -18.91, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "With the enthalpies of the phosphate ions from heat data, the pH of the two NBS phosphate buffers changes by -0.0029 per °C. Measured is -0.0028 (Bates, J. Res. NBS 66A, 179, 1962)"
+    },
+    {
+      "id": "H3PO4",
+      "defines": "H3PO4(aq)",
+      "reaction": {"H+(aq)": -3, "PO4-3(aq)": -1, "H3PO4(aq)": 1},
+      "log10_k": {"value": 21.721, "source": "minteq_v4"},
+      "enthalpy": {"value": -10.96, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "CH3COOH",
+      "defines": "CH3COOH(aq)",
+      "reaction": {"CH3COO-(aq)": -1, "H+(aq)": -1, "CH3COOH(aq)": 1},
+      "log10_k": {"value": 4.757, "source": "minteq_v4"},
+      "enthalpy": {"value": 0.41, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "C8H5O4-",
+      "defines": "C8H5O4-(aq)",
+      "reaction": {"C8H4O4-2(aq)": -1, "H+(aq)": -1, "C8H5O4-(aq)": 1},
+      "log10_k": {"value": 5.408, "source": "minteq_v4"},
+      "enthalpy": {"value": 2.18, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "C8H6O4",
+      "defines": "C8H6O4(aq)",
+      "reaction": {"C8H4O4-2(aq)": -1, "H+(aq)": -2, "C8H6O4(aq)": 1},
+      "log10_k": {"value": 8.358, "source": "minteq_v4"},
+      "enthalpy": {"value": 4.85, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "MgOH+",
+      "defines": "MgOH+(aq)",
+      "reaction": {"H2O(l)": -1, "Mg+2(aq)": -1, "H+(aq)": 1, "MgOH+(aq)": 1},
+      "log10_k": {"value": -11.397, "source": "minteq_v4"},
+      "enthalpy": {"value": 67.81, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "CaOH+",
+      "defines": "CaOH+(aq)",
+      "reaction": {"Ca+2(aq)": -1, "H2O(l)": -1, "CaOH+(aq)": 1, "H+(aq)": 1},
+      "log10_k": {"value": -12.697, "source": "minteq_v4"},
+      "enthalpy": {"value": 64.11, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "BaOH+",
+      "defines": "BaOH+(aq)",
+      "reaction": {"Ba+2(aq)": -1, "H2O(l)": -1, "BaOH+(aq)": 1, "H+(aq)": 1},
+      "log10_k": {"value": -13.357, "source": "minteq_v4"},
+      "enthalpy": {"value": 60.81, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "AlOH+2",
+      "defines": "AlOH+2(aq)",
+      "reaction": {"Al+3(aq)": -1, "H2O(l)": -1, "AlOH+2(aq)": 1, "H+(aq)": 1},
+      "log10_k": {"value": -5, "source": "phreeqc"},
+      "enthalpy": {"value": 48.07, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "Al(OH)2+",
+      "defines": "Al(OH)2+(aq)",
+      "reaction": {"Al+3(aq)": -1, "H2O(l)": -2, "Al(OH)2+(aq)": 1, "H+(aq)": 2},
+      "log10_k": {"value": -10.1, "source": "phreeqc"},
+      "enthalpy": {"value": 112.55, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "Al(OH)3",
+      "defines": "Al(OH)3(aq)",
+      "reaction": {"Al+3(aq)": -1, "H2O(l)": -3, "Al(OH)3(aq)": 1, "H+(aq)": 3},
+      "log10_k": {"value": -16.9, "source": "phreeqc"},
+      "enthalpy": {"value": 166.9, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "Al(OH)4-",
+      "defines": "Al(OH)4-(aq)",
+      "reaction": {"Al+3(aq)": -1, "H2O(l)": -4, "Al(OH)4-(aq)": 1, "H+(aq)": 4},
+      "log10_k": {"value": -22.7, "source": "phreeqc"},
+      "enthalpy": {"value": 173.24, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "ZnOH+",
+      "defines": "ZnOH+(aq)",
+      "reaction": {"H2O(l)": -1, "Zn+2(aq)": -1, "H+(aq)": 1, "ZnOH+(aq)": 1},
+      "log10_k": {"value": -8.997, "source": "minteq_v4"},
+      "enthalpy": {"value": 55.81, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "Zn(OH)2",
+      "defines": "Zn(OH)2(aq)",
+      "reaction": {"H2O(l)": -2, "Zn+2(aq)": -1, "H+(aq)": 2, "Zn(OH)2(aq)": 1},
+      "log10_k": {"value": -17.794, "source": "minteq_v4"},
+      "enthalpy": {"value": 137.23, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Zn(OH)3-",
+      "defines": "Zn(OH)3-(aq)",
+      "reaction": {"H2O(l)": -3, "Zn+2(aq)": -1, "H+(aq)": 3, "Zn(OH)3-(aq)": 1},
+      "log10_k": {"value": -28.091, "source": "minteq_v4"},
+      "enthalpy": {"value": 144.67, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Zn(OH)4-2",
+      "defines": "Zn(OH)4-2(aq)",
+      "reaction": {"H2O(l)": -4, "Zn+2(aq)": -1, "H+(aq)": 4, "Zn(OH)4-2(aq)": 1},
+      "log10_k": {"value": -40.488, "source": "minteq_v4"},
+      "enthalpy": {"value": 172.34, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "FeOH+",
+      "defines": "FeOH+(aq)",
+      "reaction": {"Fe+2(aq)": -1, "H2O(l)": -1, "FeOH+(aq)": 1, "H+(aq)": 1},
+      "log10_k": {"value": -9.5, "source": "phreeqc"},
+      "enthalpy": {"value": 55.23, "unit": "kJ/mol", "source": "phreeqc"},
+      "note": "minteq.v4, WATEQ4F and Thermoddem agree within 0.1. The NBS tables give -6.77 together with their old value for Fe+2, and are not used"
+    },
+    {
+      "id": "Fe(OH)2",
+      "defines": "Fe(OH)2(aq)",
+      "reaction": {"Fe+2(aq)": -1, "H2O(l)": -2, "Fe(OH)2(aq)": 1, "H+(aq)": 2},
+      "log10_k": {"value": -20.57, "source": "phreeqc"},
+      "enthalpy": {"value": 119.52, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "Fe(OH)3-",
+      "defines": "Fe(OH)3-(aq)",
+      "reaction": {"Fe+2(aq)": -1, "H2O(l)": -3, "Fe(OH)3-(aq)": 1, "H+(aq)": 3},
+      "log10_k": {"value": -31, "source": "phreeqc"},
+      "enthalpy": {"value": 126.78, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "FeOH+2",
+      "defines": "FeOH+2(aq)",
+      "reaction": {"Fe+3(aq)": -1, "H2O(l)": -1, "FeOH+2(aq)": 1, "H+(aq)": 1},
+      "log10_k": {"value": -2.19, "source": "phreeqc"},
+      "enthalpy": {"value": 43.51, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "Fe(OH)2+",
+      "defines": "Fe(OH)2+(aq)",
+      "reaction": {"Fe+3(aq)": -1, "H2O(l)": -2, "Fe(OH)2+(aq)": 1, "H+(aq)": 2},
+      "log10_k": {"value": -5.67, "source": "phreeqc"},
+      "enthalpy": {"value": 71.55, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "Fe(OH)3",
+      "defines": "Fe(OH)3(aq)",
+      "reaction": {"Fe+3(aq)": -1, "H2O(l)": -3, "Fe(OH)3(aq)": 1, "H+(aq)": 3},
+      "log10_k": {"value": -12.56, "source": "phreeqc"},
+      "enthalpy": {"value": 103.76, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "Fe(OH)4-",
+      "defines": "Fe(OH)4-(aq)",
+      "reaction": {"Fe+3(aq)": -1, "H2O(l)": -4, "Fe(OH)4-(aq)": 1, "H+(aq)": 4},
+      "log10_k": {"value": -21.6, "source": "phreeqc"},
+      "enthalpy": {"value": 133.47, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "Fe2(OH)2+4",
+      "defines": "Fe2(OH)2+4(aq)",
+      "reaction": {"Fe+3(aq)": -2, "H2O(l)": -2, "Fe2(OH)2+4(aq)": 1, "H+(aq)": 2},
+      "log10_k": {"value": -2.95, "source": "phreeqc"},
+      "enthalpy": {"value": 56.48, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "CuOH+",
+      "defines": "CuOH+(aq)",
+      "reaction": {"Cu+2(aq)": -1, "H2O(l)": -1, "CuOH+(aq)": 1, "H+(aq)": 1},
+      "log10_k": {"value": -7.497, "source": "minteq_v4"},
+      "enthalpy": {"value": 35.81, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "Cu(OH)2",
+      "defines": "Cu(OH)2(aq)",
+      "reaction": {"Cu+2(aq)": -1, "H2O(l)": -2, "Cu(OH)2(aq)": 1, "H+(aq)": 2},
+      "log10_k": {"value": -16.194, "source": "minteq_v4"},
+      "enthalpy": {"value": 85.09, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Cu(OH)3-",
+      "defines": "Cu(OH)3-(aq)",
+      "reaction": {"Cu+2(aq)": -1, "H2O(l)": -3, "Cu(OH)3-(aq)": 1, "H+(aq)": 3},
+      "log10_k": {"value": -26.879, "source": "minteq_v4"},
+      "enthalpy": {"value": 139.44, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Cu(OH)4-2",
+      "defines": "Cu(OH)4-2(aq)",
+      "reaction": {"Cu+2(aq)": -1, "H2O(l)": -4, "Cu(OH)4-2(aq)": 1, "H+(aq)": 4},
+      "log10_k": {"value": -39.98, "source": "minteq_v4"},
+      "enthalpy": {"value": 178.32, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Cu2(OH)2+2",
+      "defines": "Cu2(OH)2+2(aq)",
+      "reaction": {"Cu+2(aq)": -2, "H2O(l)": -2, "Cu2(OH)2+2(aq)": 1, "H+(aq)": 2},
+      "log10_k": {"value": -10.594, "source": "minteq_v4"},
+      "enthalpy": {"value": 76.62, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "AgOH",
+      "defines": "AgOH(aq)",
+      "reaction": {"Ag+(aq)": -1, "H2O(l)": -1, "AgOH(aq)": 1, "H+(aq)": 1},
+      "log10_k": {"value": -11.997, "source": "minteq_v4"},
+      "enthalpy": {"value": 49.63, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Ag(OH)2-",
+      "defines": "Ag(OH)2-(aq)",
+      "reaction": {"Ag+(aq)": -1, "H2O(l)": -2, "Ag(OH)2-(aq)": 1, "H+(aq)": 2},
+      "log10_k": {"value": -24.004, "source": "minteq_v4"},
+      "enthalpy": {"value": 93.95, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "PbOH+",
+      "defines": "PbOH+(aq)",
+      "reaction": {"H2O(l)": -1, "Pb+2(aq)": -1, "H+(aq)": 1, "PbOH+(aq)": 1},
+      "log10_k": {"value": -7.597, "source": "minteq_v4"},
+      "enthalpy": {"value": 4.02, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Pb(OH)2",
+      "defines": "Pb(OH)2(aq)",
+      "reaction": {"H2O(l)": -2, "Pb+2(aq)": -1, "H+(aq)": 2, "Pb(OH)2(aq)": 1},
+      "log10_k": {"value": -17.094, "source": "minteq_v4"},
+      "enthalpy": {"value": 97.82, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Pb(OH)3-",
+      "defines": "Pb(OH)3-(aq)",
+      "reaction": {"H2O(l)": -3, "Pb+2(aq)": -1, "H+(aq)": 3, "Pb(OH)3-(aq)": 1},
+      "log10_k": {"value": -28.091, "source": "minteq_v4"},
+      "enthalpy": {"value": 130.49, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Pb(OH)4-2",
+      "defines": "Pb(OH)4-2(aq)",
+      "reaction": {"H2O(l)": -4, "Pb+2(aq)": -1, "H+(aq)": 4, "Pb(OH)4-2(aq)": 1},
+      "log10_k": {"value": -39.699, "source": "minteq_v4"},
+      "enthalpy": {"value": 197.47, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "CuNH3+2",
+      "defines": "CuNH3+2(aq)",
+      "reaction": {"Cu+2(aq)": -1, "NH4+(aq)": -1, "CuNH3+2(aq)": 1, "H+(aq)": 1},
+      "log10_k": {"value": -5.1529, "source": "nbs_tn270"},
+      "enthalpy": {"value": 28.83, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "Cu(NH3)2+2",
+      "defines": "Cu(NH3)2+2(aq)",
+      "reaction": {"Cu+2(aq)": -1, "NH4+(aq)": -2, "Cu(NH3)2+2(aq)": 1, "H+(aq)": 2},
+      "log10_k": {"value": -10.9949, "source": "nbs_tn270"},
+      "enthalpy": {"value": 57.99, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "Cu(NH3)3+2",
+      "defines": "Cu(NH3)3+2(aq)",
+      "reaction": {"Cu+2(aq)": -1, "NH4+(aq)": -3, "Cu(NH3)3+2(aq)": 1, "H+(aq)": 3},
+      "log10_k": {"value": -17.4234, "source": "nbs_tn270"},
+      "enthalpy": {"value": 87.15, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "Cu(NH3)4+2",
+      "defines": "Cu(NH3)4+2(aq)",
+      "reaction": {"Cu+2(aq)": -1, "NH4+(aq)": -4, "Cu(NH3)4+2(aq)": 1, "H+(aq)": 4},
+      "log10_k": {"value": -24.6434, "source": "nbs_tn270"},
+      "enthalpy": {"value": 116.73, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "AgNH3+",
+      "defines": "AgNH3+(aq)",
+      "reaction": {"Ag+(aq)": -1, "NH4+(aq)": -1, "AgNH3+(aq)": 1, "H+(aq)": 1},
+      "log10_k": {"value": -5.934, "source": "minteq_v4"},
+      "enthalpy": {"value": 32.4, "unit": "kJ/mol", "source": "minteq_v4"},
+      "note": "minteq.v4 gives an enthalpy of -72 kJ/mol. As for Ag(NH3)2+, the -52.2 kJ/mol of making NH4+ was added there with the wrong sign; it is corrected here"
+    },
+    {
+      "id": "Ag(NH3)2+",
+      "defines": "Ag(NH3)2+(aq)",
+      "reaction": {"Ag+(aq)": -1, "NH4+(aq)": -2, "Ag(NH3)2+(aq)": 1, "H+(aq)": 2},
+      "log10_k": {"value": -11.268, "source": "minteq_v4"},
+      "enthalpy": {"value": 48.14, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "The enthalpy in minteq.v4, -160 kJ/mol, has the heat of making 2 NH4+ added with the wrong sign"
+    },
+    {
+      "id": "Zn(NH3)4+2",
+      "defines": "Zn(NH3)4+2(aq)",
+      "reaction": {"NH4+(aq)": -4, "Zn+2(aq)": -1, "H+(aq)": 4, "Zn(NH3)4+2(aq)": 1},
+      "log10_k": {"value": -28.4551, "source": "nbs_tn270"},
+      "enthalpy": {"value": 150.46, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "ZnNH3+2",
+      "defines": "ZnNH3+2(aq)",
+      "reaction": {"NH4+(aq)": -1, "Zn+2(aq)": -1, "H+(aq)": 1, "ZnNH3+2(aq)": 1},
+      "log10_k": {"value": -7.1174, "source": "nbs_tn270"},
+      "enthalpy": {
+        "value": 37.61,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "Not measured. An estimate: 0.25 times that of Zn(NH3)4+2(aq)"
+      }
+    },
+    {
+      "id": "Zn(NH3)2+2",
+      "defines": "Zn(NH3)2+2(aq)",
+      "reaction": {"NH4+(aq)": -2, "Zn+2(aq)": -1, "H+(aq)": 2, "Zn(NH3)2+2(aq)": 1},
+      "log10_k": {"value": -14.1322, "source": "nbs_tn270"},
+      "enthalpy": {
+        "value": 75.23,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "Not measured. An estimate: 0.5 times that of Zn(NH3)4+2(aq)"
+      }
+    },
+    {
+      "id": "Zn(NH3)3+2",
+      "defines": "Zn(NH3)3+2(aq)",
+      "reaction": {"NH4+(aq)": -3, "Zn+2(aq)": -1, "H+(aq)": 3, "Zn(NH3)3+2(aq)": 1},
+      "log10_k": {"value": -21.147, "source": "nbs_tn270"},
+      "enthalpy": {
+        "value": 112.84,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "Not measured. An estimate: 0.75 times that of Zn(NH3)4+2(aq)"
+      }
+    },
+    {
+      "id": "NaSO4-",
+      "defines": "NaSO4-(aq)",
+      "reaction": {"Na+(aq)": -1, "SO4-2(aq)": -1, "NaSO4-(aq)": 1},
+      "log10_k": {"value": 0.94, "source": "phreeqc"},
+      "enthalpy": {"value": 8.23, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "KSO4-",
+      "defines": "KSO4-(aq)",
+      "reaction": {"K+(aq)": -1, "SO4-2(aq)": -1, "KSO4-(aq)": 1},
+      "log10_k": {"value": 1.18, "source": "phreeqc"},
+      "enthalpy": {"value": 3, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "NH4SO4-",
+      "defines": "NH4SO4-(aq)",
+      "reaction": {"NH4+(aq)": -1, "SO4-2(aq)": -1, "NH4SO4-(aq)": 1},
+      "log10_k": {"value": 1.297, "source": "phreeqc"},
+      "enthalpy": {
+        "value": 3.47,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "Worked out from the heat of (NH4)2SO4 in 500 mol of water per mol, page 3-81"
+      },
+      "note": "An apparent value, good only for a library without heat of dilution. phreeqc.dat's enthalpy of -6.33 gives (NH4)2SO4 in 500 mol of water -2.9 kJ/mol, where 1.75 were measured. In 100 mol of water this one gives 2.3 against 1.1"
+    },
+    {
+      "id": "MgSO4",
+      "defines": "MgSO4(aq)",
+      "reaction": {"Mg+2(aq)": -1, "SO4-2(aq)": -1, "MgSO4(aq)": 1},
+      "log10_k": {"value": 2.42, "source": "phreeqc"},
+      "enthalpy": {"value": 5.8, "unit": "kJ/mol", "source": "minteq_v4"},
+      "note": "Neither phreeqc.dat's enthalpy of 19.0 nor the 20.1 of the NBS row for this ion pair agrees with the heat that the NBS tables give for solutions of MgSO4. With this one they hold 3.1 kJ/mol in 500 mol of water and 3.4 in 100, where 4.1 and 5.5 were measured. The library has no heat of dilution of its own"
+    },
+    {
+      "id": "Mg(SO4)2-2",
+      "defines": "Mg(SO4)2-2(aq)",
+      "reaction": {"Mg+2(aq)": -1, "SO4-2(aq)": -2, "Mg(SO4)2-2(aq)": 1},
+      "log10_k": {"value": 2.94, "source": "phreeqc"},
+      "enthalpy": {"value": 5.4, "unit": "kJ/mol", "source": "phreeqc"},
+      "note": "The enthalpy is the sum of the two steps in phreeqc.dat, 19.0 and -13.6"
+    },
+    {
+      "id": "CaSO4",
+      "defines": "CaSO4(aq)",
+      "reaction": {"Ca+2(aq)": -1, "SO4-2(aq)": -1, "CaSO4(aq)": 1},
+      "log10_k": {"value": 2.14, "source": "phreeqc"},
+      "enthalpy": {"value": 7.1, "unit": "kJ/mol", "source": "minteq_v4"},
+      "note": "With phreeqc.dat's enthalpy of 24.4, 17.2 mmol of gypsum would dissolve in 1 kg of water at 40 °C. Measured are 15.4 mmol/L (Hulett and Allen 1902, in Seidell 1919), and this enthalpy gives 15.5 mmol/kg. It is less good at 0 and 55 °C, with 14.0 and 16.1 against 12.9 and 14.8"
+    },
+    {
+      "id": "ZnSO4",
+      "defines": "ZnSO4(aq)",
+      "reaction": {"SO4-2(aq)": -1, "Zn+2(aq)": -1, "ZnSO4(aq)": 1},
+      "log10_k": {"value": 2.26, "source": "phreeqc"},
+      "enthalpy": {"value": 6.2, "unit": "kJ/mol", "source": "minteq_v4"},
+      "note": "Neither phreeqc.dat's enthalpy of 16.15 nor the 15.5 of the NBS row for this ion pair agrees with the heat that the NBS tables give for solutions of ZnSO4. With this one they hold 2.8 kJ/mol in 500 mol of water and 3.9 in 100, where 4.2 and 5.0 were measured. The library has no heat of dilution of its own"
+    },
+    {
+      "id": "Zn(SO4)2-2",
+      "defines": "Zn(SO4)2-2(aq)",
+      "reaction": {"SO4-2(aq)": -2, "Zn+2(aq)": -1, "Zn(SO4)2-2(aq)": 1},
+      "log10_k": {"value": 1.15, "source": "phreeqc"},
+      "enthalpy": {"value": 17.52, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "CuSO4",
+      "defines": "CuSO4(aq)",
+      "reaction": {"Cu+2(aq)": -1, "SO4-2(aq)": -1, "CuSO4(aq)": 1},
+      "log10_k": {"value": 2.36, "source": "minteq_v4"},
+      "enthalpy": {"value": 8.7, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "FeSO4",
+      "defines": "FeSO4(aq)",
+      "reaction": {"Fe+2(aq)": -1, "SO4-2(aq)": -1, "FeSO4(aq)": 1},
+      "log10_k": {"value": 2.39, "source": "minteq_v4"},
+      "enthalpy": {"value": 8, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "FeSO4+",
+      "defines": "FeSO4+(aq)",
+      "reaction": {"Fe+3(aq)": -1, "SO4-2(aq)": -1, "FeSO4+(aq)": 1},
+      "log10_k": {"value": 4.05, "source": "minteq_v4"},
+      "enthalpy": {"value": 25, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "Fe(SO4)2-",
+      "defines": "Fe(SO4)2-(aq)",
+      "reaction": {"Fe+3(aq)": -1, "SO4-2(aq)": -2, "Fe(SO4)2-(aq)": 1},
+      "log10_k": {"value": 5.38, "source": "minteq_v4"},
+      "enthalpy": {"value": 19.2, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "AlSO4+",
+      "defines": "AlSO4+(aq)",
+      "reaction": {"Al+3(aq)": -1, "SO4-2(aq)": -1, "AlSO4+(aq)": 1},
+      "log10_k": {"value": 3.89, "source": "minteq_v4"},
+      "enthalpy": {"value": 9.58, "unit": "kJ/mol", "source": "phreeqc"},
+      "note": "With the enthalpies of 28 here and 11.9 for Al(SO4)2- from minteq.v4.dat, NH4Al(SO4)2 in 500 mol of water would hold 23.0 kJ/mol. Measured are 8.7 (NBS tables), and with this one it is 10.8. In 3500 mol of water it is still 10.0, against 3.2"
+    },
+    {
+      "id": "Al(SO4)2-",
+      "defines": "Al(SO4)2-(aq)",
+      "reaction": {"Al+3(aq)": -1, "SO4-2(aq)": -2, "Al(SO4)2-(aq)": 1},
+      "log10_k": {"value": 4.92, "source": "minteq_v4"},
+      "enthalpy": {"value": 13.01, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "AgSO4-",
+      "defines": "AgSO4-(aq)",
+      "reaction": {"Ag+(aq)": -1, "SO4-2(aq)": -1, "AgSO4-(aq)": 1},
+      "log10_k": {"value": 1.3, "source": "minteq_v4"},
+      "enthalpy": {"value": 6.2, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "PbSO4",
+      "defines": "PbSO4(aq)",
+      "reaction": {"Pb+2(aq)": -1, "SO4-2(aq)": -1, "PbSO4(aq)": 1},
+      "log10_k": {"value": 2.69, "source": "minteq_v4"},
+      "enthalpy": {"value": 6.86, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "ZnCl+",
+      "defines": "ZnCl+(aq)",
+      "reaction": {"Cl-(aq)": -1, "Zn+2(aq)": -1, "ZnCl+(aq)": 1},
+      "log10_k": {"value": 0.4, "source": "minteq_v4"},
+      "enthalpy": {"value": 5.4, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "ZnCl2",
+      "defines": "ZnCl2(aq)",
+      "reaction": {"Cl-(aq)": -2, "Zn+2(aq)": -1, "ZnCl2(aq)": 1},
+      "log10_k": {"value": 0.6, "source": "minteq_v4"},
+      "enthalpy": {"value": 37, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "ZnCl3-",
+      "defines": "ZnCl3-(aq)",
+      "reaction": {"Cl-(aq)": -3, "Zn+2(aq)": -1, "ZnCl3-(aq)": 1},
+      "log10_k": {"value": 0.5, "source": "minteq_v4"},
+      "enthalpy": {"value": 40, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "ZnCl4-2",
+      "defines": "ZnCl4-2(aq)",
+      "reaction": {"Cl-(aq)": -4, "Zn+2(aq)": -1, "ZnCl4-2(aq)": 1},
+      "log10_k": {"value": 0.199, "source": "minteq_v4"},
+      "enthalpy": {"value": 45.86, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "CuCl+",
+      "defines": "CuCl+(aq)",
+      "reaction": {"Cl-(aq)": -1, "Cu+2(aq)": -1, "CuCl+(aq)": 1},
+      "log10_k": {"value": 0.2, "source": "minteq_v4"},
+      "enthalpy": {"value": 8.3, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "CuCl2",
+      "defines": "CuCl2(aq)",
+      "reaction": {"Cl-(aq)": -2, "Cu+2(aq)": -1, "CuCl2(aq)": 1},
+      "log10_k": {"value": -0.26, "source": "minteq_v4"},
+      "enthalpy": {"value": 44.18, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "CuCl2-",
+      "defines": "CuCl2-(aq)",
+      "reaction": {"Cl-(aq)": -2, "Cu+(aq)": -1, "CuCl2-(aq)": 1},
+      "log10_k": {"value": 5.42, "source": "minteq_v4"},
+      "enthalpy": {"value": -1.76, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "FeCl+2",
+      "defines": "FeCl+2(aq)",
+      "reaction": {"Cl-(aq)": -1, "Fe+3(aq)": -1, "FeCl+2(aq)": 1},
+      "log10_k": {"value": 1.48, "source": "minteq_v4"},
+      "enthalpy": {"value": 23, "unit": "kJ/mol", "source": "minteq_v4"},
+      "note": "WATEQ4F and Thermoddem have nearly the same constant and enthalpy. The NBS tables give 35.4 kJ/mol, and are not used"
+    },
+    {
+      "id": "FeCl2+",
+      "defines": "FeCl2+(aq)",
+      "reaction": {"Cl-(aq)": -2, "Fe+3(aq)": -1, "FeCl2+(aq)": 1},
+      "log10_k": {"value": 2.13, "source": "minteq_v4"},
+      "enthalpy": {"value": 22.18, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "PbCl+",
+      "defines": "PbCl+(aq)",
+      "reaction": {"Cl-(aq)": -1, "Pb+2(aq)": -1, "PbCl+(aq)": 1},
+      "log10_k": {"value": 1.55, "source": "minteq_v4"},
+      "enthalpy": {"value": 8.7, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "PbCl2",
+      "defines": "PbCl2(aq)",
+      "reaction": {"Cl-(aq)": -2, "Pb+2(aq)": -1, "PbCl2(aq)": 1},
+      "log10_k": {"value": 2.2, "source": "minteq_v4"},
+      "enthalpy": {"value": 12, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "PbCl3-",
+      "defines": "PbCl3-(aq)",
+      "reaction": {"Cl-(aq)": -3, "Pb+2(aq)": -1, "PbCl3-(aq)": 1},
+      "log10_k": {"value": 1.8, "source": "minteq_v4"},
+      "enthalpy": {"value": 4, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "PbCl4-2",
+      "defines": "PbCl4-2(aq)",
+      "reaction": {"Cl-(aq)": -4, "Pb+2(aq)": -1, "PbCl4-2(aq)": 1},
+      "log10_k": {"value": 1.46, "source": "minteq_v4"},
+      "enthalpy": {"value": 14.77, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "AgCl",
+      "defines": "AgCl(aq)",
+      "reaction": {"Ag+(aq)": -1, "Cl-(aq)": -1, "AgCl(aq)": 1},
+      "log10_k": {"value": 3.31, "source": "minteq_v4"},
+      "enthalpy": {"value": -12, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "AgCl2-",
+      "defines": "AgCl2-(aq)",
+      "reaction": {"Ag+(aq)": -1, "Cl-(aq)": -2, "AgCl2-(aq)": 1},
+      "log10_k": {"value": 5.25, "source": "minteq_v4"},
+      "enthalpy": {"value": -16, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "AgCl3-2",
+      "defines": "AgCl3-2(aq)",
+      "reaction": {"Ag+(aq)": -1, "Cl-(aq)": -3, "AgCl3-2(aq)": 1},
+      "log10_k": {"value": 5.2, "source": "minteq_v4"},
+      "enthalpy": {"value": -46.5, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "PbI+",
+      "defines": "PbI+(aq)",
+      "reaction": {"I-(aq)": -1, "Pb+2(aq)": -1, "PbI+(aq)": 1},
+      "log10_k": {"value": 2, "source": "minteq_v4"}
+    },
+    {
+      "id": "PbI2",
+      "defines": "PbI2(aq)",
+      "reaction": {"I-(aq)": -2, "Pb+2(aq)": -1, "PbI2(aq)": 1},
+      "log10_k": {"value": 3.2, "source": "minteq_v4"}
+    },
+    {
+      "id": "PbI3-",
+      "defines": "PbI3-(aq)",
+      "reaction": {"I-(aq)": -3, "Pb+2(aq)": -1, "PbI3-(aq)": 1},
+      "log10_k": {"value": 3.4308, "source": "nbs_tn270"}
+    },
+    {
+      "id": "PbI4-2",
+      "defines": "PbI4-2(aq)",
+      "reaction": {"I-(aq)": -4, "Pb+2(aq)": -1, "PbI4-2(aq)": 1},
+      "log10_k": {"value": 4.2151, "source": "nbs_tn270"}
+    },
+    {
+      "id": "AgI",
+      "defines": "AgI(aq)",
+      "reaction": {"Ag+(aq)": -1, "I-(aq)": -1, "AgI(aq)": 1},
+      "log10_k": {"value": 6.6, "source": "wateq4f"}
+    },
+    {
+      "id": "AgI2-",
+      "defines": "AgI2-(aq)",
+      "reaction": {"Ag+(aq)": -1, "I-(aq)": -2, "AgI2-(aq)": 1},
+      "log10_k": {"value": 10.68, "source": "wateq4f"}
+    },
+    {
+      "id": "AgI3-2",
+      "defines": "AgI3-2(aq)",
+      "reaction": {"Ag+(aq)": -1, "I-(aq)": -3, "AgI3-2(aq)": 1},
+      "log10_k": {"value": 13.37, "source": "wateq4f"},
+      "enthalpy": {"value": -122.02, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "AgI4-3",
+      "defines": "AgI4-3(aq)",
+      "reaction": {"Ag+(aq)": -1, "I-(aq)": -4, "AgI4-3(aq)": 1},
+      "log10_k": {"value": 14.08, "source": "wateq4f"}
+    },
+    {
+      "id": "I3-",
+      "defines": "I3-(aq)",
+      "reaction": {"I-(aq)": -1, "I2(aq)": -1, "I3-(aq)": 1},
+      "log10_k": {"value": 2.8514, "source": "nbs_tn270"},
+      "enthalpy": {"value": -18.87, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "PbNO3+",
+      "defines": "PbNO3+(aq)",
+      "reaction": {"NO3-(aq)": -1, "Pb+2(aq)": -1, "PbNO3+(aq)": 1},
+      "log10_k": {"value": 1.17, "source": "minteq_v4"},
+      "enthalpy": {
+        "value": -10.52,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "Worked out from the heat of Pb(NO3)2 in 400 mol of water per mol, page 3-191"
+      },
+      "note": "An apparent value, good only for a library without heat of dilution. minteq.v4.dat's enthalpy of 2 gives Pb(NO3)2 in 400 mol of water 0.9 kJ/mol, where -5.0 were measured. With this one its solubility from 0 to 40 °C, relative to 25 °C, is within 5 % of Mulder's measurements (in Seidell 1919)"
+    },
+    {
+      "id": "NaHCO3",
+      "defines": "NaHCO3(aq)",
+      "reaction": {"CO3-2(aq)": -1, "H+(aq)": -1, "Na+(aq)": -1, "NaHCO3(aq)": 1},
+      "log10_k": {"value": 9.896, "source": "phreeqc"},
+      "enthalpy": {"value": -26.65, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "phreeqc.dat gives an enthalpy of -3.2 kJ/mol, which it fits to the solubility of calcite in NaCl. It is not used, because the heats of NaHCO3 solutions measured up to 1.4 mol/kg (NBS Technical Note 270-8, page 39) fall with the concentration, as the NBS value for the ion pair says, and do not rise"
+    },
+    {
+      "id": "KHCO3",
+      "defines": "KHCO3(aq)",
+      "reaction": {"CO3-2(aq)": -1, "H+(aq)": -1, "K+(aq)": -1, "KHCO3(aq)": 1},
+      "log10_k": {"value": 10.063, "source": "phreeqc"},
+      "enthalpy": {"value": -11.17, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "MgCO3",
+      "defines": "MgCO3(aq)",
+      "reaction": {"CO3-2(aq)": -1, "Mg+2(aq)": -1, "MgCO3(aq)": 1},
+      "log10_k": {"value": 2.92, "source": "minteq_v4"},
+      "enthalpy": {"value": 12, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "MgHCO3+",
+      "defines": "MgHCO3+(aq)",
+      "reaction": {"CO3-2(aq)": -1, "H+(aq)": -1, "Mg+2(aq)": -1, "MgHCO3+(aq)": 1},
+      "log10_k": {"value": 11.339, "source": "minteq_v4"},
+      "enthalpy": {"value": -10.6, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "CaCO3",
+      "defines": "CaCO3(aq)",
+      "reaction": {"CO3-2(aq)": -1, "Ca+2(aq)": -1, "CaCO3(aq)": 1},
+      "log10_k": {"value": 3.2, "source": "minteq_v4"},
+      "enthalpy": {"value": 16, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "CaHCO3+",
+      "defines": "CaHCO3+(aq)",
+      "reaction": {"CO3-2(aq)": -1, "Ca+2(aq)": -1, "H+(aq)": -1, "CaHCO3+(aq)": 1},
+      "log10_k": {"value": 11.599, "source": "minteq_v4"},
+      "enthalpy": {"value": 5.4, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "BaCO3",
+      "defines": "BaCO3(aq)",
+      "reaction": {"Ba+2(aq)": -1, "CO3-2(aq)": -1, "BaCO3(aq)": 1},
+      "log10_k": {"value": 2.71, "source": "minteq_v4"},
+      "enthalpy": {"value": 16, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "BaHCO3+",
+      "defines": "BaHCO3+(aq)",
+      "reaction": {"Ba+2(aq)": -1, "CO3-2(aq)": -1, "H+(aq)": -1, "BaHCO3+(aq)": 1},
+      "log10_k": {"value": 11.309, "source": "minteq_v4"},
+      "enthalpy": {"value": 10.4, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "ZnCO3",
+      "defines": "ZnCO3(aq)",
+      "reaction": {"CO3-2(aq)": -1, "Zn+2(aq)": -1, "ZnCO3(aq)": 1},
+      "log10_k": {"value": 4.76, "source": "minteq_v4"}
+    },
+    {
+      "id": "ZnHCO3+",
+      "defines": "ZnHCO3+(aq)",
+      "reaction": {"CO3-2(aq)": -1, "H+(aq)": -1, "Zn+2(aq)": -1, "ZnHCO3+(aq)": 1},
+      "log10_k": {"value": 11.829, "source": "minteq_v4"},
+      "enthalpy": {"value": -11.04, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "CuCO3",
+      "defines": "CuCO3(aq)",
+      "reaction": {"CO3-2(aq)": -1, "Cu+2(aq)": -1, "CuCO3(aq)": 1},
+      "log10_k": {"value": 6.77, "source": "minteq_v4"},
+      "enthalpy": {"value": -0.34, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "CuHCO3+",
+      "defines": "CuHCO3+(aq)",
+      "reaction": {"CO3-2(aq)": -1, "Cu+2(aq)": -1, "H+(aq)": -1, "CuHCO3+(aq)": 1},
+      "log10_k": {"value": 12.129, "source": "minteq_v4"},
+      "enthalpy": {"value": -6, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Cu(CO3)2-2",
+      "defines": "Cu(CO3)2-2(aq)",
+      "reaction": {"CO3-2(aq)": -2, "Cu+2(aq)": -1, "Cu(CO3)2-2(aq)": 1},
+      "log10_k": {"value": 10.2, "source": "minteq_v4"}
+    },
+    {
+      "id": "FeHCO3+",
+      "defines": "FeHCO3+(aq)",
+      "reaction": {"CO3-2(aq)": -1, "Fe+2(aq)": -1, "H+(aq)": -1, "FeHCO3+(aq)": 1},
+      "log10_k": {"value": 11.429, "source": "minteq_v4"},
+      "enthalpy": {"value": -10.97, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "FeCO3",
+      "defines": "FeCO3(aq)",
+      "reaction": {"CO3-2(aq)": -1, "Fe+2(aq)": -1, "FeCO3(aq)": 1},
+      "log10_k": {"value": 4.38, "source": "phreeqc"},
+      "enthalpy": {"value": -0.2, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "PbCO3",
+      "defines": "PbCO3(aq)",
+      "reaction": {"CO3-2(aq)": -1, "Pb+2(aq)": -1, "PbCO3(aq)": 1},
+      "log10_k": {"value": 6.478, "source": "minteq_v4"},
+      "enthalpy": {"value": -2.91, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "PbHCO3+",
+      "defines": "PbHCO3+(aq)",
+      "reaction": {"CO3-2(aq)": -1, "H+(aq)": -1, "Pb+2(aq)": -1, "PbHCO3+(aq)": 1},
+      "log10_k": {"value": 13.2, "source": "minteq_v4"}
+    },
+    {
+      "id": "Pb(CO3)2-2",
+      "defines": "Pb(CO3)2-2(aq)",
+      "reaction": {"CO3-2(aq)": -2, "Pb+2(aq)": -1, "Pb(CO3)2-2(aq)": 1},
+      "log10_k": {"value": 9.938, "source": "minteq_v4"}
+    },
+    {
+      "id": "NaHPO4-",
+      "defines": "NaHPO4-(aq)",
+      "reaction": {"H+(aq)": -1, "Na+(aq)": -1, "PO4-3(aq)": -1, "NaHPO4-(aq)": 1},
+      "log10_k": {"value": 12.665, "source": "phreeqc"},
+      "enthalpy": {
+        "value": -14.77,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "No measurement found. Taken from HPO4-2(aq), as if no heat came from the step between the two"
+      }
+    },
+    {
+      "id": "KHPO4-",
+      "defines": "KHPO4-(aq)",
+      "reaction": {"H+(aq)": -1, "K+(aq)": -1, "PO4-3(aq)": -1, "KHPO4-(aq)": 1},
+      "log10_k": {"value": 12.665, "source": "phreeqc"},
+      "enthalpy": {
+        "value": -14.77,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "No measurement found. Taken from HPO4-2(aq), as if no heat came from the step between the two"
+      }
+    },
+    {
+      "id": "MgPO4-",
+      "defines": "MgPO4-(aq)",
+      "reaction": {"Mg+2(aq)": -1, "PO4-3(aq)": -1, "MgPO4-(aq)": 1},
+      "log10_k": {"value": 6.589, "source": "phreeqc"},
+      "enthalpy": {"value": 12.97, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "MgHPO4",
+      "defines": "MgHPO4(aq)",
+      "reaction": {"H+(aq)": -1, "Mg+2(aq)": -1, "PO4-3(aq)": -1, "MgHPO4(aq)": 1},
+      "log10_k": {"value": 15.245, "source": "phreeqc"},
+      "enthalpy": {"value": -0.96, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "MgH2PO4+",
+      "defines": "MgH2PO4+(aq)",
+      "reaction": {"H+(aq)": -2, "Mg+2(aq)": -1, "PO4-3(aq)": -1, "MgH2PO4+(aq)": 1},
+      "log10_k": {"value": 21.086, "source": "phreeqc"},
+      "enthalpy": {"value": -4.69, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "CaPO4-",
+      "defines": "CaPO4-(aq)",
+      "reaction": {"Ca+2(aq)": -1, "PO4-3(aq)": -1, "CaPO4-(aq)": 1},
+      "log10_k": {"value": 6.459, "source": "phreeqc"},
+      "enthalpy": {"value": 12.97, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "CaHPO4",
+      "defines": "CaHPO4(aq)",
+      "reaction": {"Ca+2(aq)": -1, "H+(aq)": -1, "PO4-3(aq)": -1, "CaHPO4(aq)": 1},
+      "log10_k": {"value": 15.114, "source": "phreeqc"},
+      "enthalpy": {"value": -0.96, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "CaH2PO4+",
+      "defines": "CaH2PO4+(aq)",
+      "reaction": {"Ca+2(aq)": -1, "H+(aq)": -2, "PO4-3(aq)": -1, "CaH2PO4+(aq)": 1},
+      "log10_k": {"value": 20.981, "source": "phreeqc"},
+      "enthalpy": {"value": -4.69, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "FeHPO4",
+      "defines": "FeHPO4(aq)",
+      "reaction": {"Fe+2(aq)": -1, "H+(aq)": -1, "PO4-3(aq)": -1, "FeHPO4(aq)": 1},
+      "log10_k": {"value": 15.975, "source": "minteq_v4"},
+      "enthalpy": {
+        "value": -14.77,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "No measurement found. Taken from HPO4-2(aq), as if no heat came from the step between the two"
+      }
+    },
+    {
+      "id": "FeH2PO4+",
+      "defines": "FeH2PO4+(aq)",
+      "reaction": {"Fe+2(aq)": -1, "H+(aq)": -2, "PO4-3(aq)": -1, "FeH2PO4+(aq)": 1},
+      "log10_k": {"value": 22.273, "source": "minteq_v4"},
+      "enthalpy": {
+        "value": -18.91,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "No measurement found. Taken from H2PO4-(aq), as if no heat came from the step between the two"
+      }
+    },
+    {
+      "id": "FeHPO4+",
+      "defines": "FeHPO4+(aq)",
+      "reaction": {"Fe+3(aq)": -1, "H+(aq)": -1, "PO4-3(aq)": -1, "FeHPO4+(aq)": 1},
+      "log10_k": {"value": 22.292, "source": "minteq_v4"},
+      "enthalpy": {"value": -30.54, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "FeH2PO4+2",
+      "defines": "FeH2PO4+2(aq)",
+      "reaction": {"Fe+3(aq)": -1, "H+(aq)": -2, "PO4-3(aq)": -1, "FeH2PO4+2(aq)": 1},
+      "log10_k": {"value": 23.8515, "source": "minteq_v4"},
+      "enthalpy": {
+        "value": -18.91,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "No measurement found. Taken from H2PO4-(aq), as if no heat came from the step between the two"
+      }
+    },
+    {
+      "id": "MgCH3COO+",
+      "defines": "MgCH3COO+(aq)",
+      "reaction": {"CH3COO-(aq)": -1, "Mg+2(aq)": -1, "MgCH3COO+(aq)": 1},
+      "log10_k": {"value": 1.27, "source": "minteq_v4"}
+    },
+    {
+      "id": "CaCH3COO+",
+      "defines": "CaCH3COO+(aq)",
+      "reaction": {"CH3COO-(aq)": -1, "Ca+2(aq)": -1, "CaCH3COO+(aq)": 1},
+      "log10_k": {"value": 1.18, "source": "minteq_v4"},
+      "enthalpy": {"value": 4, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "BaCH3COO+",
+      "defines": "BaCH3COO+(aq)",
+      "reaction": {"Ba+2(aq)": -1, "CH3COO-(aq)": -1, "BaCH3COO+(aq)": 1},
+      "log10_k": {"value": 1.07, "source": "minteq_v4"}
+    },
+    {
+      "id": "ZnCH3COO+",
+      "defines": "ZnCH3COO+(aq)",
+      "reaction": {"CH3COO-(aq)": -1, "Zn+2(aq)": -1, "ZnCH3COO+(aq)": 1},
+      "log10_k": {"value": 1.58, "source": "minteq_v4"},
+      "enthalpy": {"value": 8.3, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "Zn(CH3COO)2",
+      "defines": "Zn(CH3COO)2(aq)",
+      "reaction": {"CH3COO-(aq)": -2, "Zn+2(aq)": -1, "Zn(CH3COO)2(aq)": 1},
+      "log10_k": {"value": 2.6434, "source": "minteq_v4"},
+      "enthalpy": {"value": 22, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "CuCH3COO+",
+      "defines": "CuCH3COO+(aq)",
+      "reaction": {"CH3COO-(aq)": -1, "Cu+2(aq)": -1, "CuCH3COO+(aq)": 1},
+      "log10_k": {"value": 2.21, "source": "minteq_v4"},
+      "enthalpy": {"value": 7.1, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "Cu(CH3COO)2",
+      "defines": "Cu(CH3COO)2(aq)",
+      "reaction": {"CH3COO-(aq)": -2, "Cu+2(aq)": -1, "Cu(CH3COO)2(aq)": 1},
+      "log10_k": {"value": 3.4, "source": "minteq_v4"},
+      "enthalpy": {"value": 12, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "AgCH3COO",
+      "defines": "AgCH3COO(aq)",
+      "reaction": {"Ag+(aq)": -1, "CH3COO-(aq)": -1, "AgCH3COO(aq)": 1},
+      "log10_k": {"value": 0.73, "source": "minteq_v4"},
+      "enthalpy": {"value": 3, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "PbCH3COO+",
+      "defines": "PbCH3COO+(aq)",
+      "reaction": {"CH3COO-(aq)": -1, "Pb+2(aq)": -1, "PbCH3COO+(aq)": 1},
+      "log10_k": {"value": 2.68, "source": "minteq_v4"},
+      "enthalpy": {"value": -0.4, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "Pb(CH3COO)2",
+      "defines": "Pb(CH3COO)2(aq)",
+      "reaction": {"CH3COO-(aq)": -2, "Pb+2(aq)": -1, "Pb(CH3COO)2(aq)": 1},
+      "log10_k": {"value": 4.08, "source": "minteq_v4"},
+      "enthalpy": {"value": -0.8, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "FeCH3COO+",
+      "defines": "FeCH3COO+(aq)",
+      "reaction": {"CH3COO-(aq)": -1, "Fe+2(aq)": -1, "FeCH3COO+(aq)": 1},
+      "log10_k": {"value": 1.4, "source": "minteq_v4"}
+    },
+    {
+      "id": "FeCH3COO+2",
+      "defines": "FeCH3COO+2(aq)",
+      "reaction": {"CH3COO-(aq)": -1, "Fe+3(aq)": -1, "FeCH3COO+2(aq)": 1},
+      "log10_k": {"value": 4.0234, "source": "minteq_v4"}
+    },
+    {
+      "id": "Fe(CH3COO)2+",
+      "defines": "Fe(CH3COO)2+(aq)",
+      "reaction": {"CH3COO-(aq)": -2, "Fe+3(aq)": -1, "Fe(CH3COO)2+(aq)": 1},
+      "log10_k": {"value": 7.5723, "source": "minteq_v4"}
+    },
+    {
+      "id": "Fe(CH3COO)3",
+      "defines": "Fe(CH3COO)3(aq)",
+      "reaction": {"CH3COO-(aq)": -3, "Fe+3(aq)": -1, "Fe(CH3COO)3(aq)": 1},
+      "log10_k": {"value": 9.5867, "source": "minteq_v4"}
+    },
+    {
+      "id": "NaC8H4O4-",
+      "defines": "NaC8H4O4-(aq)",
+      "reaction": {"C8H4O4-2(aq)": -1, "Na+(aq)": -1, "NaC8H4O4-(aq)": 1},
+      "log10_k": {"value": 0.8, "source": "minteq_v4"},
+      "enthalpy": {"value": 4.18, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "KC8H4O4-",
+      "defines": "KC8H4O4-(aq)",
+      "reaction": {"C8H4O4-2(aq)": -1, "K+(aq)": -1, "KC8H4O4-(aq)": 1},
+      "log10_k": {"value": 0.7, "source": "minteq_v4"},
+      "enthalpy": {"value": 3.77, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "MgC8H4O4",
+      "defines": "MgC8H4O4(aq)",
+      "reaction": {"C8H4O4-2(aq)": -1, "Mg+2(aq)": -1, "MgC8H4O4(aq)": 1},
+      "log10_k": {"value": 2.49, "source": "minteq_v4"}
+    },
+    {
+      "id": "CaC8H4O4",
+      "defines": "CaC8H4O4(aq)",
+      "reaction": {"C8H4O4-2(aq)": -1, "Ca+2(aq)": -1, "CaC8H4O4(aq)": 1},
+      "log10_k": {"value": 2.45, "source": "minteq_v4"}
+    },
+    {
+      "id": "BaC8H4O4",
+      "defines": "BaC8H4O4(aq)",
+      "reaction": {"Ba+2(aq)": -1, "C8H4O4-2(aq)": -1, "BaC8H4O4(aq)": 1},
+      "log10_k": {"value": 2.33, "source": "minteq_v4"}
+    },
+    {
+      "id": "ZnC8H4O4",
+      "defines": "ZnC8H4O4(aq)",
+      "reaction": {"C8H4O4-2(aq)": -1, "Zn+2(aq)": -1, "ZnC8H4O4(aq)": 1},
+      "log10_k": {"value": 2.91, "source": "minteq_v4"},
+      "enthalpy": {"value": 13.39, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "CuC8H4O4",
+      "defines": "CuC8H4O4(aq)",
+      "reaction": {"C8H4O4-2(aq)": -1, "Cu+2(aq)": -1, "CuC8H4O4(aq)": 1},
+      "log10_k": {"value": 4.02, "source": "minteq_v4"},
+      "enthalpy": {"value": 8.37, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "PbC8H4O4",
+      "defines": "PbC8H4O4(aq)",
+      "reaction": {"C8H4O4-2(aq)": -1, "Pb+2(aq)": -1, "PbC8H4O4(aq)": 1},
+      "log10_k": {"value": 4.26, "source": "minteq_v4"}
+    },
+    {
+      "id": "AlC8H4O4+",
+      "defines": "AlC8H4O4+(aq)",
+      "reaction": {"Al+3(aq)": -1, "C8H4O4-2(aq)": -1, "AlC8H4O4+(aq)": 1},
+      "log10_k": {"value": 4.56, "source": "minteq_v4"}
+    },
+    {
+      "id": "C20H13O4-",
+      "defines": "C20H13O4-(aq)",
+      "reaction": {"C20H12O4-2(aq)": -1, "H+(aq)": -1, "C20H13O4-(aq)": 1},
+      "log10_k": {"value": 9.8918, "source": "tamura_1996"},
+      "note": "Measured as pKa 9.50 at an ionic strength of about 0.6, brought to 0 with the Davies equation"
+    },
+    {
+      "id": "C20H14O4",
+      "defines": "C20H14O4(aq)",
+      "reaction": {"C20H12O4-2(aq)": -1, "H+(aq)": -2, "C20H14O4(aq)": 1},
+      "log10_k": {"value": 19.1324, "source": "tamura_1996"},
+      "note": "Measured as pKa 9.05 at an ionic strength of about 0.6, brought to 0 with the Davies equation"
+    },
+    {
+      "id": "C14H15N3O3S",
+      "defines": "C14H15N3O3S(aq)",
+      "reaction": {"C14H14N3O3S-(aq)": -1, "H+(aq)": -1, "C14H15N3O3S(aq)": 1},
+      "log10_k": {"value": 3.37, "source": "prideaux_1917"},
+      "note": "Measured as K = 4.25 x 10^-4 at 25 °C, in very dilute hydrochloric acid"
+    },
+    {
+      "id": "C27H27Br2O5S-",
+      "defines": "C27H27Br2O5S-(aq)",
+      "reaction": {"C27H26Br2O5S-2(aq)": -1, "H+(aq)": -1, "C27H27Br2O5S-(aq)": 1},
+      "log10_k": {"value": 7.4412, "source": "avdeef_2023"},
+      "note": "Measured as pKa 7.12 at an ionic strength of about 0.1, brought to 0 with the Davies equation"
+    },
+    {
+      "id": "NaOH solid",
+      "defines": "NaOH(s)",
+      "reaction": {"H+(aq)": -1, "NaOH(s)": -1, "H2O(l)": 1, "Na+(aq)": 1},
+      "log10_k": {"value": 20.9425, "source": "nbs_tn270"},
+      "enthalpy": {"value": -100.34, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "The solid that forms at room temperature is NaOH:H2O, which is not in the list; this one stands for it"
+    },
+    {
+      "id": "MgO solid",
+      "defines": "MgO(s)",
+      "reaction": {"H+(aq)": -2, "MgO(s)": -1, "H2O(l)": 1, "Mg+2(aq)": 1},
+      "log10_k": {"value": 21.5841, "source": "minteq_v4"},
+      "enthalpy": {"value": -151.23, "unit": "kJ/mol", "source": "minteq_v4"},
+      "precipitates": false
+    },
+    {
+      "id": "Mg(OH)2 solid",
+      "defines": "Mg(OH)2(s)",
+      "reaction": {"H+(aq)": -2, "Mg(OH)2(s)": -1, "H2O(l)": 2, "Mg+2(aq)": 1},
+      "log10_k": {"value": 16.844, "source": "minteq_v4"},
+      "enthalpy": {"value": -114, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "Ca(OH)2 solid",
+      "defines": "Ca(OH)2(s)",
+      "reaction": {"Ca(OH)2(s)": -1, "H+(aq)": -2, "Ca+2(aq)": 1, "H2O(l)": 2},
+      "log10_k": {"value": 22.804, "source": "minteq_v4"},
+      "enthalpy": {"value": -128.62, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "Ba(OH)2:8H2O solid",
+      "defines": "Ba(OH)2:8H2O(s)",
+      "reaction": {"Ba(OH)2:8H2O(s)": -1, "H+(aq)": -2, "Ba+2(aq)": 1, "H2O(l)": 10},
+      "log10_k": {"value": 25.7478, "source": "seidell_1919"},
+      "enthalpy": {"value": -53.76, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "Worked out from the measured solubility with the Davies equation, taken at an ionic strength of at most 1. The NBS tables, minteq.v4 and llnl.dat give 24.4, and the enthalpies and entropies 24.15. Those would let less than a third of the measured amount dissolve"
+    },
+    {
+      "id": "Al(OH)3 solid",
+      "defines": "Al(OH)3(s)",
+      "reaction": {"Al(OH)3(s)": -1, "H+(aq)": -3, "Al+3(aq)": 1, "H2O(l)": 3},
+      "log10_k": {"value": 10.8, "source": "minteq_v4"},
+      "enthalpy": {"value": -111, "unit": "kJ/mol", "source": "minteq_v4"},
+      "note": "The amorphous solid that forms first"
+    },
+    {
+      "id": "Zn(OH)2 solid",
+      "defines": "Zn(OH)2(s)",
+      "reaction": {"H+(aq)": -2, "Zn(OH)2(s)": -1, "H2O(l)": 2, "Zn+2(aq)": 1},
+      "log10_k": {"value": 11.534, "source": "minteq_v4"},
+      "enthalpy": {"value": -81.8, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "Fe(OH)2 solid",
+      "defines": "Fe(OH)2(s)",
+      "reaction": {"Fe(OH)2(s)": -1, "H+(aq)": -2, "Fe+2(aq)": 1, "H2O(l)": 2},
+      "log10_k": {"value": 13.564, "source": "minteq_v4"},
+      "enthalpy": {
+        "value": -93.74,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "With Fe+2(aq) from USGS Bulletin 2131"
+      },
+      "note": "Thermoddem gives 12.85 and llnl.dat 13.90"
+    },
+    {
+      "id": "Fe(OH)3 solid",
+      "defines": "Fe(OH)3(s)",
+      "reaction": {"Fe(OH)3(s)": -1, "H+(aq)": -3, "Fe+3(aq)": 1, "H2O(l)": 3},
+      "log10_k": {"value": 3.191, "source": "minteq_v4"},
+      "enthalpy": {
+        "value": -84.4,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "With Fe+3(aq) from USGS Bulletin 2131"
+      },
+      "note": "The rust-brown solid that forms first. It turns into goethite over days. Enthalpies in the databases go from -73 kJ/mol in minteq.v4 to -84 in llnl.dat; the measured one is used"
+    },
+    {
+      "id": "CuO solid",
+      "defines": "CuO(s)",
+      "reaction": {"CuO(s)": -1, "H+(aq)": -2, "Cu+2(aq)": 1, "H2O(l)": 1},
+      "log10_k": {"value": 7.644, "source": "minteq_v4"},
+      "enthalpy": {"value": -64.87, "unit": "kJ/mol", "source": "minteq_v4"},
+      "precipitates": false
+    },
+    {
+      "id": "Cu(OH)2 solid",
+      "defines": "Cu(OH)2(s)",
+      "reaction": {"Cu(OH)2(s)": -1, "H+(aq)": -2, "Cu+2(aq)": 1, "H2O(l)": 2},
+      "log10_k": {"value": 8.674, "source": "minteq_v4"},
+      "enthalpy": {"value": -56.42, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "Ag2O solid",
+      "defines": "Ag2O(s)",
+      "reaction": {"Ag2O(s)": -1, "H+(aq)": -2, "Ag+(aq)": 2, "H2O(l)": 1},
+      "log10_k": {"value": 12.574, "source": "minteq_v4"},
+      "enthalpy": {"value": -45.62, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "Pb(OH)2 solid",
+      "defines": "Pb(OH)2(s)",
+      "reaction": {"H+(aq)": -2, "Pb(OH)2(s)": -1, "H2O(l)": 2, "Pb+2(aq)": 1},
+      "log10_k": {"value": 13.0732, "source": "openstax_chemistry"},
+      "enthalpy": {"value": -57.45, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "Thermoddem gives 13.51. phreeqc.dat gives 8.15, which would make it much less soluble than lead(II) oxide"
+    },
+    {
+      "id": "NaCl solid",
+      "defines": "NaCl(s)",
+      "reaction": {"NaCl(s)": -1, "Cl-(aq)": 1, "Na+(aq)": 1},
+      "log10_k": {"value": 1.57, "source": "phreeqc"},
+      "enthalpy": {"value": 3.87, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "KCl solid",
+      "defines": "KCl(s)",
+      "reaction": {"KCl(s)": -1, "Cl-(aq)": 1, "K+(aq)": 1},
+      "log10_k": {"value": 0.9, "source": "phreeqc"},
+      "enthalpy": {"value": 17.21, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "NH4Cl solid",
+      "defines": "NH4Cl(s)",
+      "reaction": {"NH4Cl(s)": -1, "Cl-(aq)": 1, "NH4+(aq)": 1},
+      "log10_k": {"value": 1.3428, "source": "nbs_tn270"},
+      "enthalpy": {"value": 14.76, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "CaCl2 solid",
+      "defines": "CaCl2(s)",
+      "reaction": {"CaCl2(s)": -1, "Ca+2(aq)": 1, "Cl-(aq)": 2},
+      "log10_k": {"value": 11.907, "source": "nbs_tn270"},
+      "enthalpy": {"value": -81.35, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "The solid that forms at room temperature is CaCl2:6H2O, which is not in the list; this one stands for it"
+    },
+    {
+      "id": "BaCl2:2H2O solid",
+      "defines": "BaCl2:2H2O(s)",
+      "reaction": {"BaCl2:2H2O(s)": -1, "Ba+2(aq)": 1, "Cl-(aq)": 2, "H2O(l)": 2},
+      "log10_k": {"value": 0.2036, "source": "nbs_tn270"},
+      "enthalpy": {"value": 16.51, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "FeCl3:6H2O solid",
+      "defines": "FeCl3:6H2O(s)",
+      "reaction": {"FeCl3:6H2O(s)": -1, "Cl-(aq)": 3, "Fe+3(aq)": 1, "H2O(l)": 6},
+      "log10_k": {"value": 11.376, "source": "thermoddem"},
+      "enthalpy": {
+        "value": -42.56,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "With Fe+3(aq) from USGS Bulletin 2131"
+      }
+    },
+    {
+      "id": "KI solid",
+      "defines": "KI(s)",
+      "reaction": {"KI(s)": -1, "I-(aq)": 1, "K+(aq)": 1},
+      "log10_k": {"value": 1.7437, "source": "nbs_tn270"},
+      "enthalpy": {"value": 20.33, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "AgCl solid",
+      "defines": "AgCl(s)",
+      "reaction": {"AgCl(s)": -1, "Ag+(aq)": 1, "Cl-(aq)": 1},
+      "log10_k": {"value": -9.75, "source": "minteq_v4"},
+      "enthalpy": {"value": 65.2, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "AgI solid",
+      "defines": "AgI(s)",
+      "reaction": {"AgI(s)": -1, "Ag+(aq)": 1, "I-(aq)": 1},
+      "log10_k": {"value": -16.08, "source": "minteq_v4"},
+      "enthalpy": {"value": 110, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "PbCl2 solid",
+      "defines": "PbCl2(s)",
+      "reaction": {"PbCl2(s)": -1, "Cl-(aq)": 2, "Pb+2(aq)": 1},
+      "log10_k": {"value": -4.78, "source": "minteq_v4"},
+      "enthalpy": {"value": 23.41, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "With the enthalpy from heat data, the solubility between 0 and 65 °C is closer to Lichty's measurements (in Seidell 1919) than with 26.17 from minteq.v4.dat"
+    },
+    {
+      "id": "PbI2 solid",
+      "defines": "PbI2(s)",
+      "reaction": {"PbI2(s)": -1, "I-(aq)": 2, "Pb+2(aq)": 1},
+      "log10_k": {"value": -8.1, "source": "minteq_v4"},
+      "enthalpy": {"value": 62, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "CuCl solid",
+      "defines": "CuCl(s)",
+      "reaction": {"CuCl(s)": -1, "Cl-(aq)": 1, "Cu+(aq)": 1},
+      "log10_k": {"value": -6.73, "source": "minteq_v4"},
+      "enthalpy": {"value": 42.66, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "CuI solid",
+      "defines": "CuI(s)",
+      "reaction": {"CuI(s)": -1, "Cu+(aq)": 1, "I-(aq)": 1},
+      "log10_k": {"value": -12, "source": "minteq_v4"},
+      "enthalpy": {"value": 82.69, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "I2 solid",
+      "defines": "I2(s)",
+      "reaction": {"I2(s)": -1, "I2(aq)": 1},
+      "log10_k": {"value": -2.8733, "source": "nbs_tn270"},
+      "enthalpy": {"value": 22.59, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "Cu2(OH)3Cl solid",
+      "defines": "Cu2(OH)3Cl(s)",
+      "reaction": {"Cu2(OH)3Cl(s)": -1, "H+(aq)": -3, "Cl-(aq)": 1, "Cu+2(aq)": 2, "H2O(l)": 3},
+      "log10_k": {"value": 7.463, "source": "thermoddem"},
+      "enthalpy": {"value": -71.05, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Zn5(OH)8Cl2 solid",
+      "defines": "Zn5(OH)8Cl2(s)",
+      "reaction": {"H+(aq)": -8, "Zn5(OH)8Cl2(s)": -1, "Cl-(aq)": 2, "H2O(l)": 8, "Zn+2(aq)": 5},
+      "log10_k": {"value": 38.5, "source": "minteq_v4"},
+      "enthalpy": {
+        "value": -327.2,
+        "unit": "kJ/mol",
+        "source": "minteq_v4",
+        "note": "Not measured. An estimate: 4 times that of Zn(OH)2(s)"
+      }
+    },
+    {
+      "id": "PbOHCl solid",
+      "defines": "PbOHCl(s)",
+      "reaction": {"H+(aq)": -1, "PbOHCl(s)": -1, "Cl-(aq)": 1, "H2O(l)": 1, "Pb+2(aq)": 1},
+      "log10_k": {"value": 0.621, "source": "thermoddem"},
+      "enthalpy": {"value": 6.29, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "AgNO3 solid",
+      "defines": "AgNO3(s)",
+      "reaction": {"AgNO3(s)": -1, "Ag+(aq)": 1, "NO3-(aq)": 1},
+      "log10_k": {"value": 0.1298, "source": "nbs_tn270"},
+      "enthalpy": {"value": 22.61, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "Pb(NO3)2 solid",
+      "defines": "Pb(NO3)2(s)",
+      "reaction": {"Pb(NO3)2(s)": -1, "NO3-(aq)": 2, "Pb+2(aq)": 1},
+      "log10_k": {"value": -0.8516, "source": "seidell_1919"},
+      "enthalpy": {"value": 35.48, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "Worked out from the measured solubility with the Davies equation, taken at an ionic strength of at most 1"
+    },
+    {
+      "id": "NaNO3 solid",
+      "defines": "NaNO3(s)",
+      "reaction": {"NaNO3(s)": -1, "NO3-(aq)": 1, "Na+(aq)": 1},
+      "log10_k": {"value": 1.0797, "source": "nbs_tn270"},
+      "enthalpy": {"value": 20.38, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "KNO3 solid",
+      "defines": "KNO3(s)",
+      "reaction": {"KNO3(s)": -1, "K+(aq)": 1, "NO3-(aq)": 1},
+      "log10_k": {"value": -0.0585, "source": "nbs_tn270"},
+      "enthalpy": {"value": 34.89, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "Ba(NO3)2 solid",
+      "defines": "Ba(NO3)2(s)",
+      "reaction": {"Ba(NO3)2(s)": -1, "Ba+2(aq)": 1, "NO3-(aq)": 2},
+      "log10_k": {"value": -2.3309, "source": "nbs_tn270"},
+      "enthalpy": {"value": 39.71, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "Na2SO4 solid",
+      "defines": "Na2SO4(s)",
+      "reaction": {"Na2SO4(s)": -1, "Na+(aq)": 2, "SO4-2(aq)": 1},
+      "log10_k": {"value": 0.65, "source": "phreeqc"},
+      "enthalpy": {"value": -2.43, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "phreeqc.dat fits the constant to the measured solubility, with the activity coefficients that are used here too; the NBS tables give -0.18. Its enthalpy, -23.1 kJ/mol, is part of that fit and not the heat of dissolving, which was measured and is used here. With it 3.8 mol/kg dissolves at 40 °C; 3.4 was measured"
+    },
+    {
+      "id": "Na2SO4:10H2O solid",
+      "defines": "Na2SO4:10H2O(s)",
+      "reaction": {"Na2SO4:10H2O(s)": -1, "H2O(l)": 10, "Na+(aq)": 2, "SO4-2(aq)": 1},
+      "log10_k": {"value": -0.706, "source": "phreeqc"},
+      "enthalpy": {"value": 79.45, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "phreeqc.dat fits the constant to the measured solubility, with the activity coefficients that are used here too; the NBS tables give -1.12. Its enthalpy, 124 kJ/mol, is part of that fit and not the heat of dissolving, which was measured and is used here. With it 0.9 mol/kg dissolves at 10 °C and 2.5 at 30 °C; 0.6 and 2.9 were measured"
+    },
+    {
+      "id": "K2SO4 solid",
+      "defines": "K2SO4(s)",
+      "reaction": {"K2SO4(s)": -1, "K+(aq)": 2, "SO4-2(aq)": 1},
+      "log10_k": {"value": -1.776, "source": "phreeqc"},
+      "enthalpy": {"value": 23.76, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "(NH4)2SO4 solid",
+      "defines": "(NH4)2SO4(s)",
+      "reaction": {"(NH4)2SO4(s)": -1, "NH4+(aq)": 2, "SO4-2(aq)": 1},
+      "log10_k": {"value": 0.2565, "source": "nbs_tn270"},
+      "enthalpy": {"value": 6.57, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "MgSO4:7H2O solid",
+      "defines": "MgSO4:7H2O(s)",
+      "reaction": {"MgSO4:7H2O(s)": -1, "H2O(l)": 7, "Mg+2(aq)": 1, "SO4-2(aq)": 1},
+      "log10_k": {"value": -1.74, "source": "phreeqc"},
+      "enthalpy": {"value": 10.57, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "CaSO4:2H2O solid",
+      "defines": "CaSO4:2H2O(s)",
+      "reaction": {"CaSO4:2H2O(s)": -1, "Ca+2(aq)": 1, "H2O(l)": 2, "SO4-2(aq)": 1},
+      "log10_k": {"value": -4.55, "source": "phreeqc"},
+      "enthalpy": {"value": -1.13, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "phreeqc.dat gives an enthalpy of -6.7 kJ/mol, the other databases -2 to 1"
+    },
+    {
+      "id": "BaSO4 solid",
+      "defines": "BaSO4(s)",
+      "reaction": {"BaSO4(s)": -1, "Ba+2(aq)": 1, "SO4-2(aq)": 1},
+      "log10_k": {"value": -9.97, "source": "wateq4f"},
+      "enthalpy": {"value": 26.57, "unit": "kJ/mol", "source": "wateq4f"}
+    },
+    {
+      "id": "ZnSO4:7H2O solid",
+      "defines": "ZnSO4:7H2O(s)",
+      "reaction": {"ZnSO4:7H2O(s)": -1, "H2O(l)": 7, "SO4-2(aq)": 1, "Zn+2(aq)": 1},
+      "log10_k": {"value": -2.0112, "source": "minteq_v4"},
+      "enthalpy": {"value": 14.21, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "FeSO4:7H2O solid",
+      "defines": "FeSO4:7H2O(s)",
+      "reaction": {"FeSO4:7H2O(s)": -1, "Fe+2(aq)": 1, "H2O(l)": 7, "SO4-2(aq)": 1},
+      "log10_k": {"value": -2.209, "source": "phreeqc"},
+      "enthalpy": {
+        "value": 13.4,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "With Fe+2(aq) from USGS Bulletin 2131"
+      },
+      "note": "phreeqc.dat gives an enthalpy of 20.5 kJ/mol, Thermoddem 12.5"
+    },
+    {
+      "id": "CuSO4:5H2O solid",
+      "defines": "CuSO4:5H2O(s)",
+      "reaction": {"CuSO4:5H2O(s)": -1, "Cu+2(aq)": 1, "H2O(l)": 5, "SO4-2(aq)": 1},
+      "log10_k": {"value": -2.64, "source": "minteq_v4"},
+      "enthalpy": {"value": 6.03, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "Ag2SO4 solid",
+      "defines": "Ag2SO4(s)",
+      "reaction": {"Ag2SO4(s)": -1, "Ag+(aq)": 2, "SO4-2(aq)": 1},
+      "log10_k": {"value": -4.82, "source": "minteq_v4"},
+      "enthalpy": {"value": 17, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "PbSO4 solid",
+      "defines": "PbSO4(s)",
+      "reaction": {"PbSO4(s)": -1, "Pb+2(aq)": 1, "SO4-2(aq)": 1},
+      "log10_k": {"value": -7.79, "source": "minteq_v4"},
+      "enthalpy": {"value": 12, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "KAl(SO4)2:12H2O solid",
+      "defines": "KAl(SO4)2:12H2O(s)",
+      "reaction": {"KAl(SO4)2:12H2O(s)": -1, "Al+3(aq)": 1, "H2O(l)": 12, "K+(aq)": 1, "SO4-2(aq)": 2},
+      "log10_k": {"value": -6.6097, "source": "nbs_tn270"},
+      "enthalpy": {"value": 29.54, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "The measured solubility fits this constant. minteq.v4 and WATEQ4F give -5.17, which would make alum far too soluble"
+    },
+    {
+      "id": "Cu4(OH)6SO4 solid",
+      "defines": "Cu4(OH)6SO4(s)",
+      "reaction": {"Cu4(OH)6SO4(s)": -1, "H+(aq)": -6, "Cu+2(aq)": 4, "H2O(l)": 6, "SO4-2(aq)": 1},
+      "log10_k": {"value": 15.543, "source": "thermoddem"},
+      "enthalpy": {"value": -175.08, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Zn4(OH)6SO4 solid",
+      "defines": "Zn4(OH)6SO4(s)",
+      "reaction": {"H+(aq)": -6, "Zn4(OH)6SO4(s)": -1, "H2O(l)": 6, "SO4-2(aq)": 1, "Zn+2(aq)": 4},
+      "log10_k": {"value": 28.4, "source": "minteq_v4"},
+      "enthalpy": {
+        "value": -245.4,
+        "unit": "kJ/mol",
+        "source": "minteq_v4",
+        "note": "Not measured. An estimate: 3 times that of Zn(OH)2(s)"
+      }
+    },
+    {
+      "id": "Na2CO3 solid",
+      "defines": "Na2CO3(s)",
+      "reaction": {"Na2CO3(s)": -1, "CO3-2(aq)": 1, "Na+(aq)": 2},
+      "log10_k": {"value": 1.2577, "source": "nbs_tn270"},
+      "enthalpy": {"value": -26.69, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "precipitates": false
+    },
+    {
+      "id": "Na2CO3:10H2O solid",
+      "defines": "Na2CO3:10H2O(s)",
+      "reaction": {"Na2CO3:10H2O(s)": -1, "CO3-2(aq)": 1, "H2O(l)": 10, "Na+(aq)": 2},
+      "log10_k": {"value": -1.311, "source": "minteq_v4"},
+      "enthalpy": {"value": 65.88, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "NaHCO3 solid",
+      "defines": "NaHCO3(s)",
+      "reaction": {"NaHCO3(s)": -1, "CO3-2(aq)": 1, "H+(aq)": 1, "Na+(aq)": 1},
+      "log10_k": {"value": -10.729, "source": "nbs_tn270"},
+      "enthalpy": {"value": 33.55, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "Thermoddem has the same constant. WATEQ4F gives -10.88, which fits the measured solubility less well"
+    },
+    {
+      "id": "MgCO3:3H2O solid",
+      "defines": "MgCO3:3H2O(s)",
+      "reaction": {"MgCO3:3H2O(s)": -1, "CO3-2(aq)": 1, "H2O(l)": 3, "Mg+2(aq)": 1},
+      "log10_k": {"value": -5.095, "source": "thermoddem"},
+      "enthalpy": {"value": -22.52, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "CaCO3 solid",
+      "defines": "CaCO3(s)",
+      "reaction": {"CaCO3(s)": -1, "CO3-2(aq)": 1, "Ca+2(aq)": 1},
+      "log10_k": {"value": -8.48, "source": "wateq4f"},
+      "enthalpy": {"value": -9.61, "unit": "kJ/mol", "source": "wateq4f"}
+    },
+    {
+      "id": "BaCO3 solid",
+      "defines": "BaCO3(s)",
+      "reaction": {"BaCO3(s)": -1, "Ba+2(aq)": 1, "CO3-2(aq)": 1},
+      "log10_k": {"value": -8.57, "source": "minteq_v4"},
+      "enthalpy": {"value": 4, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "ZnCO3 solid",
+      "defines": "ZnCO3(s)",
+      "reaction": {"ZnCO3(s)": -1, "CO3-2(aq)": 1, "Zn+2(aq)": 1},
+      "log10_k": {"value": -10, "source": "minteq_v4"},
+      "enthalpy": {"value": -15.84, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "FeCO3 solid",
+      "defines": "FeCO3(s)",
+      "reaction": {"FeCO3(s)": -1, "CO3-2(aq)": 1, "Fe+2(aq)": 1},
+      "log10_k": {"value": -10.89, "source": "phreeqc"},
+      "enthalpy": {"value": -10.38, "unit": "kJ/mol", "source": "phreeqc"},
+      "note": "WATEQ4F has the same constant, Thermoddem gives -10.60 and minteq.v4 -10.24. The heat data of the solid, known within 5.5 kJ/mol, give -11.39"
+    },
+    {
+      "id": "Ag2CO3 solid",
+      "defines": "Ag2CO3(s)",
+      "reaction": {"Ag2CO3(s)": -1, "Ag+(aq)": 2, "CO3-2(aq)": 1},
+      "log10_k": {"value": -11.09, "source": "minteq_v4"},
+      "enthalpy": {"value": 42.15, "unit": "kJ/mol", "source": "minteq_v4"}
+    },
+    {
+      "id": "PbCO3 solid",
+      "defines": "PbCO3(s)",
+      "reaction": {"PbCO3(s)": -1, "CO3-2(aq)": 1, "Pb+2(aq)": 1},
+      "log10_k": {"value": -13.13, "source": "minteq_v4"},
+      "enthalpy": {"value": 20.33, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "Pb3(CO3)2(OH)2 solid",
+      "defines": "Pb3(CO3)2(OH)2(s)",
+      "reaction": {"H+(aq)": -2, "Pb3(CO3)2(OH)2(s)": -1, "CO3-2(aq)": 2, "H2O(l)": 2, "Pb+2(aq)": 3},
+      "log10_k": {"value": -18.7705, "source": "minteq_v4"},
+      "enthalpy": {"value": -5.36, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Cu2CO3(OH)2 solid",
+      "defines": "Cu2CO3(OH)2(s)",
+      "reaction": {"Cu2CO3(OH)2(s)": -1, "H+(aq)": -2, "CO3-2(aq)": 1, "Cu+2(aq)": 2, "H2O(l)": 2},
+      "log10_k": {"value": -5.179, "source": "wateq4f"},
+      "enthalpy": {"value": -51.33, "unit": "kJ/mol", "source": "thermoddem"},
+      "note": "minteq.v4 and Thermoddem agree within 0.15. With the measured entropy of the solid this constant asks for an enthalpy of -55 kJ/mol. WATEQ4F gives -68, from an enthalpy of formation that contradicts the solubility"
+    },
+    {
+      "id": "KH2PO4 solid",
+      "defines": "KH2PO4(s)",
+      "reaction": {"KH2PO4(s)": -1, "H+(aq)": 2, "K+(aq)": 1, "PO4-3(aq)": 1},
+      "log10_k": {"value": -19.9523, "source": "nbs_tn270"},
+      "enthalpy": {"value": 38.58, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "Na2HPO4 solid",
+      "defines": "Na2HPO4(s)",
+      "reaction": {"Na2HPO4(s)": -1, "H+(aq)": 1, "Na+(aq)": 2, "PO4-3(aq)": 1},
+      "log10_k": {"value": -11.5186, "source": "nbs_tn270"},
+      "enthalpy": {"value": -9.54, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "precipitates": false,
+      "note": "Thermoddem gives -10.32"
+    },
+    {
+      "id": "Na2HPO4:12H2O solid",
+      "defines": "Na2HPO4:12H2O(s)",
+      "reaction": {"Na2HPO4:12H2O(s)": -1, "H+(aq)": 1, "H2O(l)": 12, "Na+(aq)": 2, "PO4-3(aq)": 1},
+      "log10_k": {"value": -13.9795, "source": "nbs_tn270"},
+      "enthalpy": {"value": 110.21, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "MgHPO4:3H2O solid",
+      "defines": "MgHPO4:3H2O(s)",
+      "reaction": {"MgHPO4:3H2O(s)": -1, "H+(aq)": 1, "H2O(l)": 3, "Mg+2(aq)": 1, "PO4-3(aq)": 1},
+      "log10_k": {"value": -18.175, "source": "minteq_v4"},
+      "enthalpy": {
+        "value": 14.77,
+        "unit": "kJ/mol",
+        "source": "nbs_tn270",
+        "note": "No measurement found. Taken from HPO4-2(aq), as if no heat came from the step between the two"
+      }
+    },
+    {
+      "id": "Mg3(PO4)2:8H2O solid",
+      "defines": "Mg3(PO4)2:8H2O(s)",
+      "reaction": {"Mg3(PO4)2:8H2O(s)": -1, "H2O(l)": 8, "Mg+2(aq)": 3, "PO4-3(aq)": 2},
+      "log10_k": {"value": -25.218, "source": "thermoddem"}
+    },
+    {
+      "id": "MgNH4PO4:6H2O solid",
+      "defines": "MgNH4PO4:6H2O(s)",
+      "reaction": {"MgNH4PO4:6H2O(s)": -1, "H2O(l)": 6, "Mg+2(aq)": 1, "NH4+(aq)": 1, "PO4-3(aq)": 1},
+      "log10_k": {"value": -12.5229, "source": "openstax_chemistry"},
+      "enthalpy": {"value": 90.21, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "CaHPO4:2H2O solid",
+      "defines": "CaHPO4:2H2O(s)",
+      "reaction": {"CaHPO4:2H2O(s)": -1, "Ca+2(aq)": 1, "H+(aq)": 1, "H2O(l)": 2, "PO4-3(aq)": 1},
+      "log10_k": {"value": -18.971, "source": "thermoddem"},
+      "enthalpy": {"value": 11.54, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Ca3(PO4)2 solid",
+      "defines": "Ca3(PO4)2(s)",
+      "reaction": {"Ca3(PO4)2(s)": -1, "Ca+2(aq)": 3, "PO4-3(aq)": 2},
+      "log10_k": {"value": -28.92, "source": "minteq_v4"},
+      "enthalpy": {"value": -62.42, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "note": "As measured by Gregory and others 1974, doi:10.6028/jres.078A.042; Thermoddem gives -29.00. The NBS tables give -32.88. Their phosphate ion explains 2.2 to 2.4 of the difference: it is 6.3 to 6.9 kJ/mol per phosphorus atom above CODATA, which is more reliable according to Rard and Wolery 2007, doi:10.1007/s10953-007-9205-7. It is used here all the same, because the measured heats of the phosphate salts go with it. The change of the solubility with temperature gives an enthalpy of -55 kJ/mol"
+    },
+    {
+      "id": "Ca5(PO4)3OH solid",
+      "defines": "Ca5(PO4)3OH(s)",
+      "reaction": {"Ca5(PO4)3OH(s)": -1, "H+(aq)": -1, "Ca+2(aq)": 5, "H2O(l)": 1, "PO4-3(aq)": 3},
+      "log10_k": {"value": -44.333, "source": "minteq_v4"},
+      "enthalpy": {"value": -93.78, "unit": "kJ/mol", "source": "nbs_tn270"},
+      "precipitates": false,
+      "note": "The best value according to McDowell and others 1977, doi:10.6028/jres.081A.017; Thermoddem gives -44.34 and phreeqc.dat -40.46. The NBS tables give -48.94, and as for Ca3(PO4)2 their phosphate ion explains 3.3 to 3.6 of the difference. The change of the solubility with temperature gives an enthalpy of -66 kJ/mol, the databases -107 to -148"
+    },
+    {
+      "id": "BaHPO4 solid",
+      "defines": "BaHPO4(s)",
+      "reaction": {"BaHPO4(s)": -1, "Ba+2(aq)": 1, "H+(aq)": 1, "PO4-3(aq)": 1},
+      "log10_k": {"value": -19.775, "source": "minteq_v4"},
+      "enthalpy": {"value": -0.42, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "AlPO4:2H2O solid",
+      "defines": "AlPO4:2H2O(s)",
+      "reaction": {"AlPO4:2H2O(s)": -1, "Al+3(aq)": 1, "H2O(l)": 2, "PO4-3(aq)": 1},
+      "log10_k": {"value": -21.731, "source": "thermoddem"},
+      "enthalpy": {"value": -40.34, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "FePO4:2H2O solid",
+      "defines": "FePO4:2H2O(s)",
+      "reaction": {"FePO4:2H2O(s)": -1, "Fe+3(aq)": 1, "H2O(l)": 2, "PO4-3(aq)": 1},
+      "log10_k": {"value": -26.4, "source": "minteq_v4"},
+      "enthalpy": {"value": -9.36, "unit": "kJ/mol", "source": "minteq_v4"},
+      "note": "WATEQ4F has the same constant, Thermoddem gives -24.81"
+    },
+    {
+      "id": "Fe3(PO4)2:8H2O solid",
+      "defines": "Fe3(PO4)2:8H2O(s)",
+      "reaction": {"Fe3(PO4)2:8H2O(s)": -1, "Fe+2(aq)": 3, "H2O(l)": 8, "PO4-3(aq)": 2},
+      "log10_k": {"value": -36, "source": "minteq_v4"}
+    },
+    {
+      "id": "Zn3(PO4)2:4H2O solid",
+      "defines": "Zn3(PO4)2:4H2O(s)",
+      "reaction": {"Zn3(PO4)2:4H2O(s)": -1, "H2O(l)": 4, "PO4-3(aq)": 2, "Zn+2(aq)": 3},
+      "log10_k": {"value": -35.42, "source": "minteq_v4"},
+      "enthalpy": {"value": -68.85, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Cu3(PO4)2 solid",
+      "defines": "Cu3(PO4)2(s)",
+      "reaction": {"Cu3(PO4)2(s)": -1, "Cu+2(aq)": 3, "PO4-3(aq)": 2},
+      "log10_k": {"value": -36.85, "source": "minteq_v4"},
+      "enthalpy": {"value": -116.77, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Ag3PO4 solid",
+      "defines": "Ag3PO4(s)",
+      "reaction": {"Ag3PO4(s)": -1, "Ag+(aq)": 3, "PO4-3(aq)": 1},
+      "log10_k": {"value": -17.59, "source": "minteq_v4"}
+    },
+    {
+      "id": "Pb3(PO4)2 solid",
+      "defines": "Pb3(PO4)2(s)",
+      "reaction": {"Pb3(PO4)2(s)": -1, "PO4-3(aq)": 2, "Pb+2(aq)": 3},
+      "log10_k": {"value": -43.53, "source": "minteq_v4"},
+      "enthalpy": {"value": 35.53, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "PbHPO4 solid",
+      "defines": "PbHPO4(s)",
+      "reaction": {"PbHPO4(s)": -1, "H+(aq)": 1, "PO4-3(aq)": 1, "Pb+2(aq)": 1},
+      "log10_k": {"value": -23.805, "source": "minteq_v4"},
+      "enthalpy": {"value": 35.21, "unit": "kJ/mol", "source": "thermoddem"}
+    },
+    {
+      "id": "Pb5(PO4)3Cl solid",
+      "defines": "Pb5(PO4)3Cl(s)",
+      "reaction": {"Pb5(PO4)3Cl(s)": -1, "Cl-(aq)": 1, "PO4-3(aq)": 3, "Pb+2(aq)": 5},
+      "log10_k": {"value": -84.43, "source": "minteq_v4"}
+    },
+    {
+      "id": "Pb5(PO4)3OH solid",
+      "defines": "Pb5(PO4)3OH(s)",
+      "reaction": {"H+(aq)": -1, "Pb5(PO4)3OH(s)": -1, "H2O(l)": 1, "PO4-3(aq)": 3, "Pb+2(aq)": 5},
+      "log10_k": {"value": -62.79, "source": "minteq_v4"}
+    },
+    {
+      "id": "KC8H5O4 solid",
+      "defines": "KC8H5O4(s)",
+      "reaction": {"KC8H5O4(s)": -1, "C8H4O4-2(aq)": 1, "H+(aq)": 1, "K+(aq)": 1},
+      "log10_k": {"value": -6.5831, "source": "wikipedia_khp"},
+      "enthalpy": {
+        "value": -2.18,
+        "unit": "kJ/mol",
+        "source": "minteq_v4",
+        "note": "No measurement found. Taken from C8H5O4-(aq), as if no heat came from the step between the two"
+      },
+      "note": "Worked out from the measured solubility with the Davies equation, taken at an ionic strength of at most 1"
+    },
+    {
+      "id": "C8H6O4 solid",
+      "defines": "C8H6O4(s)",
+      "reaction": {"C8H6O4(s)": -1, "C8H4O4-2(aq)": 1, "H+(aq)": 2},
+      "log10_k": {"value": -9.8124, "source": "pubchem_hsdb"},
+      "enthalpy": {
+        "value": -4.85,
+        "unit": "kJ/mol",
+        "source": "minteq_v4",
+        "note": "No measurement found. Taken from C8H6O4(aq), as if no heat came from the step between the two"
+      },
+      "note": "Worked out from the measured solubility with the Davies equation, taken at an ionic strength of at most 1"
+    },
+    {
+      "id": "CH3COONa:3H2O solid",
+      "defines": "CH3COONa:3H2O(s)",
+      "reaction": {"CH3COONa:3H2O(s)": -1, "CH3COO-(aq)": 1, "H2O(l)": 3, "Na+(aq)": 1},
+      "log10_k": {"value": 2.4508, "source": "nbs_tn270"},
+      "enthalpy": {"value": 19.69, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "CH3COOAg solid",
+      "defines": "CH3COOAg(s)",
+      "reaction": {"CH3COOAg(s)": -1, "Ag+(aq)": 1, "CH3COO-(aq)": 1},
+      "log10_k": {"value": -2.7143, "source": "nbs_tn270"},
+      "enthalpy": {"value": 18.3, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "H2SO4 liquid",
+      "defines": "H2SO4(l)",
+      "reaction": {"H2SO4(l)": -1, "H+(aq)": 2, "SO4-2(aq)": 1},
+      "log10_k": {"value": 9.5525, "source": "nbs_tn270"},
+      "enthalpy": {"value": -95.28, "unit": "kJ/mol", "source": "nbs_tn270"}
+    },
+    {
+      "id": "CO2 gas",
+      "defines": "CO2(g)",
+      "reaction": {"CO2(g)": -1, "H2O(l)": -1, "CO3-2(aq)": 1, "H+(aq)": 2},
+      "log10_k": {"value": -18.149, "source": "phreeqc"},
+      "enthalpy": {"value": 4.03, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "O2 gas",
+      "defines": "O2(g)",
+      "reaction": {"O2(g)": -1, "O2(aq)": 1},
+      "log10_k": {"value": -2.8983, "source": "phreeqc"},
+      "enthalpy": {"value": -12.28, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "H2 gas",
+      "defines": "H2(g)",
+      "reaction": {"H2(g)": -1, "H2(aq)": 1},
+      "log10_k": {"value": -3.1, "source": "phreeqc"},
+      "enthalpy": {"value": -3.3, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "N2 gas",
+      "defines": "N2(g)",
+      "reaction": {"N2(g)": -1, "N2(aq)": 1},
+      "log10_k": {"value": -3.1864, "source": "phreeqc"},
+      "enthalpy": {"value": -10.23, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "NH3 gas",
+      "defines": "NH3(g)",
+      "reaction": {"H+(aq)": -1, "NH3(g)": -1, "NH4+(aq)": 1},
+      "log10_k": {"value": 11.0406, "source": "phreeqc"},
+      "enthalpy": {"value": -87.46, "unit": "kJ/mol", "source": "phreeqc"}
+    },
+    {
+      "id": "HCl gas",
+      "defines": "HCl(g)",
+      "reaction": {"HCl(g)": -1, "Cl-(aq)": 1, "H+(aq)": 1},
+      "log10_k": {"value": 6.2945, "source": "nbs_tn270"},
+      "enthalpy": {"value": -74.85, "unit": "kJ/mol", "source": "nbs_tn270"}
+    }
+  ]
+}
