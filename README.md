@@ -29,9 +29,36 @@ ChemLab is for learning. Do not plan real experiments with it. Real Reagents nee
 
 ## Install it
 
-ChemLab comes as a folder that you unpack and start. There is no installer, and you don't need any other software. It is designed for a laptop with two processor cores, 8 GB of memory and Intel HD Graphics 520.
+You can install ChemLab with a package manager, which also puts it in your menu and removes it cleanly: [Scoop](#windows-with-scoop) on Windows, [Flatpak](#linux-with-flatpak) on Linux. Or download a folder that you unpack and start, which needs no other software. ChemLab is designed for a laptop with two processor cores, 8 GB of memory and Intel HD Graphics 520.
 
-### Windows
+### Windows with Scoop
+
+You need 64-bit Windows 10 or 11, a graphics driver with OpenGL 3.3, and [Scoop](https://scoop.sh). Open PowerShell and run:
+
+```powershell
+scoop install git
+scoop bucket add chemlab https://github.com/1azaru5/chemlab
+scoop install chemlab/chemlab
+```
+
+The second line downloads this whole repository, so it takes a while. ChemLab is then in the Start menu, under Scoop Apps. To get a newer version, run `scoop update` and then `scoop update chemlab`.
+
+### Linux with Flatpak
+
+You need 64-bit Linux (x86_64), a graphics driver with OpenGL 3.3, and [Flatpak](https://flatpak.org/setup/).
+
+1. Download **[ChemLab-0.1.0-x86_64.flatpak](https://github.com/1azaru5/chemlab/raw/linux-build/ChemLab-0.1.0-x86_64.flatpak)** (38 MB).
+2. Open a terminal and install it. If you don't have the Freedesktop runtime yet, Flatpak offers to download it from Flathub. That is several hundred megabytes, and other programs use it too.
+
+   ```sh
+   flatpak install --user ~/Downloads/ChemLab-0.1.0-x86_64.flatpak
+   ```
+
+3. Start ChemLab from your menu, or with `flatpak run io.github._1azaru5.chemlab`. If it isn't in the menu yet, log out and in again.
+
+This version has no access to the internet or to your files, except the folder `ChemLab` in your Documents, where it saves reports. It doesn't update itself: for a newer version, download the new file and install it the same way.
+
+### Windows without a package manager
 
 You need 64-bit Windows 10 or 11 and a graphics driver with OpenGL 3.3.
 
@@ -42,9 +69,9 @@ You need 64-bit Windows 10 or 11 and a graphics driver with OpenGL 3.3.
 5. If Windows says "Windows protected your PC", choose **More info** and then **Run anyway**. That happens because the program is not signed.
 6. For a shortcut, right-click `ChemLab.exe` and choose **Send to**, then **Desktop (create shortcut)**. On Windows 11, choose **Show more options** first.
 
-So far the Windows version has only been tested with Wine on Linux. Nobody has tried it on a real Windows computer yet.
+So far the Windows version has only been tested with Wine on Linux. Nobody has tried it, or the Scoop package, on a real Windows computer yet.
 
-### Linux
+### Linux without a package manager
 
 You need 64-bit Linux (x86_64) with glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 or anything later) and a graphics driver with OpenGL 3.3. `ldd --version` shows your glibc version in its first line.
 
@@ -79,7 +106,11 @@ You can move the folder anywhere, but keep `ChemLab.x86_64`, `ChemLab.pck` and `
 
 ### Remove it
 
-Delete the folder. Your settings are in `%APPDATA%\Godot\app_userdata\ChemLab` on Windows and in `~/.local/share/godot/app_userdata/ChemLab` on Linux. Saved reports are in the folder `ChemLab` in your Documents.
+- With Scoop: `scoop uninstall chemlab`, and `scoop bucket rm chemlab` for the downloaded repository.
+- With Flatpak: `flatpak uninstall --delete-data io.github._1azaru5.chemlab`. This also deletes your settings, which are in `~/.var/app/io.github._1azaru5.chemlab`.
+- Without a package manager: delete the folder.
+
+Except with Flatpak, your settings are in `%APPDATA%\Godot\app_userdata\ChemLab` on Windows and in `~/.local/share/godot/app_userdata/ChemLab` on Linux. Saved reports are in the folder `ChemLab` in your Documents, and they stay when you remove the program.
 
 ### macOS
 
@@ -137,6 +168,7 @@ To make a release for others:
 ```sh
 tools/export.sh            # for Linux
 tools/export.sh windows    # for Windows, also made on Linux
+tools/flatpak.sh           # the Linux release as a Flatpak, after tools/export.sh
 ```
 
 The result is in `build/release/`. The first run fetches Godot's export template (30 to 40 MB). The Linux release has the C++ library built in, so that it also runs on older systems. The compiler needs `libstdc++.a` for this. On Debian and Ubuntu it comes with the compiler. On Fedora, install `libstdc++-static`, or put the file into `.tools/libstdcxx-static/`.
@@ -147,6 +179,8 @@ The Windows release needs `zip` and [LLVM-MinGW](https://github.com/mstorsjo/llv
 mkdir -p .tools/llvm-mingw
 curl -L https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-ubuntu-22.04-x86_64.tar.xz | tar -xJ --strip-components=1 -C .tools/llvm-mingw
 ```
+
+The Flatpak needs `flatpak` with `org.freedesktop.Platform` and `org.freedesktop.Sdk` 26.08. Its files are in `packages/flatpak/`. `bucket/chemlab.json` is the Scoop package. After a new Windows release, put its version and the SHA-256 of its zip there.
 
 ## Test it
 

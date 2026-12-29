@@ -12,6 +12,7 @@ How the parts of ChemLab fit together and what they may expect of each other. [`
 | `game/` | Godot 4.8 project: 3D lab, input, visuals, screens. GDScript and shaders | `extension/` |
 | `art/` | Scripts that generate everything in `game/assets`: Blender Python for the models and baked light maps, `sounds/bench.py` for the sounds. `logo/build.py` draws the logo and the icon | `data/apparatus.json` |
 | `tools/` | Build, test, screenshot, data-check and measurement scripts | |
+| `packages/`, `bucket/` | What Flatpak and Scoop need to install a release | |
 
 Chemistry never moves into GDScript (ADR-0002). If the game needs a number, the library provides it.
 
@@ -39,6 +40,7 @@ ChemLab is developed on a laptop with 2 cores and 8 GB of memory.
   | `tools/blender.sh art/script.py …` | Run a Blender script |
   | `tools/alone.sh <command>` | Run a speed measurement with no build or bake running |
   | `tools/export.sh [linux\|windows]` | Build the Linux or the Windows release in `build/release/` (about a minute, the first Windows one about five). The Windows one is cross-compiled with LLVM-MinGW (`tools/windows.cmake`). Run it again after any change to `core/`, `data/` or `game/` |
+  | `tools/flatpak.sh` | Pack the Linux release as a Flatpak in `build/release/` (about a minute) |
 
 - After adding or changing game assets, run `.tools/godot --headless --path game --import`.
 - `main` holds what works; larger changes get a branch of their own.

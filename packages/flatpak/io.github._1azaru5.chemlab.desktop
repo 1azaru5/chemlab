@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ChemLab
+GenericName=Chemistry Lab
+Comment=Do chemistry experiments in a 3D lab
+Exec=chemlab
+Icon=io.github._1azaru5.chemlab
+Terminal=false
+Categories=Education;Chemistry;
+Keywords=chemistry;laboratory;titration;experiment;

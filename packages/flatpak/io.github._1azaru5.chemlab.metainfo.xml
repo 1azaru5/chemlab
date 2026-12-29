@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github._1azaru5.chemlab</id>
+  <name>ChemLab</name>
+  <summary>Do chemistry experiments in a 3D lab</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT AND CC-BY-4.0 AND OFL-1.1</project_license>
+  <developer id="io.github._1azaru5"><name>1azaru5</name></developer>
+  <description>
+    <p>ChemLab is a first-person chemistry lab for undergraduate students. It calculates the amounts, heat, pH, solubility and speed of every reaction while you work.</p>
+    <p>Try things out in the Sandbox, or follow one of four Guided Experiments: a titration, calorimetry, a precipitation, and the collection of a gas. You read the instruments yourself, write in your own Lab Notebook and get a graded report.</p>
+    <p>ChemLab is for learning. Do not plan real experiments with it.</p>
+  </description>
+  <launchable type="desktop-id">io.github._1azaru5.chemlab.desktop</launchable>
+  <url type="homepage">https://github.com/1azaru5/chemlab</url>
+  <url type="bugtracker">https://github.com/1azaru5/chemlab/issues</url>
+  <screenshots>
+    <screenshot type="default"><image>https://raw.githubusercontent.com/1azaru5/chemlab/main/docs/pictures/lab.jpg</image><caption>The lab</caption></screenshot>
+    <screenshot><image>https://raw.githubusercontent.com/1azaru5/chemlab/main/docs/pictures/burette.jpg</image><caption>Reading a burette</caption></screenshot>
+  </screenshots>
+  <supports><control>keyboard</control><control>pointing</control></supports>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="0.1.0" date="2026-12-29"/></releases>
+</component>
