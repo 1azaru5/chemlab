@@ -33,7 +33,7 @@ The amounts, heat, pH, solubility and speed of every Reaction are calculated whi
 
 ## Brand Commitments
 
-- The name ChemLab. There is no logo.
+- The name ChemLab. The logo is a C that is also a round glass with liquid in it. Its files are in `docs/pictures/logo/`, and `art/logo/build.py` draws them. Use them as they are, `logo.svg` on light and `logo-on-dark.svg` on dark backgrounds.
 - Voice: plain, short sentences that say what happens and what to do. No jokes, no exclamation marks, no gamification.
 
 ## Evidence on Hand

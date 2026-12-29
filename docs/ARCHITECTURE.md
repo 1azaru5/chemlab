@@ -10,7 +10,7 @@ How the parts of ChemLab fit together and what they may expect of each other. [`
 | `data/` | Chemistry, Apparatus and Guided Experiment data as JSON. The only place data is edited | nothing |
 | `extension/` | Thin Godot wrapper, class `LabSimulation`. Converts types and nothing else | `core/`, godot-cpp |
 | `game/` | Godot 4.8 project: 3D lab, input, visuals, screens. GDScript and shaders | `extension/` |
-| `art/` | Scripts that generate everything in `game/assets`: Blender Python for the models and baked light maps, `sounds/bench.py` for the sounds | `data/apparatus.json` |
+| `art/` | Scripts that generate everything in `game/assets`: Blender Python for the models and baked light maps, `sounds/bench.py` for the sounds. `logo/build.py` draws the logo and the icon | `data/apparatus.json` |
 | `tools/` | Build, test, screenshot, data-check and measurement scripts | |
 
 Chemistry never moves into GDScript (ADR-0002). If the game needs a number, the library provides it.
