@@ -22,25 +22,63 @@ You read the instruments yourself, with their real resolution and noise. Goggles
 
 ChemLab is for learning. Do not plan real experiments with it. Real Reagents need supervision, a risk assessment and the safety data sheet.
 
-## Start it
+## Install it
 
-You need 64-bit Windows 10 or 11, or 64-bit Linux with glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 or anything later), and a graphics driver with OpenGL 3.3. It is designed for a laptop with two processor cores, 8 GB of memory and Intel HD Graphics 520.
+ChemLab is a folder that you unpack and start. There is no installer, and nothing else has to be installed. It is designed for a laptop with two processor cores, 8 GB of memory and Intel HD Graphics 520.
 
-**Windows**
+### Windows
 
-1. Download [ChemLab-0.1.0-windows-x86_64.zip](https://github.com/1azaru5/chemlab/raw/windows-build/ChemLab-0.1.0-windows-x86_64.zip) (54 MB) and unpack all of it.
-2. Start `ChemLab.exe`. Keep it in one folder with `ChemLab.pck` and `chemlab.dll`. The program is not signed, so Windows may warn about an unknown publisher. Then choose "More info" and "Run anyway".
+You need 64-bit Windows 10 or 11 and a graphics driver with OpenGL 3.3.
+
+1. Download **[ChemLab-0.1.0-windows-x86_64.zip](https://github.com/1azaru5/chemlab/raw/windows-build/ChemLab-0.1.0-windows-x86_64.zip)** (54 MB).
+2. Open your Downloads folder, right-click the zip and choose **Extract All…**, then **Extract**. Don't start the program from inside the zip: it won't find its other files.
+3. Open the new folder, and in it the folder `ChemLab-0.1.0-windows-x86_64`. You can move that folder anywhere, but keep `ChemLab.exe`, `ChemLab.pck` and `chemlab.dll` together in it.
+4. Double-click **ChemLab.exe**.
+5. If Windows says "Windows protected your PC", choose **More info** and then **Run anyway**. It says this because the program is not signed.
+6. For a shortcut, right-click `ChemLab.exe` and choose **Send to**, then **Desktop (create shortcut)**. On Windows 11, choose **Show more options** first.
 
 The Windows version was tested with Wine on Linux, not yet on a real Windows computer.
 
-**Linux**
+### Linux
 
-1. Unpack `ChemLab-0.1.0-linux-x86_64.tar.gz`. If you only have the source code, [build it](#build-it) first.
-2. Start `ChemLab.x86_64`. Keep it in one folder with `ChemLab.pck` and `libchemlab.so`.
+You need 64-bit Linux (x86_64) with glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 or anything later) and a graphics driver with OpenGL 3.3. `ldd --version` shows your glibc version in its first line.
 
-The first time you open the lab, it takes longer (about 11 seconds on that laptop), because the graphics driver prepares the shaders. After that it takes one or two seconds.
+1. Open a terminal and download the program (47 MB):
 
-It is not made ready for macOS yet. The source code is meant to work there, but nobody has tried it.
+   ```sh
+   cd ~/Downloads
+   curl -LO https://github.com/1azaru5/chemlab/raw/linux-build/ChemLab-0.1.0-linux-x86_64.tar.gz
+   ```
+
+   Or download **[ChemLab-0.1.0-linux-x86_64.tar.gz](https://github.com/1azaru5/chemlab/raw/linux-build/ChemLab-0.1.0-linux-x86_64.tar.gz)** with your browser.
+2. Unpack it:
+
+   ```sh
+   tar -xzf ChemLab-0.1.0-linux-x86_64.tar.gz
+   ```
+
+3. Start it:
+
+   ```sh
+   cd ChemLab-0.1.0-linux-x86_64
+   ./ChemLab.x86_64
+   ```
+
+You can move the folder anywhere, but keep `ChemLab.x86_64`, `ChemLab.pck` and `libchemlab.so` together in it. If you get "Permission denied", run `chmod +x ChemLab.x86_64` once.
+
+### The first start
+
+1. Choose **Open the Sandbox**, or one of the Guided Experiments on the right.
+2. Wait a little. The first time you open the lab takes longer (about 11 seconds on the laptop above), because the graphics driver prepares the shaders. After that it takes one or two seconds.
+3. Press **Esc** in the lab to see all the keys. They are also listed [below](#keys).
+
+### Remove it
+
+Delete the folder. Your settings are in `%APPDATA%\Godot\app_userdata\ChemLab` on Windows and in `~/.local/share/godot/app_userdata/ChemLab` on Linux. Saved reports are in the folder `ChemLab` in your Documents.
+
+### macOS
+
+It is not made ready for macOS yet. The source code is meant to work there, but nobody has tried it. To try, [build it](#build-it).
 
 ## Keys
 
