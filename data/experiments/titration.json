@@ -2,7 +2,7 @@
  "id": "titration",
  "title": "Standardizing sodium hydroxide",
  "objective": "Find the exact concentration of a sodium hydroxide solution by titrating a weighed amount of potassium hydrogen phthalate (KHP).",
- "background": "The label says \"about 0.1 M\" for a good reason. Sodium hydroxide takes up water and carbon dioxide from the air, so nobody can weigh it exactly. KHP is different: it is pure, dry and stable. That makes it a primary standard.\n\nKHP gives off one proton, so one mole of KHP uses up exactly one mole of sodium hydroxide:\nHC₈H₄O₄⁻ + OH⁻ → C₈H₄O₄²⁻ + H₂O\n\nWeigh the KHP and you know the moles. Measure how much sodium hydroxide it takes, and you know the concentration. The molar mass of KHP is 204.22 g/mol. Phenolphthalein turns pink when the KHP is used up. The best end point is the faintest pink that stays. With a pH meter, it is the volume where the pH rises fastest.",
+ "background": "The label only says \"about 0.1 M\", because sodium hydroxide takes up water and carbon dioxide from the air and nobody can weigh it exactly. KHP is pure, dry and stable, which makes it a primary standard.\n\nKHP gives off one proton, so one mole of KHP uses up exactly one mole of sodium hydroxide:\nHC₈H₄O₄⁻ + OH⁻ → C₈H₄O₄²⁻ + H₂O\n\nWeigh the KHP and you know the moles. Measure how much sodium hydroxide it takes, and you know the concentration. The molar mass of KHP is 204.22 g/mol. Phenolphthalein turns pink when the KHP is used up. The best end point is the faintest pink that stays. With a pH meter, it is the volume where the pH rises fastest.",
  "needs": [
   {
    "apparatus": "balance",

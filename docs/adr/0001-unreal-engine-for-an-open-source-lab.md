@@ -2,7 +2,7 @@
 
 Status: superseded by [ADR-0004](0004-godot-4-on-a-minimum-spec-laptop.md) on 2026-12-24.
 
-ChemLab is a 3D desktop app built on Unreal Engine 5, chosen over Godot 4 and Unity for visual fidelity, since realism is the product's core promise. This is surprising for an MIT-licensed project: Unreal itself stays under Epic's EULA, so anyone building the game needs an Epic account and must accept that EULA.
+ChemLab is a 3D desktop app built on Unreal Engine 5, chosen over Godot 4 and Unity for visual fidelity, because the lab has to look real. That is an unusual choice for an MIT-licensed project. Unreal itself stays under Epic's EULA, so anyone building the game needs an Epic account and must accept that EULA.
 
 ## Consequences
 

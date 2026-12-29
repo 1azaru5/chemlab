@@ -14,7 +14,7 @@ A first-person 3D chemistry lab with quantitatively accurate chemistry. The stud
 
 ## Positioning
 
-The amounts, heat, pH, solubility and speed of every Reaction are calculated while the student works, from published data whose source is recorded value by value. Nothing is a scripted animation.
+The amounts, heat, pH, solubility and speed of every Reaction are calculated while the student works, from published data, with a recorded source for every value. No Reaction is a scripted animation.
 
 ## Operating Context
 
@@ -46,9 +46,9 @@ The amounts, heat, pH, solubility and speed of every Reaction are calculated whi
 
 1. The student reads the instrument. The interface never gives away a value the student should read.
 2. The work stays in view. Whatever floats over the lab keeps to the edges.
-3. Danger looks like nothing else. The colour and form of a Hazard are used for nothing but Hazards and errors.
+3. The colour and form of a Hazard are used only for Hazards and errors.
 4. Every number can be traced to its source.
-5. It runs well on the oldest laptop in the room.
+5. It runs well on an old laptop.
 
 ## Accessibility & Inclusion
 

@@ -2,7 +2,7 @@
  "id": "gravimetric",
  "title": "Sulfate by weighing",
  "objective": "Find the concentration of sulfate in an unknown sample by turning all of it into barium sulfate and weighing that.",
- "background": "Barium sulfate hardly dissolves in water. If you add enough barium chloride to a sulfate solution, practically all the sulfate falls out as a fine white solid:\nBa²⁺ + SO₄²⁻ → BaSO₄\n\nFilter it off, wash it, dry it and weigh it. The molar mass of barium sulfate is 233.38 g/mol. Each mole of it held one mole of sulfate.\n\nTwo things matter most. There must be more barium than sulfate, or some sulfate stays behind. And the solid must be clean and dry, or you weigh salt and water too. The sample holds less than 0.1 mol/L of sulfate.",
+ "background": "Barium sulfate hardly dissolves in water. If you add enough barium chloride to a sulfate solution, practically all the sulfate falls out as a fine white solid:\nBa²⁺ + SO₄²⁻ → BaSO₄\n\nFilter it off, wash it, dry it and weigh it. The molar mass of barium sulfate is 233.38 g/mol. Each mole of it held one mole of sulfate.\n\nThere must be more barium than sulfate, or some sulfate stays behind. The solid must also be clean and dry, or you weigh salt and water too. The sample holds less than 0.1 mol/L of sulfate.",
  "needs": [
   {
    "apparatus": "pipette_25",

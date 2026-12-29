@@ -4,6 +4,6 @@ A liquid is a mesh of the Container's inner profile, and a shader cuts it off at
 
 ## Consequences
 
-- What the student reads at the meniscus is exactly the simulated volume, so burette readings are trustworthy.
+- What the student reads at the meniscus is exactly the simulated volume, so burette readings are correct.
 - `data/apparatus.json` holds one inner profile per Container. The 3D model, the liquid mesh and the volume-to-height calculation are all generated from it and must never be edited separately.
 - Liquids do not slosh or splash physically. Splashes are Hazard events with their own effect.

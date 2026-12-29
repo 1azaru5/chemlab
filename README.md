@@ -11,20 +11,20 @@ ChemLab is a chemistry lab on your computer. You walk around in it, take glasswa
 
 There are two ways to work:
 
-- **Sandbox**: any Reagent with any Apparatus, without goals.
-- **Guided Experiments**: four experiments with steps, a Lab Notebook, a grade and a report you can save.
+- In the Sandbox you can use any Reagent with any Apparatus. There are no goals.
+- The four Guided Experiments have steps, a Lab Notebook, a grade and a report you can save:
   1. Standardizing sodium hydroxide with KHP
   2. The heat of neutralization in a coffee-cup calorimeter
   3. Sulfate by weighing barium sulfate
   4. The molar volume of hydrogen
 
-You read the instruments yourself, with their real resolution and noise. Goggles, gloves, lab coat and fume hood matter: the program keeps a Safety Score, and a severe accident ends the Session with an explanation.
+You read the instruments yourself, with their real resolution and noise. The program also keeps a Safety Score, so wear your goggles, gloves and lab coat and use the fume hood. A severe accident ends the Session and explains what went wrong.
 
 ChemLab is for learning. Do not plan real experiments with it. Real Reagents need supervision, a risk assessment and the safety data sheet.
 
 ## Install it
 
-ChemLab is a folder that you unpack and start. There is no installer, and nothing else has to be installed. It is designed for a laptop with two processor cores, 8 GB of memory and Intel HD Graphics 520.
+ChemLab comes as a folder that you unpack and start. There is no installer, and you don't need any other software. It is designed for a laptop with two processor cores, 8 GB of memory and Intel HD Graphics 520.
 
 ### Windows
 
@@ -34,10 +34,10 @@ You need 64-bit Windows 10 or 11 and a graphics driver with OpenGL 3.3.
 2. Open your Downloads folder, right-click the zip and choose **Extract All…**, then **Extract**. Don't start the program from inside the zip: it won't find its other files.
 3. Open the new folder, and in it the folder `ChemLab-0.1.0-windows-x86_64`. You can move that folder anywhere, but keep `ChemLab.exe`, `ChemLab.pck` and `chemlab.dll` together in it.
 4. Double-click **ChemLab.exe**.
-5. If Windows says "Windows protected your PC", choose **More info** and then **Run anyway**. It says this because the program is not signed.
+5. If Windows says "Windows protected your PC", choose **More info** and then **Run anyway**. That happens because the program is not signed.
 6. For a shortcut, right-click `ChemLab.exe` and choose **Send to**, then **Desktop (create shortcut)**. On Windows 11, choose **Show more options** first.
 
-The Windows version was tested with Wine on Linux, not yet on a real Windows computer.
+So far the Windows version has only been tested with Wine on Linux. Nobody has tried it on a real Windows computer yet.
 
 ### Linux
 
@@ -69,7 +69,7 @@ You can move the folder anywhere, but keep `ChemLab.x86_64`, `ChemLab.pck` and `
 ### The first start
 
 1. Choose **Open the Sandbox**, or one of the Guided Experiments on the right.
-2. Wait a little. The first time you open the lab takes longer (about 11 seconds on the laptop above), because the graphics driver prepares the shaders. After that it takes one or two seconds.
+2. Wait for the lab to load. The first time takes about 11 seconds on the laptop above, because the graphics driver has to prepare the shaders. After that it takes one or two seconds.
 3. Press **Esc** in the lab to see all the keys. They are also listed [below](#keys).
 
 ### Remove it
@@ -78,7 +78,7 @@ Delete the folder. Your settings are in `%APPDATA%\Godot\app_userdata\ChemLab` o
 
 ### macOS
 
-It is not made ready for macOS yet. The source code is meant to work there, but nobody has tried it. To try, [build it](#build-it).
+There is no macOS version yet. The source code should work there, but nobody has tried it. If you want to try, [build it](#build-it).
 
 ## Keys
 
@@ -105,7 +105,7 @@ It is not made ready for macOS yet. The source code is meant to work there, but 
 | I, H, L | Instructions, hint, hide or show the steps |
 | Esc | Menu |
 
-What each button does with the thing you look at is shown at the bottom left.
+The bottom left of the screen shows what each button does with the thing you are looking at.
 
 ## Build it
 
@@ -134,7 +134,7 @@ tools/export.sh            # for Linux
 tools/export.sh windows    # for Windows, also made on Linux
 ```
 
-The result is in `build/release/`. The first run fetches Godot's export template (30 to 40 MB). The Linux release contains the C++ library, so that it also runs on older systems. For this the compiler needs `libstdc++.a`. On Debian and Ubuntu it comes with the compiler. On Fedora install `libstdc++-static`, or put the file into `.tools/libstdcxx-static/`.
+The result is in `build/release/`. The first run fetches Godot's export template (30 to 40 MB). The Linux release has the C++ library built in, so that it also runs on older systems. The compiler needs `libstdc++.a` for this. On Debian and Ubuntu it comes with the compiler. On Fedora, install `libstdc++-static`, or put the file into `.tools/libstdcxx-static/`.
 
 The Windows release needs `zip` and [LLVM-MinGW](https://github.com/mstorsjo/llvm-mingw) in `.tools/llvm-mingw`:
 
@@ -160,20 +160,20 @@ tools/godot.sh --path game --fixed-fps 60 -s res://screens/tests/play_student.gd
 
 ## Add data
 
-All data is JSON in `data/`. Edit it only there, because `game/data` is a copy that the build makes. Each value has a unit and names its source in `data/sources.json`. The fields are described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#data-files).
+All data is JSON in `data/`. Edit it only there, because the build overwrites the copy in `game/data`. Each value has a unit and names its source in `data/sources.json`. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#data-files) describes the fields.
 
-- **A Reagent**: add it to `reagents.json`. Everything in it must be a Substance that ChemLab knows.
-- **An Apparatus**: add it to `apparatus.json`, and make its model with the scripts in `art/`.
-- **A Guided Experiment**: add a file to `data/experiments/`. It then appears in the menu.
-- **A Substance, equilibrium or half-reaction**: change the tables in `tools/fetch_*.py` and run `python3 tools/fetch_all.py`. The JSON files of these are generated, so changes made in them are lost.
+- Add a Reagent to `reagents.json`. Everything in it must be a Substance that ChemLab knows.
+- Add an Apparatus to `apparatus.json`, and make its model with the scripts in `art/`.
+- For a new Guided Experiment, add a file to `data/experiments/`. It then appears in the menu.
+- For a Substance, equilibrium or half-reaction, change the tables in `tools/fetch_*.py` and run `python3 tools/fetch_all.py`. That script writes the JSON files for these, so changes you make in them by hand are lost.
 
-Run `python3 tools/check_data.py` and `tools/test.sh` afterwards, then build the extension again. Use only sources with an open licence. Procedures for making explosives, chemical weapons or drugs are not accepted.
+Run `python3 tools/check_data.py` and `tools/test.sh` afterwards, then build the extension again. Use only sources with an open licence. We don't accept procedures for making explosives, chemical weapons or drugs.
 
 ## What it does not do yet
 
 - There is no organic chemistry kit: no distillation, reflux, separatory funnel or chromatography.
 - There is no spectrophotometer, no accounts or classes for teachers, no multiplayer and no VR.
-- Volumes add up when liquids mix. 50 mL of ethanol and 50 mL of water give 100 mL, where real ones give about 96 mL.
+- Volumes add up when liquids mix. 50 mL of ethanol and 50 mL of water give 100 mL, but in a real lab you would get about 96 mL.
 - The pH of concentrated acids and of concentrated sodium hydroxide is only a rough guide.
 - Hydrochloric acid does not warm up when it is diluted. In a real lab the concentrated acid does.
 - Glass that is knocked over but does not break stays standing and spills nothing.

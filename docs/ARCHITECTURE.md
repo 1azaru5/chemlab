@@ -1,6 +1,6 @@
-# ChemLab — Architecture
+# ChemLab architecture
 
-How the parts fit together, and the contracts between them. What we are building is in [`DESIGN.md`](DESIGN.md), the vocabulary is in [`GLOSSARY.md`](../GLOSSARY.md), and the reasons are in [`adr/`](adr/).
+How the parts of ChemLab fit together and what they may expect of each other. [`DESIGN.md`](DESIGN.md) says what we are building, [`GLOSSARY.md`](../GLOSSARY.md) has the vocabulary, and [`adr/`](adr/) has the reasons.
 
 ## Parts
 
@@ -45,7 +45,7 @@ ChemLab is developed on a laptop with 2 cores and 8 GB of memory.
 
 ## Accepted limits
 
-Simplifications we know about and keep in the first version. Nothing on screen may claim otherwise.
+We know about these simplifications and keep them in the first version. Text on screen must not contradict them.
 
 - Volumes add up when liquids mix. 50 mL of ethanol and 50 mL of water give 100 mL, where a real mixture gives about 96 mL. No Guided Experiment uses ethanol.
 - In strong solutions only H+, Na+, K+, NH4+ and Ca2+ with chloride have measured interactions; other anions copy chloride's with H+, and the chloride complexes of lead copy it with Ca2+. The pH of concentrated nitric acid, sulfuric acid and sodium hydroxide is only indicative.
@@ -82,7 +82,7 @@ Measured on the minimum-spec laptop at 1366×768 with the exported or offscreen 
 | Process memory | 700 MB |
 | Start to standing in the lab | 10 s |
 
-Script times are measured with `measure_lab.gd -- --capped`. The processor's clock belongs in the record: on this laptop the same work took several times as long in some windows. The frame rate holds at 60. In the exported game 99 of 100 frames with 12 active Containers need 1.9 ms of script time at 1× and 4.2 ms at 60×; offscreen runs of the project itself have shown 3 to 8 ms. One budget is clearly missed: the very first start on a computer, when the graphics driver compiles every shader, takes about 13 s and 800 MB.
+Script times are measured with `measure_lab.gd -- --capped`. Write down the processor's clock speed with each result, because on this laptop the same work sometimes took several times as long. The frame rate holds at 60. In the exported game 99 of 100 frames with 12 active Containers need 1.9 ms of script time at 1× and 4.2 ms at 60×; offscreen runs of the project itself have shown 3 to 8 ms. The very first start on a computer misses its budgets. The graphics driver compiles every shader then, which takes about 13 s and 800 MB.
 
 Rules that follow from the measurements:
 

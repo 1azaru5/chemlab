@@ -34,7 +34,7 @@ func _build() -> void:
 	var left: VBoxContainer = parts.left
 	left.add_child(gap(34))
 	left.add_child(LabUi.label("ChemLab", &"Display"))
-	left.add_child(LabUi.label("A chemistry laboratory where the chemistry is real.", &"Soft", true))
+	left.add_child(LabUi.label("A chemistry lab that calculates the chemistry while you work.", &"Soft", true))
 	left.add_child(gap(26))
 	sandbox = LabUi.button("Open the Sandbox", func() -> void: app.begin(""), &"Primary")
 	left.add_child(sandbox)

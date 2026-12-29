@@ -1,18 +1,18 @@
-# ChemLab — Design
+# ChemLab design
 
 Status: agreed design, implementation started 2026-12-24.
 Vocabulary: see [`GLOSSARY.md`](../GLOSSARY.md). How the parts fit together: see [`ARCHITECTURE.md`](ARCHITECTURE.md). Key decisions and their reasoning: see [`docs/adr/`](adr/).
 
 ## Vision
 
-A realistic first-person 3D virtual chemistry laboratory where **undergraduate** students conduct experiments with **quantitatively accurate chemistry**: correct products and stoichiometry, heat, pH, equilibria and kinetics. It should contain all the Elements and the apparatus of a real lab, built up in stages.
+A realistic first-person 3D chemistry lab where undergraduate students do experiments with quantitatively accurate chemistry: correct products and stoichiometry, heat, pH, equilibria and kinetics. It should contain all the Elements and the apparatus of a real lab, built up in stages.
 
 ## Decisions
 
 | Area | Decision |
 |---|---|
 | Audience | Undergraduate chemistry students |
-| Realism | High chemical realism **and** a full 3D lab |
+| Realism | High chemical realism and a full 3D lab |
 | Platform | Desktop app (Windows/Mac/Linux) |
 | Engine | Godot 4.8, Compatibility renderer with baked lighting ([ADR-0004](adr/0004-godot-4-on-a-minimum-spec-laptop.md), replacing Unreal Engine 5) |
 | Minimum-spec target | Dell Latitude 7480: 2-core i5-6300U, 8 GB RAM, Intel HD Graphics 520, 1366×768. The full lab must run at 60 frames per second there (budgets in [`ARCHITECTURE.md`](ARCHITECTURE.md)) |
@@ -44,10 +44,10 @@ A realistic first-person 3D virtual chemistry laboratory where **undergraduate**
 - Plus whatever the four Guided Experiments need (coffee-cup calorimeter, filter funnel and paper, drying oven, gas collection setup)
 
 ### Guided Experiments (all four ship in v1)
-1. **Acid-base titration:** standardize NaOH against KHP with an indicator or pH meter (burette, meniscus, pH/equilibrium, error)
-2. **Calorimetry:** enthalpy of neutralization or dissolution in a coffee-cup calorimeter (heat, temperature)
-3. **Precipitation / gravimetric analysis:** precipitate, filter, dry and weigh a solid such as BaSO₄ (solubility, Phases, balance)
-4. **Gas evolution:** Mg + HCl, collect H₂ and find its molar volume (gas Phase, ideal gas law, flammability Hazard)
+1. Acid-base titration: standardize NaOH against KHP with an indicator or pH meter (burette, meniscus, pH/equilibrium, error)
+2. Calorimetry: enthalpy of neutralization or dissolution in a coffee-cup calorimeter (heat, temperature)
+3. Precipitation / gravimetric analysis: precipitate, filter, dry and weigh a solid such as BaSO₄ (solubility, Phases, balance)
+4. Gas evolution: Mg + HCl, collect H₂ and find its molar volume (gas Phase, ideal gas law, flammability Hazard)
 
 ## Deferred until later
 - Organic lab kit (reflux, distillation, separatory funnel, recrystallization, TLC)

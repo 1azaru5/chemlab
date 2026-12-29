@@ -2,7 +2,7 @@
 
 ChemLab is under the MIT licence. Every value in `data/` names its source, and `data/sources.json` has the licence of each source. `NOTICE` in the project root holds the credits and notices that the open sources ask for. This page says what was replaced, and lists the values whose source is not open.
 
-A single measured number is a fact, and in most countries facts have no copyright. That is why these values are cited here and not left out. A collection of numbers can be protected, though, so ChemLab uses open sources for whole tables. This page is not legal advice.
+A single measured number is a fact, and in most countries facts have no copyright, so ChemLab cites these values. A collection of numbers can be protected, so whole tables come from open sources. This page is not legal advice.
 
 ## What was replaced in December 2026
 
@@ -20,8 +20,8 @@ The WORM file comes from the group that published much of the SUPCRT data. It us
 
 The last restricted values were removed or estimated on 2026-12-25.
 
-- **CHNOSZ OBIGT, 22 values: removed.** They were 16 heat capacities, 2 volumes and 4 reaction enthalpies of minor dissolved species, mostly metal carbonate complexes, and none of the four Guided Experiments depends on them. A missing heat capacity counts as 0, a missing volume is estimated by the library, and a reaction without an enthalpy gives no heat. `phreeqc.dat` has a volume for ZnCl₄²⁻, but it is out of line with the other zinc chlorides, so it is not used.
-- **Shalaby and Mohamed 2020, 4 values: replaced by our own estimates.** They are the colors of both forms of methyl orange and bromothymol blue. The estimates use published peaks, not the curves of that paper, and `tools/fetch_spectra.py` shows how they are made:
+- The 22 values from CHNOSZ OBIGT were removed. They were 16 heat capacities, 2 volumes and 4 reaction enthalpies of minor dissolved species, mostly metal carbonate complexes, and none of the four Guided Experiments depends on them. A missing heat capacity counts as 0, a missing volume is estimated by the library, and a reaction without an enthalpy gives no heat. `phreeqc.dat` has a volume for ZnCl₄²⁻, but it is out of line with the other zinc chlorides, so it is not used.
+- The 4 values from Shalaby and Mohamed 2020 were replaced by our own estimates. They are the colors of both forms of methyl orange and bromothymol blue. The estimates use published peaks, not the curves of that paper, and `tools/fetch_spectra.py` shows how they are made:
 
 | Dye form | Peak | Height, L/(mol cm) | Shape of the band |
 |---|---|---|---|
@@ -34,7 +34,7 @@ The supplier specifications were read from search results, not from the data she
 
 ## Other sources without an open licence
 
-These were not part of the replacement, and stay. ChemLab cites single facts from each of them.
+These values were not replaced. ChemLab cites single facts from each of them.
 
 | Source | Values | Terms |
 |---|---|---|

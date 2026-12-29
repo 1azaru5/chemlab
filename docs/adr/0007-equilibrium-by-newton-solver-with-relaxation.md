@@ -4,10 +4,10 @@ Each aqueous Phase is solved as a set of master species with mass-balance equati
 
 Activity coefficients are on by default. Without them a 0.05 M potassium hydrogen phthalate buffer comes out noticeably above its certified pH of about 4.01, and students calibrating a pH meter would see the error. The solver can also run with ideal activities, so results can be compared with textbook problems that ignore them.
 
-## Considered Options
+## Considered options
 
-- **Closed-form pH formulas for each case:** easy to check, but they fail as soon as a student mixes something the formulas did not expect, which breaks the Sandbox.
-- **Gibbs energy minimisation:** more general, but slower, and it needs consistent free energies for every Substance.
+- Closed-form pH formulas for each case: easy to check, but they fail as soon as a student mixes something the formulas did not expect, which breaks the Sandbox.
+- Gibbs energy minimisation: more general, but slower, and it needs consistent free energies for every Substance.
 
 ## Consequences
 
