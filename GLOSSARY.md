@@ -1,6 +1,6 @@
 # ChemLab
 
-A realistic 3D chemistry lab where undergraduate students do experiments with quantitatively accurate chemistry.
+A realistic 3D chemistry lab where students and hobbyists do experiments with quantitatively accurate chemistry.
 
 ## Language
 

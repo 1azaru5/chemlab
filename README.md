@@ -5,7 +5,7 @@
 </picture>
 </h1>
 
-ChemLab is a chemistry lab on your computer. You walk around in it, take glassware and bottles from the shelves, pour, heat, stir, titrate and weigh. The chemistry is calculated while you work: the amounts, the heat, the pH, what dissolves and how fast it reacts. It is made for undergraduate students, and it is free and open source.
+ChemLab is a chemistry lab on your computer. You walk around in it, take glassware and bottles from the shelves, pour, heat, stir, titrate and weigh. The chemistry is calculated while you work: the amounts, the heat, the pH, what dissolves and how fast it reacts. It is for high school and university students and for hobbyists, and it is free and open source.
 
 ![The lab](docs/pictures/lab.jpg)
 

@@ -7,7 +7,7 @@
   <project_license>MIT AND CC-BY-4.0 AND OFL-1.1</project_license>
   <developer id="io.github._1azaru5"><name>1azaru5</name></developer>
   <description>
-    <p>ChemLab is a first-person chemistry lab for undergraduate students. It calculates the amounts, heat, pH, solubility and speed of every reaction while you work.</p>
+    <p>ChemLab is a first-person chemistry lab for high school and university students and for hobbyists. It calculates the amounts, heat, pH, solubility and speed of every reaction while you work.</p>
     <p>Try things out in the Sandbox, or follow one of four Guided Experiments: a titration, calorimetry, a precipitation, and the collection of a gas. You read the instruments yourself, write in your own Lab Notebook and get a graded report.</p>
     <p>ChemLab is for learning. Do not plan real experiments with it.</p>
   </description>

@@ -6,7 +6,7 @@ ChemLab is a desktop program made with Godot 4.8, not a website and not a phone 
 
 ## Users
 
-Undergraduate chemistry students who work alone at a laptop with keyboard and mouse. They prepare for a lab course, repeat an experiment from it, or try something out. They know the vocabulary of a first-year course and may never have played a first-person game.
+High school students, university students and hobbyists who work alone at a laptop with keyboard and mouse. They prepare for a lab course, repeat an experiment from it, or try something out. What they know ranges from high school chemistry to a first-year university course, and they may never have played a first-person game.
 
 ## Product Purpose
 

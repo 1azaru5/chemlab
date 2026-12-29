@@ -5,13 +5,13 @@ Vocabulary: see [`GLOSSARY.md`](../GLOSSARY.md). How the parts fit together: see
 
 ## Vision
 
-A realistic first-person 3D chemistry lab where undergraduate students do experiments with quantitatively accurate chemistry: correct products and stoichiometry, heat, pH, equilibria and kinetics. It should contain all the Elements and the apparatus of a real lab, built up in stages.
+A realistic first-person 3D chemistry lab where high school students, university students and hobbyists do experiments with quantitatively accurate chemistry: correct products and stoichiometry, heat, pH, equilibria and kinetics. It should contain all the Elements and the apparatus of a real lab, built up in stages.
 
 ## Decisions
 
 | Area | Decision |
 |---|---|
-| Audience | Undergraduate chemistry students |
+| Audience | High school and university students, and hobbyists |
 | Realism | High chemical realism and a full 3D lab |
 | Platform | Desktop app (Windows/Mac/Linux) |
 | Engine | Godot 4.8, Compatibility renderer with baked lighting ([ADR-0004](adr/0004-godot-4-on-a-minimum-spec-laptop.md), replacing Unreal Engine 5) |
