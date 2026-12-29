@@ -38,7 +38,7 @@ ChemLab is developed on a laptop with 2 cores and 8 GB of memory.
   | `tools/shot.sh res://scene.tscn /abs/out.png --from=x,y,z --at=x,y,z --fov=60` | Save a picture of a scene |
   | `tools/blender.sh art/script.py …` | Run a Blender script |
   | `tools/alone.sh <command>` | Run a speed measurement with no build or bake running |
-  | `tools/export.sh` | Build the Linux release in `build/release/` (about a minute). Run it again after any change to `core/`, `data/` or `game/` |
+  | `tools/export.sh [linux\|windows]` | Build the Linux or the Windows release in `build/release/` (about a minute, the first Windows one about five). The Windows one is cross-compiled with LLVM-MinGW (`tools/windows.cmake`). Run it again after any change to `core/`, `data/` or `game/` |
 
 - After adding or changing game assets, run `.tools/godot --headless --path game --import`.
 - `main` holds what works; larger changes get a branch of their own.

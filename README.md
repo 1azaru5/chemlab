@@ -24,14 +24,23 @@ ChemLab is for learning. Do not plan real experiments with it. Real Reagents nee
 
 ## Start it
 
-You need 64-bit Linux with glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 or anything later) and a graphics driver with OpenGL 3.3. It is designed for a laptop with two processor cores, 8 GB of memory and Intel HD Graphics 520.
+You need 64-bit Windows 10 or 11, or 64-bit Linux with glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 or anything later), and a graphics driver with OpenGL 3.3. It is designed for a laptop with two processor cores, 8 GB of memory and Intel HD Graphics 520.
+
+**Windows**
+
+1. Download [ChemLab-0.1.0-windows-x86_64.zip](https://github.com/1azaru5/chemlab/raw/windows-build/ChemLab-0.1.0-windows-x86_64.zip) (54 MB) and unpack all of it.
+2. Start `ChemLab.exe`. Keep it in one folder with `ChemLab.pck` and `chemlab.dll`. The program is not signed, so Windows may warn about an unknown publisher. Then choose "More info" and "Run anyway".
+
+The Windows version was tested with Wine on Linux, not yet on a real Windows computer.
+
+**Linux**
 
 1. Unpack `ChemLab-0.1.0-linux-x86_64.tar.gz`. If you only have the source code, [build it](#build-it) first.
 2. Start `ChemLab.x86_64`. Keep it in one folder with `ChemLab.pck` and `libchemlab.so`.
 
 The first time you open the lab, it takes longer (about 11 seconds on that laptop), because the graphics driver prepares the shaders. After that it takes one or two seconds.
 
-It is not made ready for Windows and macOS yet. The source code is meant to work there, but nobody has tried it.
+It is not made ready for macOS yet. The source code is meant to work there, but nobody has tried it.
 
 ## Keys
 
@@ -83,10 +92,18 @@ tools/build.sh extension
 To make a release for others:
 
 ```sh
-tools/export.sh
+tools/export.sh            # for Linux
+tools/export.sh windows    # for Windows, also made on Linux
 ```
 
-The result is in `build/release/`. The first run fetches Godot's export template (30 MB). The release contains the C++ library, so that it also runs on older systems. For this the compiler needs `libstdc++.a`. On Debian and Ubuntu it comes with the compiler. On Fedora install `libstdc++-static`, or put the file into `.tools/libstdcxx-static/`.
+The result is in `build/release/`. The first run fetches Godot's export template (30 to 40 MB). The Linux release contains the C++ library, so that it also runs on older systems. For this the compiler needs `libstdc++.a`. On Debian and Ubuntu it comes with the compiler. On Fedora install `libstdc++-static`, or put the file into `.tools/libstdcxx-static/`.
+
+The Windows release needs `zip` and [LLVM-MinGW](https://github.com/mstorsjo/llvm-mingw) in `.tools/llvm-mingw`:
+
+```sh
+mkdir -p .tools/llvm-mingw
+curl -L https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-ubuntu-22.04-x86_64.tar.xz | tar -xJ --strip-components=1 -C .tools/llvm-mingw
+```
 
 ## Test it
 

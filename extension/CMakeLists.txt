@@ -3,7 +3,12 @@ set(CHEMLAB_GODOT_CPP_DIR "${CMAKE_SOURCE_DIR}/.tools/godot-cpp" CACHE PATH "Pat
 set(GODOTCPP_TARGET "template_release" CACHE STRING "" FORCE)
 set(GODOTCPP_API_VERSION "4.8" CACHE STRING "" FORCE)
 set(GODOTCPP_BUILD_PROFILE "${CMAKE_CURRENT_SOURCE_DIR}/build_profile.json" CACHE PATH "" FORCE)
-set(GODOTCPP_USE_STATIC_CPP OFF CACHE BOOL "" FORCE)
+# Windows has no C++ library of its own to use, so there it goes into the extension.
+if(WIN32)
+  set(GODOTCPP_USE_STATIC_CPP ON CACHE BOOL "" FORCE)
+else()
+  set(GODOTCPP_USE_STATIC_CPP OFF CACHE BOOL "" FORCE)
+endif()
 set(GODOTCPP_SYSTEM_HEADERS ON CACHE BOOL "" FORCE)
 add_subdirectory(${CHEMLAB_GODOT_CPP_DIR} ${CMAKE_BINARY_DIR}/godot-cpp EXCLUDE_FROM_ALL)
 
@@ -15,6 +20,12 @@ set_target_properties(chemlab_extension PROPERTIES
   OUTPUT_NAME chemlab
   LIBRARY_OUTPUT_DIRECTORY ${CHEMLAB_GAME_DIR}/bin
   RUNTIME_OUTPUT_DIRECTORY ${CHEMLAB_GAME_DIR}/bin)
+
+if(MINGW)
+  # chemlab.gdextension names the file chemlab.dll, without "lib".
+  set_target_properties(chemlab_extension PROPERTIES PREFIX "")
+  target_link_options(chemlab_extension PRIVATE -s)
+endif()
 
 # For releases on Linux: needs nothing newer than glibc 2.29, and no C++ library from the system.
 option(CHEMLAB_PORTABLE "Build an extension that also runs on older Linux systems" OFF)

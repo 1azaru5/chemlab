@@ -78,9 +78,14 @@ func save() -> void:
 	_where.text = "Saved here:\n" + saved
 	save_button.text = "Save another copy"
 	if _after.get_child_count() == 0:
-		_after.add_child(LabUi.button("Open it", func() -> void: OS.shell_open("file://" + saved.uri_encode().replace("%2F", "/").replace("%3A", ":")), &"Compact"))
+		_after.add_child(LabUi.button("Open it", func() -> void: OS.shell_open(address(saved)), &"Compact"))
 		_after.add_child(LabUi.button("Show the folder", func() -> void: OS.shell_show_in_file_manager(saved), &"Compact"))
 		_after.add_child(LabUi.button("Copy the path", func() -> void: DisplayServer.clipboard_set(saved), &"Compact"))
+
+
+## The file:// address of a file. A path on Windows starts with a drive ("C:/") and needs one more slash.
+static func address(path: String) -> String:
+	return "file:///" + path.trim_prefix("/").uri_encode().replace("%2F", "/").replace("%3A", ":")
 
 
 ## Never writes over an older report. {path, message}

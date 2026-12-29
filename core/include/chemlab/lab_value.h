@@ -21,6 +21,15 @@ using List = std::vector<Value>;
 // Named values, in the order in which they were set.
 class Record {
 public:
+    // Written out below, where Field is known: not every C++ library can copy or destroy a vector
+    // of something it knows only by name.
+    Record();
+    Record(const Record &other);
+    Record(Record &&other) noexcept;
+    Record &operator=(const Record &other);
+    Record &operator=(Record &&other) noexcept;
+    ~Record();
+
     // Replaces the value when the name is there already.
     Record &set(std::string name, Value value);
     // Sets everything that is in `other`.
@@ -61,6 +70,13 @@ struct Field {
     std::string name;
     Value value;
 };
+
+inline Record::Record() = default;
+inline Record::Record(const Record &other) = default;
+inline Record::Record(Record &&other) noexcept = default;
+inline Record &Record::operator=(const Record &other) = default;
+inline Record &Record::operator=(Record &&other) noexcept = default;
+inline Record::~Record() = default;
 
 // On one line. A number that is not finite becomes null.
 std::string to_json(const Record &record);
