@@ -7,7 +7,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/1azaru5/chemlab/raw/windows-build/ChemLab-0.1.0-windows-x86_64.zip",
-            "hash": "3471c225cebe70fc2d8223302500d2bca25e550f7b2f3eff5e94a3099c6f70cf",
+            "hash": "26595d7925911f4de74e4b2b8f764bff3bf299e4da2f07931dd706b86a6a2482",
             "extract_dir": "ChemLab-0.1.0-windows-x86_64"
         }
     },
